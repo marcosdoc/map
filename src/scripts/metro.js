@@ -1,0 +1,83 @@
+// Centraliza la consulta GeoJSON, la proyección de origen y los créditos del CRTM.
+function createMetroSource(layerId, fields, orderBy) {
+    const parameters = new URLSearchParams({
+        where: '1=1',
+        outFields: fields,
+        outSR: '4326',
+        f: 'geojson',
+    });
+    if (orderBy) {
+        parameters.set('orderByFields', orderBy);
+    }
+
+    return new ol.source.Vector({
+        url: `${CRTM_METRO_SERVICE}/${layerId}/query?${parameters}`,
+        format: new ol.format.GeoJSON(),
+        attributions: CRTM_ATTRIBUTION,
+        attributionsCollapsible: false,
+    });
+}
+
+// Reutiliza la misma estructura de capas para cada configuración de línea.
+function createMetroLineLayers(line) {
+    const routeSource = createMetroSource(line.routeLayerId, METRO_FIELDS.route, 'NUMEROORDEN');
+    const stationSource = createMetroSource(line.stationLayerId, METRO_FIELDS.stations);
+    const classPrefix = `metro-line-${line.id}`;
+
+    const routeLayer = new ol.layer.Vector({
+        className: `${classPrefix}-route`,
+        source: routeSource,
+        zIndex: 10,
+        // El contorno claro mantiene el trazado legible sobre la cartografía.
+        style: [
+            new ol.style.Style({
+                zIndex: 0,
+                stroke: new ol.style.Stroke({ color: METRO_STYLE.paper, width: 8 }),
+            }),
+            new ol.style.Style({
+                zIndex: 1,
+                stroke: new ol.style.Stroke({ color: line.color, width: 5 }),
+            }),
+        ],
+    });
+
+    const stationLayer = new ol.layer.Vector({
+        className: `${classPrefix}-stations`,
+        source: stationSource,
+        zIndex: 11,
+        minZoom: METRO_STYLE.stationMinZoom,
+        style: new ol.style.Style({
+            image: new ol.style.Circle({
+                radius: 4,
+                fill: new ol.style.Fill({ color: METRO_STYLE.paper }),
+                stroke: new ol.style.Stroke({ color: line.color, width: 2 }),
+            }),
+        }),
+    });
+
+    // Comparte un estilo de texto por línea para evitar objetos nuevos en cada repintado.
+    const labelStyle = new ol.style.Style({
+        text: new ol.style.Text({
+            font: METRO_STYLE.labelFont,
+            fill: new ol.style.Fill({ color: METRO_STYLE.ink }),
+            stroke: new ol.style.Stroke({ color: METRO_STYLE.paper, width: 3 }),
+            offsetX: 10,
+            textAlign: 'left',
+        }),
+    });
+
+    // Los nombres se muestran al acercar y se evitan las etiquetas superpuestas.
+    const labelLayer = new ol.layer.Vector({
+        className: `${classPrefix}-labels`,
+        source: stationSource,
+        zIndex: 12,
+        minZoom: METRO_STYLE.labelMinZoom,
+        declutter: true,
+        style: (feature) => {
+            labelStyle.getText().setText(feature.get('DENOMINACIONESTACION'));
+            return labelStyle;
+        },
+    });
+
+    return [routeLayer, stationLayer, labelLayer];
+}
