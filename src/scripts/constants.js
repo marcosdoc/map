@@ -31,4 +31,5 @@ const METRO_STYLE = {
 // Para incorporar otra línea basta con añadir sus capas y su color oficial.
 const METRO_LINES = [
     { id: '1', color: '#009de3', routeLayerId: 4, stationLayerId: 3 },
+    { id: '2', color: '#f54029', routeLayerId: 13, stationLayerId: 12 },
 ];
