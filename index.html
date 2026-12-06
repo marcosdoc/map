@@ -4,14 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mapa de la Comunidad de Madrid</title>
+    <!-- Los estilos propios se cargan después de los del visor. -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.11.0/ol.css">
     <link rel="stylesheet" href="./src/styles/main.css">
+    <!-- defer mantiene el orden y ejecuta los scripts cuando el HTML está preparado. -->
     <script src="https://cdn.jsdelivr.net/npm/ol@10.11.0/dist/ol.js" defer></script>
     <script src="./src/scripts/main.js" defer></script>
 </head>
 <body>
     <main>
         <h1>Mapa de la Comunidad de Madrid</h1>
+        <!-- OpenLayers dibuja aquí el mapa; tabindex permite enfocarlo con el teclado. -->
         <div id="map" tabindex="0"></div>
     </main>
 </body>
