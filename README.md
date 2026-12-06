@@ -29,7 +29,7 @@ Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles d
 
 ## Líneas de Metro
 
-El mapa incluye los recorridos y colores oficiales de las líneas 1, 2 y 3 publicados por el CRTM. Las estaciones aparecen al superar el nivel de zoom 11 y sus nombres, al superar el 13.
+El mapa incluye los recorridos y colores oficiales de las líneas 1 a 12 y el ramal Ópera–Príncipe Pío (R), publicados por el CRTM. Las estaciones aparecen al superar el nivel de zoom 11 y sus nombres, al superar el 13.
 
 Los datos se cargan en línea desde el [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer):
 
@@ -38,6 +38,21 @@ Los datos se cargan en línea desde el [servicio oficial de líneas de Metro del
 | 1 | Pinar de Chamartín–Valdecarros | `#009de3` | [32](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/4) | [33](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/3) |
 | 2 | Las Rosas–Cuatro Caminos | `#f54029` | [19](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/13) | [20](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/12) |
 | 3 | El Casar–Moncloa | `#ffbc00` | [18](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/22) | [19](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/21) |
+| 4 | Argüelles–Pinar de Chamartín | `#be5416` | [22](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/31) | [23](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/30) |
+| 5 | Alameda de Osuna–Casa de Campo | `#8fd400` | [31](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/40) | [32](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/39) |
+| 6 | Circular, desde Laguna | `#706f6e` | [28](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/49) | [28](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/48) |
+| 7 (7a) | Estadio Metropolitano–Pitis | `#f55c24` | [23](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/58) | [24](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/57) |
+| 7 (7b) | Hospital del Henares–Estadio Metropolitano | `#f55c24` | [7](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/61) | [8](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/60) |
+| 8 | Nuevos Ministerios–Aeropuerto T-4 | `#eb6095` | [7](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/73) | [8](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/72) |
+| 9 (9A) | Paco de Lucía–Puerta de Arganda | `#7b1265` | [23](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/82) | [24](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/81) |
+| 9 (9B) | Puerta de Arganda–Arganda del Rey | `#7b1265` | [5](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/85) | [6](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/84) |
+| 10 (10a) | Tres Olivos–Puerta del Sur | `#004287` | [20](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/97) | [21](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/96) |
+| 10 (10b) | Hospital Infanta Sofía–Tres Olivos | `#004287` | [10](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/100) | [11](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/99) |
+| 11 | Plaza Elíptica–La Fortuna | `#009b3a` | [6](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/112) | [7](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/111) |
+| 12 | Circular, desde Puerta del Sur | `#9c9100` | [28](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/121) | [28](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/120) |
+| R | Ópera–Príncipe Pío | `#000000` | [1](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/130) | [2](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/129) |
+
+El CRTM divide las líneas 7, 9 y 10 en dos tramos operativos; se cargan ambas partes con el mismo color. Las cifras de estaciones corresponden a cada tramo e incluyen la estación de enlace en ambas partes. Las líneas 6 y 12 conservan sus recorridos circulares completos. Metro Ligero no está incluido.
 
 Se utiliza el sentido 1 de cada línea. Los tramos están ordenados por `NUMEROORDEN`; las estaciones se representan con los puntos de los andenes publicados por el CRTM.
 
@@ -69,7 +84,7 @@ Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen 
 
 `index.html` carga OpenLayers, las constantes, las funciones del mapa, las funciones compartidas de Metro y la ejecución principal, en ese orden, mediante scripts con `defer`.
 
-Las líneas se configuran en `METRO_LINES`, dentro de `src/scripts/constants.js`. `metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas por línea.
+Las líneas se configuran en `METRO_LINES`, dentro de `src/scripts/constants.js`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
 
 ## Estética
 
