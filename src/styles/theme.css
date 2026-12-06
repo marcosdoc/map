@@ -1,0 +1,199 @@
+/* Paleta clara y formas geométricas inspiradas en Mini Metro. */
+:root {
+    color-scheme: light;
+    --paper: #f4f2eb;
+    --ink: #343331;
+    --muted: #6e6c65;
+    --accent: #d94b43;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Century Gothic", "Avenir Next", Avenir, "Trebuchet MS", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--paper);
+}
+
+/* La cabecera conserva únicamente el título y motivos decorativos. */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 24px;
+    padding: 28px 40px 24px;
+}
+
+.app-eyebrow {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.app-heading h1 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1;
+}
+
+.station-motif {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    pointer-events: none;
+}
+
+.station-symbol {
+    position: relative;
+    display: block;
+    width: 19px;
+    height: 19px;
+    border: 3px solid var(--ink);
+}
+
+.station-symbol--circle {
+    border-color: var(--accent);
+    border-radius: 50%;
+}
+
+.station-symbol--triangle {
+    width: 23px;
+    height: 21px;
+    border: 0;
+    background: var(--ink);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.station-symbol--triangle::after {
+    position: absolute;
+    inset: 6px 5px 3px;
+    background: var(--paper);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    content: "";
+}
+
+/* El fondo del visor y la cartografía comparten el tono del papel. */
+#map {
+    background: var(--paper);
+}
+
+#map:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+#map .ol-layer canvas {
+    filter: grayscale(1) sepia(0.1) brightness(0.93);
+}
+
+/* Se cambia la apariencia de los controles de zoom existentes. */
+#map .ol-zoom {
+    top: 24px;
+    right: 32px;
+    left: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+#map .ol-zoom button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#map .ol-zoom button:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+#map .ol-zoom button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Los créditos siguen siendo legibles sobre el fondo del mapa. */
+#map .ol-attribution {
+    right: 24px;
+    bottom: 16px;
+    max-width: calc(100% - 48px);
+    padding: 5px 8px;
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: right;
+    text-shadow: none;
+}
+
+#map .ol-attribution a {
+    color: var(--ink);
+    text-underline-offset: 2px;
+}
+
+#map .ol-attribution a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .app-header {
+        gap: 16px;
+        padding: 24px 20px 20px;
+    }
+
+    .app-heading h1 {
+        font-size: 34px;
+    }
+
+    .app-eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.14em;
+    }
+
+    .station-motif {
+        gap: 12px;
+    }
+
+    #map .ol-zoom {
+        top: 16px;
+        right: 20px;
+    }
+
+    #map .ol-attribution {
+        right: 12px;
+        bottom: 12px;
+        max-width: calc(100% - 24px);
+    }
+}
