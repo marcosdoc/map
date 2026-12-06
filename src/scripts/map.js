@@ -24,6 +24,7 @@ function createMap(target) {
         interactions: ol.interaction.defaults.defaults({ onFocusOnly: false }),
         layers: [
             new ol.layer.Tile({
+                className: 'basemap-layer',
                 source: new ol.source.XYZ({
                     url: IGN_TILE_URL,
                     maxZoom: MAX_ZOOM,

@@ -60,7 +60,8 @@ body {
     outline-offset: -2px;
 }
 
-#map .ol-layer canvas {
+/* El filtro se aplica solo al mapa base para conservar el azul de la línea. */
+#map .basemap-layer canvas {
     filter: grayscale(1) sepia(0.1) brightness(0.93);
 }
 
@@ -131,6 +132,10 @@ body {
 #map-attribution .ol-attribution a {
     color: var(--ink);
     text-underline-offset: 2px;
+}
+
+#map-attribution .ol-attribution li + li::before {
+    content: " · ";
 }
 
 #map-attribution .ol-attribution a:focus-visible {

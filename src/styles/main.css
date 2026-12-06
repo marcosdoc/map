@@ -35,7 +35,8 @@ main {
     }
 
     #map-attribution {
-        min-height: 44px;
+        /* Reserva dos líneas para los créditos del IGN y del CRTM. */
+        min-height: 64px;
         padding: 8px 0 16px;
     }
 }
