@@ -29,7 +29,7 @@ Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles d
 
 ## Líneas de Metro
 
-El mapa incluye los recorridos y colores oficiales de las líneas 1 y 2 publicados por el CRTM. Las estaciones aparecen al superar el nivel de zoom 11 y sus nombres, al superar el 13.
+El mapa incluye los recorridos y colores oficiales de las líneas 1, 2 y 3 publicados por el CRTM. Las estaciones aparecen al superar el nivel de zoom 11 y sus nombres, al superar el 13.
 
 Los datos se cargan en línea desde el [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer):
 
@@ -37,8 +37,9 @@ Los datos se cargan en línea desde el [servicio oficial de líneas de Metro del
 | --- | --- | --- | --- | --- |
 | 1 | Pinar de Chamartín–Valdecarros | `#009de3` | [32](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/4) | [33](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/3) |
 | 2 | Las Rosas–Cuatro Caminos | `#f54029` | [19](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/13) | [20](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/12) |
+| 3 | El Casar–Moncloa | `#ffbc00` | [18](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/22) | [19](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/21) |
 
-Se utiliza el sentido 1 de cada línea. Los tramos son continuos y están ordenados por `NUMEROORDEN`; los puntos de los andenes coinciden con sus extremos.
+Se utiliza el sentido 1 de cada línea. Los tramos están ordenados por `NUMEROORDEN`; las estaciones se representan con los puntos de los andenes publicados por el CRTM.
 
 Las consultas solicitan GeoJSON en EPSG:4326; OpenLayers lo transforma a la proyección del visor. Se conserva el atributo `FECHAACTUAL` de los datos originales. La información consultada corresponde al 13 de abril de 2026.
 
