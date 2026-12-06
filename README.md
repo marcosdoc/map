@@ -11,6 +11,11 @@ Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base
 
 El visor utiliza OpenLayers 10.11.0, cargado desde jsDelivr. Permite ampliar y desplazar el mapa.
 
+La vista inicial encuadra toda la Comunidad de Madrid y se reajusta al cambiar el tamaño de la ventana.
+El encuadre usa las coordenadas del [servicio de unidades administrativas de IDEM](https://idem.comunidad.madrid/geoidem/UnidadesAdministrativas/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities), redondeadas hacia fuera.
+
+Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles en el mapa, con enlaces al productor y a la licencia.
+
 ## Estructura
 
 ```text
