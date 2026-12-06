@@ -25,7 +25,7 @@ Los límites de navegación se calculan una sola vez al iniciar la página, usan
 OpenLayers aplica esos límites directamente: al máximo alejamiento el mapa queda fijo y, al acercarlo, se puede desplazar dentro del encuadre inicial. El zoom permite acercarse hasta el nivel 20.
 La rotación está desactivada. El mapa se presenta centrado bajo el título, con márgenes y un marco visible. La cartografía ocupa todo el marco.
 
-Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles en el mapa, con enlaces al productor y a la licencia.
+Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles debajo del marco del mapa, con enlaces al productor y a la licencia.
 
 ## Estructura
 
