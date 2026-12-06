@@ -6,12 +6,6 @@ const madridExtent = ol.proj.transformExtent(
     'EPSG:3857',
 );
 
-// Ajusta la proporción del contenedor para mostrar los cuatro extremos sin deformarlos.
-document.getElementById('map').style.setProperty(
-    '--map-aspect-ratio',
-    ol.extent.getWidth(madridExtent) / ol.extent.getHeight(madridExtent),
-);
-
 const map = new ol.Map({
     target: 'map',
     // Permite arrastrar y usar la rueda sin enfocar antes el contenedor.

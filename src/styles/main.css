@@ -1,9 +1,19 @@
-/* main.js calcula la proporción del encuadre oficial en la proyección del visor. */
-#map {
-    --map-aspect-ratio: 1;
-    width: 100%;
+/* Elimina el margen del navegador para aprovechar toda la ventana. */
+body {
+    margin: 0;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
     /* vh sirve de respaldo; dvh se adapta al espacio visible en móviles. */
-    max-width: calc(80vh * var(--map-aspect-ratio));
-    max-width: calc(80dvh * var(--map-aspect-ratio));
-    aspect-ratio: var(--map-aspect-ratio);
+    height: 100vh;
+    height: 100dvh;
+}
+
+/* El marco ocupa todo el espacio que queda bajo el título. */
+#map {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
 }
