@@ -44,4 +44,5 @@ const METRO_LINES = [
     { id: '9B', color: '#7b1265', routeLayerId: 85, stationLayerId: 84 },
     { id: '10a', color: '#004287', routeLayerId: 97, stationLayerId: 96 },
     { id: '10b', color: '#004287', routeLayerId: 100, stationLayerId: 99 },
+    { id: '11', color: '#009b3a', routeLayerId: 112, stationLayerId: 111 },
 ];
