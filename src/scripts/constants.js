@@ -1,5 +1,7 @@
-// Extremos de la geometría oficial del IGN: oeste, sur, este y norte.
-const MADRID_BOUNDS = [-4.579076175, 39.884719334, -3.052983314, 41.165844755];
+// Extremos de todos los recorridos de Metro del CRTM: oeste, sur, este y norte.
+const METRO_BOUNDS = [-3.875562117, 40.281632670, -3.447598922, 40.559841808];
+// Margen del encuadre inicial para separar los extremos de las líneas del marco.
+const MAP_PADDING = 24;
 
 const GEOGRAPHIC_PROJECTION = 'EPSG:4326';
 const MAP_PROJECTION = 'EPSG:3857';

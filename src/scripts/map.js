@@ -1,18 +1,26 @@
 // Convierte los extremos geográficos a la proyección utilizada por el visor.
-function getMadridExtent() {
-    return ol.proj.transformExtent(MADRID_BOUNDS, GEOGRAPHIC_PROJECTION, MAP_PROJECTION);
+function getMetroExtent() {
+    return ol.proj.transformExtent(METRO_BOUNDS, GEOGRAPHIC_PROJECTION, MAP_PROJECTION);
 }
 
-// Crea el visor con la cartografía oficial y los límites de navegación de Madrid.
+// Crea el visor con la cartografía oficial y los límites de navegación del Metro.
 function createMap(target) {
-    const extent = getMadridExtent();
+    const extent = getMetroExtent();
     const element = document.getElementById(target);
-    const resolution = ol.extent.getHeight(extent) / element.clientHeight;
-    const centerX = ol.extent.getCenter(extent)[0];
+    // Ajusta ambas dimensiones para que toda la red quepa también en pantallas estrechas.
+    const resolution = Math.max(
+        ol.extent.getWidth(extent) / (element.clientWidth - 2 * MAP_PADDING),
+        ol.extent.getHeight(extent) / (element.clientHeight - 2 * MAP_PADDING),
+    );
+    const center = ol.extent.getCenter(extent);
     const halfWidth = element.clientWidth * resolution / 2;
+    const halfHeight = element.clientHeight * resolution / 2;
 
     // Fija los límites al encuadre visible al iniciar la página.
-    const navigationExtent = [centerX - halfWidth, extent[1], centerX + halfWidth, extent[3]];
+    const navigationExtent = [
+        center[0] - halfWidth, center[1] - halfHeight,
+        center[0] + halfWidth, center[1] + halfHeight,
+    ];
 
     return new ol.Map({
         target,
@@ -39,8 +47,8 @@ function createMap(target) {
             // OpenLayers limita el desplazamiento y el zoom dentro del encuadre inicial.
             extent: navigationExtent,
             projection: MAP_PROJECTION,
-            // El alejamiento máximo mantiene los bordes norte y sur dentro del marco.
-            showFullExtent: false,
+            // Conserva toda la red visible aunque cambie la proporción del marco.
+            showFullExtent: true,
             smoothExtentConstraint: false,
             smoothResolutionConstraint: false,
             enableRotation: false,
@@ -49,7 +57,7 @@ function createMap(target) {
     });
 }
 
-// Centra la vista en Madrid y ajusta el zoom a los límites norte-sur.
-function fitMadrid(map) {
-    map.getView().fit(getMadridExtent());
+// Centra la vista en la red completa de Metro con un margen respecto al marco.
+function fitMetro(map) {
+    map.getView().fit(getMetroExtent(), { padding: Array(4).fill(MAP_PADDING) });
 }

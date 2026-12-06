@@ -11,17 +11,18 @@ Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base
 
 El visor utiliza OpenLayers 10.11.0, cargado desde jsDelivr. Permite ampliar y desplazar el mapa.
 
-La vista inicial se centra en Madrid y ajusta su altura a los extremos norte y sur de la comunidad; se reajusta al cambiar el tamaño de la ventana.
-El encuadre se calcula a partir de los vértices de la [geometría oficial de la Comunidad de Madrid del IGN](https://api-features.ign.es/collections/administrativeunit/items/1174523?f=json), con código administrativo `34130000000`.
+La vista inicial muestra el espacio ocupado por la red de Metro de Madrid. El encuadre abarca todos los recorridos de las líneas 1 a 12 y el ramal R, y se reajusta al cambiar el tamaño de la ventana.
+Las coordenadas se han calculado a partir de los vértices GeoJSON del [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer) y quedan guardadas en `METRO_BOUNDS`, dentro de `src/scripts/constants.js`.
 
 Los cuatro extremos, expresados en grados de longitud y latitud, son:
 
-- Oeste: `-4.579076175`.
-- Sur: `39.884719334`.
-- Este: `-3.052983314`.
-- Norte: `41.165844755`.
+- Oeste: `-3.875562117`.
+- Sur: `40.281632670`.
+- Este: `-3.447598922`.
+- Norte: `40.559841808`.
 
-Los límites de navegación se calculan una sola vez al iniciar la página, usando los extremos norte y sur de Madrid y el ancho y la altura del marco. Los bordes este y oeste coinciden con el encuadre visible en ese momento.
+El encuadre ajusta tanto el ancho como el alto de la red al tamaño del marco, con un margen de 24 píxeles para separar las líneas de sus bordes. Así se muestra la red completa también en pantallas estrechas.
+Los límites de navegación se calculan una sola vez al iniciar la página y coinciden con ese encuadre inicial. Al cambiar las proporciones de la ventana, se conserva visible toda la extensión.
 OpenLayers aplica esos límites directamente: al máximo alejamiento el mapa queda fijo y, al acercarlo, se puede desplazar dentro del encuadre inicial. El zoom permite acercarse hasta el nivel 20.
 La rotación está desactivada. El mapa se presenta centrado bajo el título, con márgenes y un marco visible. La cartografía ocupa todo el marco.
 
