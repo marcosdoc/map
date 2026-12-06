@@ -4,8 +4,8 @@ Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base
 
 ## Cartografía base
 
-- Capa elegida: `IGNBaseTodo` (Mapa Base de España del IGN).
-- Servicio de teselas utilizado: `https://tms-ign-base.idee.es/1.0.0/IGNBaseTodo/{z}/{x}/{-y}.jpeg`.
+- Capa elegida: `IGNBaseGris` (Mapa Base de España del IGN en escala de grises).
+- Servicio de teselas utilizado: `https://tms-ign-base.idee.es/1.0.0/IGNBaseGris/{z}/{x}/{-y}.jpeg`.
 - Servicio WMTS: https://www.ign.es/wmts/ign-base
 - Fuente: [Servicios oficiales del IGN](https://www.ign.es/web/ide-area-nodo-ide-ign).
 
