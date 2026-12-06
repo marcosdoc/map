@@ -11,7 +11,7 @@ Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base
 
 El visor utiliza OpenLayers 10.11.0, cargado desde jsDelivr. Permite ampliar y desplazar el mapa.
 
-La vista inicial encuadra toda la Comunidad de Madrid y se reajusta al cambiar el tamaño de la ventana.
+La vista inicial se centra en Madrid y ajusta su altura a los extremos norte y sur de la comunidad; se reajusta al cambiar el tamaño de la ventana.
 El encuadre se calcula a partir de los vértices de la [geometría oficial de la Comunidad de Madrid del IGN](https://api-features.ign.es/collections/administrativeunit/items/1174523?f=json), con código administrativo `34130000000`.
 
 Los cuatro extremos, expresados en grados de longitud y latitud, son:
@@ -21,8 +21,8 @@ Los cuatro extremos, expresados en grados de longitud y latitud, son:
 - Este: `-3.052983314`.
 - Norte: `41.165844755`.
 
-El desplazamiento queda limitado a ese encuadre rectangular. El zoom permite acercarse hasta el nivel 20 y alejarse hasta ver toda la comunidad, con un límite que se adapta al tamaño de la pantalla.
-La rotación está desactivada. El mapa se presenta centrado bajo el título, con márgenes y un marco visible. La cartografía se recorta en los cuatro bordes oficiales; las zonas del marco que quedan fuera de ese rectángulo se muestran vacías.
+El desplazamiento no tiene límites al este y oeste, y conserva los límites norte y sur de la comunidad. El zoom permite acercarse hasta el nivel 20; el alejamiento máximo se adapta a la altura del marco para respetar esos límites verticales.
+La rotación está desactivada. El mapa se presenta centrado bajo el título, con márgenes y un marco visible. La cartografía ocupa todo el marco, sin recorte horizontal. En pantallas estrechas se puede desplazar el mapa horizontalmente para ver toda la región.
 
 Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles en el mapa, con enlaces al productor y a la licencia.
 
