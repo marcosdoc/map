@@ -1,1 +1,81 @@
-# map
+# Mapa de la CAM
+
+Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base del IGN.
+
+## Cartografía base
+
+- Capa elegida: `IGNBaseGris` (Mapa Base de España del IGN en escala de grises).
+- Servicio de teselas utilizado: `https://tms-ign-base.idee.es/1.0.0/IGNBaseGris/{z}/{x}/{-y}.jpeg`.
+- Servicio WMTS: https://www.ign.es/wmts/ign-base
+- Fuente: [Servicios oficiales del IGN](https://www.ign.es/web/ide-area-nodo-ide-ign).
+
+El visor utiliza OpenLayers 10.11.0, cargado desde jsDelivr. Permite ampliar y desplazar el mapa.
+
+La vista inicial se centra en Madrid y ajusta su altura a los extremos norte y sur de la comunidad; se reajusta al cambiar el tamaño de la ventana.
+El encuadre se calcula a partir de los vértices de la [geometría oficial de la Comunidad de Madrid del IGN](https://api-features.ign.es/collections/administrativeunit/items/1174523?f=json), con código administrativo `34130000000`.
+
+Los cuatro extremos, expresados en grados de longitud y latitud, son:
+
+- Oeste: `-4.579076175`.
+- Sur: `39.884719334`.
+- Este: `-3.052983314`.
+- Norte: `41.165844755`.
+
+Los límites de navegación se calculan una sola vez al iniciar la página, usando los extremos norte y sur de Madrid y el ancho y la altura del marco. Los bordes este y oeste coinciden con el encuadre visible en ese momento.
+OpenLayers aplica esos límites directamente: al máximo alejamiento el mapa queda fijo y, al acercarlo, se puede desplazar dentro del encuadre inicial. El zoom permite acercarse hasta el nivel 20.
+La rotación está desactivada. El mapa se presenta centrado bajo el título, con márgenes y un marco visible. La cartografía ocupa todo el marco.
+
+Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles debajo del marco del mapa, con enlaces al productor y a la licencia.
+
+## Línea 1 de Metro
+
+El mapa incluye el trazado oficial Pinar de Chamartín–Valdecarros en azul `#009de3`, el color publicado por el CRTM. Las estaciones aparecen al superar el nivel de zoom 11 y sus nombres, al superar el 13.
+
+Los datos se cargan en línea desde el [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer):
+
+- [Recorrido, sentido 1](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/4): 32 tramos continuos, ordenados por `NUMEROORDEN`.
+- [Andenes, sentido 1](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/3): 33 puntos de estación que coinciden con los extremos de los tramos.
+
+Las consultas solicitan GeoJSON en EPSG:4326; OpenLayers lo transforma a la proyección del visor. Se conserva el atributo `FECHAACTUAL` de los datos originales. La información consultada corresponde al 13 de abril de 2026.
+
+Los créditos exteriores incluyen «Powered by CRTM» y un enlace a su [licencia de datos estáticos](https://www.crtm.es/licencia-de-uso). La página sigue pudiendo abrirse directamente desde `index.html` y necesita Internet para cargar la cartografía y los datos del CRTM.
+
+## Estructura
+
+```text
+map/
+├── index.html              # Entrada de la página
+├── src/
+│   ├── styles/
+│   │   ├── main.css        # Distribución de la página
+│   │   └── theme.css       # Estética y apariencia de los controles
+│   └── scripts/
+│       ├── constants.js    # Coordenadas, proyecciones y parámetros de la cartografía
+│       ├── map.js          # Funciones para crear y encuadrar el mapa
+│       ├── metro-line-1.js # Capas del trazado, estaciones y nombres de la línea 1
+│       └── main.js         # Ejecución principal y conexión de eventos
+├── assets/
+│   └── images/             # Imágenes e iconos
+└── data/                   # Datos geográficos y otros datos del mapa
+```
+
+Los archivos `.gitkeep` contienen un espacio como reserva.
+Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
+
+`index.html` carga OpenLayers, las constantes, las funciones del mapa, las capas de la línea 1 y la ejecución principal, en ese orden, mediante scripts con `defer`.
+
+## Estética
+
+La interfaz toma como referencia [Mini Metro](https://dinopoloclub.com/press/mini-metro/): fondo claro, tipografía geométrica y controles circulares.
+Los estilos visuales están en `src/styles/theme.css` y la distribución del marco, en `src/styles/main.css`.
+
+## Vista local
+
+Abre `index.html` en el navegador. Desde PowerShell, en la carpeta del proyecto:
+
+```powershell
+Start-Process .\index.html
+```
+
+Guarda los cambios y actualiza el navegador para verlos.
+Se necesita conexión a Internet para cargar OpenLayers y la cartografía del IGN.

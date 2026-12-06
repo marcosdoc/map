@@ -1,0 +1,42 @@
+/* Elimina el margen del navegador para aprovechar toda la ventana. */
+body {
+    margin: 0;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    /* vh sirve de respaldo; dvh se adapta al espacio visible en móviles. */
+    height: 100vh;
+    height: 100dvh;
+}
+
+/* Centra el mapa y deja margen alrededor del marco. */
+#map {
+    width: calc(100% - 80px);
+    margin: 0 auto;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Reserva espacio para que los créditos no cambien el tamaño inicial del mapa. */
+#map-attribution {
+    width: calc(100% - 80px);
+    min-height: 48px;
+    margin: 0 auto;
+    padding: 10px 0 20px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    #map,
+    #map-attribution {
+        width: calc(100% - 40px);
+    }
+
+    #map-attribution {
+        /* Reserva dos líneas para los créditos del IGN y del CRTM. */
+        min-height: 64px;
+        padding: 8px 0 16px;
+    }
+}

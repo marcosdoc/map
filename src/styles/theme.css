@@ -1,0 +1,164 @@
+/* Paleta clara y controles geométricos inspirados en Mini Metro. */
+:root {
+    color-scheme: light;
+    --paper: #f4f2eb;
+    --ink: #343331;
+    --muted: #6e6c65;
+    --accent: #d94b43;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Century Gothic", "Avenir Next", Avenir, "Trebuchet MS", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--paper);
+}
+
+/* La cabecera conserva únicamente el título. */
+.app-header {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 28px 40px 24px;
+}
+
+.app-eyebrow {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.app-heading h1 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1;
+}
+
+/* El fondo del visor y la cartografía comparten el tono del papel. */
+#map {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+}
+
+#map:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+/* El filtro se aplica solo al mapa base para conservar el azul de la línea. */
+#map .basemap-layer canvas {
+    filter: grayscale(1) sepia(0.1) brightness(0.93);
+}
+
+/* Se cambia la apariencia de los controles de zoom existentes. */
+#map .ol-zoom {
+    top: 24px;
+    right: 32px;
+    left: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+#map .ol-zoom button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#map .ol-zoom button:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+#map .ol-zoom button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Los créditos se alinean con el marco desde un contenedor exterior. */
+#map-attribution .ol-attribution {
+    position: static;
+    display: block;
+    max-width: none;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: right;
+    text-shadow: none;
+}
+
+#map-attribution .ol-attribution ul {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-shadow: none;
+}
+
+#map-attribution .ol-attribution a {
+    color: var(--ink);
+    text-underline-offset: 2px;
+}
+
+#map-attribution .ol-attribution li + li::before {
+    content: " · ";
+}
+
+#map-attribution .ol-attribution a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .app-header {
+        padding: 24px 20px 20px;
+    }
+
+    .app-heading h1 {
+        font-size: 34px;
+    }
+
+    .app-eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.14em;
+    }
+
+    #map .ol-zoom {
+        top: 16px;
+        right: 20px;
+    }
+}
