@@ -16,6 +16,10 @@ function createMap(target) {
 
     return new ol.Map({
         target,
+        // Muestra los créditos en el pie de página, fuera del marco del mapa.
+        controls: ol.control.defaults.defaults({
+            attributionOptions: { target: 'map-attribution' },
+        }),
         // Permite arrastrar y usar la rueda sin enfocar antes el contenedor.
         interactions: ol.interaction.defaults.defaults({ onFocusOnly: false }),
         layers: [

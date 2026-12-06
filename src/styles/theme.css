@@ -104,14 +104,14 @@ body {
     outline-offset: 4px;
 }
 
-/* Los créditos siguen siendo legibles sobre el fondo del mapa. */
-#map .ol-attribution {
-    right: 24px;
-    bottom: 16px;
-    max-width: calc(100% - 48px);
-    padding: 5px 8px;
+/* Los créditos se alinean con el marco desde un contenedor exterior. */
+#map-attribution .ol-attribution {
+    position: static;
+    display: block;
+    max-width: none;
+    padding: 0;
     border-radius: 0;
-    background: var(--paper);
+    background: transparent;
     color: var(--muted);
     font-family: inherit;
     font-size: 10px;
@@ -120,12 +120,20 @@ body {
     text-shadow: none;
 }
 
-#map .ol-attribution a {
+#map-attribution .ol-attribution ul {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-shadow: none;
+}
+
+#map-attribution .ol-attribution a {
     color: var(--ink);
     text-underline-offset: 2px;
 }
 
-#map .ol-attribution a:focus-visible {
+#map-attribution .ol-attribution a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
@@ -147,11 +155,5 @@ body {
     #map .ol-zoom {
         top: 16px;
         right: 20px;
-    }
-
-    #map .ol-attribution {
-        right: 12px;
-        bottom: 12px;
-        max-width: calc(100% - 24px);
     }
 }
