@@ -33,7 +33,8 @@ map/
 ├── index.html              # Entrada de la página
 ├── src/
 │   ├── styles/
-│   │   └── main.css        # Estilos
+│   │   ├── main.css        # Distribución de la página
+│   │   └── theme.css       # Estética y apariencia de los controles
 │   └── scripts/
 │       ├── constants.js    # Coordenadas, proyecciones y parámetros de la cartografía
 │       ├── map.js          # Funciones para crear y encuadrar el mapa
@@ -47,6 +48,11 @@ Los archivos `.gitkeep` contienen un espacio como reserva.
 Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
 
 `index.html` carga OpenLayers, las constantes, las funciones del mapa y la ejecución principal, en ese orden, mediante scripts con `defer`.
+
+## Estética
+
+La interfaz toma como referencia [Mini Metro](https://dinopoloclub.com/press/mini-metro/): fondo claro, tipografía geométrica, formas simples y controles circulares.
+Los estilos visuales están en `src/styles/theme.css`; los motivos de la cabecera son decorativos.
 
 ## Vista local
 
