@@ -1,1 +1,31 @@
 # map
+
+Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base del IGN.
+
+## Estructura
+
+```text
+map/
+├── index.html              # Entrada de la página
+├── src/
+│   ├── styles/
+│   │   └── main.css        # Estilos
+│   └── scripts/
+│       └── main.js         # Código JavaScript
+├── assets/
+│   └── images/             # Imágenes e iconos
+└── data/                   # Datos geográficos y otros datos del mapa
+```
+
+Los archivos `main.css`, `main.js` y `.gitkeep` contienen un espacio como reserva.
+Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
+
+## Vista local
+
+Abre `index.html` en el navegador. Desde PowerShell, en la carpeta del proyecto:
+
+```powershell
+Start-Process .\index.html
+```
+
+Guarda los cambios y actualiza el navegador para verlos.
