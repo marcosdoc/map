@@ -13,8 +13,6 @@ function createMap(target) {
         interactions: ol.interaction.defaults.defaults({ onFocusOnly: false }),
         layers: [
             new ol.layer.Tile({
-                // Recorta la cartografía en los cuatro extremos oficiales.
-                extent,
                 source: new ol.source.XYZ({
                     url: IGN_TILE_URL,
                     maxZoom: MAX_ZOOM,
@@ -26,10 +24,11 @@ function createMap(target) {
             }),
         ],
         view: new ol.View({
-            // Limita la navegación al encuadre de Madrid sin rebote en los bordes.
-            extent,
+            // Conserva los límites norte-sur y permite desplazarse libremente al este y oeste.
+            extent: [-Infinity, extent[1], Infinity, extent[3]],
             projection: MAP_PROJECTION,
-            showFullExtent: true,
+            // El alejamiento máximo mantiene los bordes norte y sur dentro del marco.
+            showFullExtent: false,
             smoothExtentConstraint: false,
             smoothResolutionConstraint: false,
             enableRotation: false,
@@ -38,7 +37,7 @@ function createMap(target) {
     });
 }
 
-// Muestra toda la comunidad dentro de los límites de navegación.
+// Centra la vista en Madrid y ajusta el zoom a los límites norte-sur.
 function fitMadrid(map) {
     map.getView().fit(getMadridExtent());
 }
