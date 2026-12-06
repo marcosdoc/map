@@ -1,4 +1,4 @@
-# map
+# Mapa de la CAM
 
 Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base del IGN.
 
