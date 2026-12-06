@@ -14,6 +14,9 @@ El visor utiliza OpenLayers 10.11.0, cargado desde jsDelivr. Permite ampliar y d
 La vista inicial encuadra toda la Comunidad de Madrid y se reajusta al cambiar el tamaño de la ventana.
 El encuadre usa las coordenadas del [servicio de unidades administrativas de IDEM](https://idem.comunidad.madrid/geoidem/UnidadesAdministrativas/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities), redondeadas hacia fuera.
 
+El desplazamiento queda limitado a ese encuadre rectangular. El zoom permite acercarse hasta el nivel 20 y alejarse hasta ver toda la comunidad, con un límite que se adapta al tamaño de la pantalla.
+La rotación está desactivada. Según las proporciones de la pantalla, pueden verse zonas vecinas alrededor del encuadre al mostrar la comunidad completa.
+
 Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles en el mapa, con enlaces al productor y a la licencia.
 
 ## Estructura
