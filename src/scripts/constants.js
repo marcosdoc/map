@@ -39,4 +39,5 @@ const METRO_LINES = [
     // El CRTM publica las líneas 7, 9 y 10 en dos tramos, con el mismo color.
     { id: '7a', color: '#f55c24', routeLayerId: 58, stationLayerId: 57 },
     { id: '7b', color: '#f55c24', routeLayerId: 61, stationLayerId: 60 },
+    { id: '8', color: '#eb6095', routeLayerId: 73, stationLayerId: 72 },
 ];
