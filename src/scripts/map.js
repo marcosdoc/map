@@ -6,6 +6,13 @@ function getMadridExtent() {
 // Crea el visor con la cartografía oficial y los límites de navegación de Madrid.
 function createMap(target) {
     const extent = getMadridExtent();
+    const element = document.getElementById(target);
+    const resolution = ol.extent.getHeight(extent) / element.clientHeight;
+    const centerX = ol.extent.getCenter(extent)[0];
+    const halfWidth = element.clientWidth * resolution / 2;
+
+    // Fija los límites al encuadre visible al iniciar la página.
+    const navigationExtent = [centerX - halfWidth, extent[1], centerX + halfWidth, extent[3]];
 
     return new ol.Map({
         target,
@@ -24,8 +31,8 @@ function createMap(target) {
             }),
         ],
         view: new ol.View({
-            // Conserva los límites norte-sur y permite desplazarse libremente al este y oeste.
-            extent: [-Infinity, extent[1], Infinity, extent[3]],
+            // OpenLayers limita el desplazamiento y el zoom dentro del encuadre inicial.
+            extent: navigationExtent,
             projection: MAP_PROJECTION,
             // El alejamiento máximo mantiene los bordes norte y sur dentro del marco.
             showFullExtent: false,
@@ -40,24 +47,4 @@ function createMap(target) {
 // Centra la vista en Madrid y ajusta el zoom a los límites norte-sur.
 function fitMadrid(map) {
     map.getView().fit(getMadridExtent());
-}
-
-// Bloquea el desplazamiento al alejar al máximo, sin desactivar las interacciones de zoom.
-function updatePanAvailability(map) {
-    const view = map.getView();
-    // Espera al final del gesto para no interrumpir un arrastre o un zoom táctil.
-    if (view.getInteracting()) {
-        return;
-    }
-
-    const extent = getMadridExtent();
-    const maximumResolution = ol.extent.getHeight(extent) / map.getSize()[1];
-    const canPan = view.getResolution() < maximumResolution * (1 - 1e-9);
-
-    map.getInteractions().forEach((interaction) => {
-        if (interaction instanceof ol.interaction.DragPan
-            || interaction instanceof ol.interaction.KeyboardPan) {
-            interaction.setActive(canPan);
-        }
-    });
 }
