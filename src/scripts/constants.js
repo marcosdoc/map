@@ -12,16 +12,23 @@ const MAP_ATTRIBUTION = '<a href="https://www.ign.es/">IGN</a> · '
     + '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> '
     + '<a href="https://www.scne.es/">scne.es</a>';
 
-// Capas oficiales del CRTM para el sentido Pinar de Chamartín–Valdecarros.
+// Servicio y parámetros comunes a las líneas de Metro del CRTM.
 const CRTM_METRO_SERVICE = 'https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer';
-const METRO_LINE_1 = {
-    color: '#009de3',
-    routeUrl: CRTM_METRO_SERVICE + '/4/query?where=1%3D1'
-        + '&outFields=OBJECTID,IDTRAMO,NUMEROLINEAUSUARIO,SENTIDO,NUMEROORDEN,DENOMINACION,CODIGOESTACION,FECHAACTUAL'
-        + '&orderByFields=NUMEROORDEN&outSR=4326&f=geojson',
-    stationsUrl: CRTM_METRO_SERVICE + '/3/query?where=1%3D1'
-        + '&outFields=OBJECTID,IDANDEN,CODIGOESTACION,CODIGOANDENCTM,DENOMINACIONESTACION,FECHAACTUAL'
-        + '&outSR=4326&f=geojson',
-    attribution: '<a href="https://www.crtm.es/">Powered by CRTM</a> '
-        + '(<a href="https://www.crtm.es/licencia-de-uso">datos en bruto</a>)',
+const CRTM_ATTRIBUTION = '<a href="https://www.crtm.es/">Powered by CRTM</a> '
+    + '(<a href="https://www.crtm.es/licencia-de-uso">datos en bruto</a>)';
+const METRO_FIELDS = {
+    route: 'OBJECTID,IDTRAMO,NUMEROLINEAUSUARIO,SENTIDO,NUMEROORDEN,DENOMINACION,CODIGOESTACION,FECHAACTUAL',
+    stations: 'OBJECTID,IDANDEN,CODIGOESTACION,CODIGOANDENCTM,DENOMINACIONESTACION,FECHAACTUAL',
 };
+const METRO_STYLE = {
+    paper: '#f4f2eb',
+    ink: '#343331',
+    labelFont: '11px "Century Gothic", "Trebuchet MS", sans-serif',
+    stationMinZoom: 11,
+    labelMinZoom: 13,
+};
+
+// Para incorporar otra línea basta con añadir sus capas y su color oficial.
+const METRO_LINES = [
+    { id: '1', color: '#009de3', routeLayerId: 4, stationLayerId: 3 },
+];

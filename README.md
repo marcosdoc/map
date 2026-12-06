@@ -52,7 +52,7 @@ map/
 │   └── scripts/
 │       ├── constants.js    # Coordenadas, proyecciones y parámetros de la cartografía
 │       ├── map.js          # Funciones para crear y encuadrar el mapa
-│       ├── metro-line-1.js # Capas del trazado, estaciones y nombres de la línea 1
+│       ├── metro.js        # Creación compartida de fuentes y capas de Metro
 │       └── main.js         # Ejecución principal y conexión de eventos
 ├── assets/
 │   └── images/             # Imágenes e iconos
@@ -62,7 +62,9 @@ map/
 Los archivos `.gitkeep` contienen un espacio como reserva.
 Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
 
-`index.html` carga OpenLayers, las constantes, las funciones del mapa, las capas de la línea 1 y la ejecución principal, en ese orden, mediante scripts con `defer`.
+`index.html` carga OpenLayers, las constantes, las funciones del mapa, las funciones compartidas de Metro y la ejecución principal, en ese orden, mediante scripts con `defer`.
+
+Las líneas se configuran en `METRO_LINES`, dentro de `src/scripts/constants.js`. `metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas por línea.
 
 ## Estética
 
