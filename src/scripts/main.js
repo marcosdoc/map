@@ -14,7 +14,7 @@ const map = new ol.Map({
         new ol.layer.Tile({
             source: new ol.source.XYZ({
                 // El servicio TMS numera las filas desde abajo; {-y} invierte la fila.
-                url: 'https://tms-ign-base.idee.es/1.0.0/IGNBaseTodo/{z}/{x}/{-y}.jpeg',
+                url: 'https://tms-ign-base.idee.es/1.0.0/IGNBaseGris/{z}/{x}/{-y}.jpeg',
                 maxZoom: 20,
                 crossOrigin: 'anonymous',
                 attributions: '<a href="https://www.ign.es/">IGN</a> · '
