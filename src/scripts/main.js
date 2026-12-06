@@ -1,9 +1,15 @@
 // OpenLayers se carga desde index.html antes de ejecutar este archivo.
-// Encuadre de IDEM redondeado hacia fuera: oeste, sur, este y norte.
+// Extremos de la geometría oficial del IGN: oeste, sur, este y norte.
 const madridExtent = ol.proj.transformExtent(
-    [-4.61, 39.87, -3.05, 41.17],
+    [-4.579076175, 39.884719334, -3.052983314, 41.165844755],
     'EPSG:4326',
     'EPSG:3857',
+);
+
+// Ajusta la proporción del contenedor para mostrar los cuatro extremos sin deformarlos.
+document.getElementById('map').style.setProperty(
+    '--map-aspect-ratio',
+    ol.extent.getWidth(madridExtent) / ol.extent.getHeight(madridExtent),
 );
 
 const map = new ol.Map({
@@ -12,6 +18,8 @@ const map = new ol.Map({
     interactions: ol.interaction.defaults.defaults({ onFocusOnly: false }),
     layers: [
         new ol.layer.Tile({
+            // Recorta la cartografía en los cuatro extremos oficiales.
+            extent: madridExtent,
             source: new ol.source.XYZ({
                 // El servicio TMS numera las filas desde abajo; {-y} invierte la fila.
                 url: 'https://tms-ign-base.idee.es/1.0.0/IGNBaseGris/{z}/{x}/{-y}.jpeg',
