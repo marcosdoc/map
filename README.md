@@ -35,7 +35,9 @@ map/
 │   ├── styles/
 │   │   └── main.css        # Estilos
 │   └── scripts/
-│       └── main.js         # Código JavaScript
+│       ├── constants.js    # Coordenadas, proyecciones y parámetros de la cartografía
+│       ├── map.js          # Funciones para crear y encuadrar el mapa
+│       └── main.js         # Ejecución principal y conexión de eventos
 ├── assets/
 │   └── images/             # Imágenes e iconos
 └── data/                   # Datos geográficos y otros datos del mapa
@@ -43,6 +45,8 @@ map/
 
 Los archivos `.gitkeep` contienen un espacio como reserva.
 Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
+
+`index.html` carga OpenLayers, las constantes, las funciones del mapa y la ejecución principal, en ese orden, mediante scripts con `defer`.
 
 ## Vista local
 
