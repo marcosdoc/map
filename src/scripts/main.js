@@ -26,15 +26,19 @@ const map = new ol.Map({
         }),
     ],
     view: new ol.View({
+        // Limita la navegación al encuadre de Madrid sin rebote en los bordes.
+        extent: madridExtent,
+        showFullExtent: true,
+        smoothExtentConstraint: false,
+        smoothResolutionConstraint: false,
+        enableRotation: false,
         maxZoom: 20,
     }),
 });
 
-// Muestra toda la comunidad y deja margen para los controles y los créditos.
+// Muestra toda la comunidad dentro de los límites de navegación.
 function fitMadrid() {
-    map.getView().fit(madridExtent, {
-        padding: [24, 24, 40, 24],
-    });
+    map.getView().fit(madridExtent);
 }
 
 fitMadrid();
