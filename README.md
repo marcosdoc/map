@@ -2,6 +2,12 @@
 
 Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base del IGN.
 
+## Cartografía base
+
+- Capa elegida: `IGNBaseTodo` (Mapa Base de España del IGN).
+- Servicio WMTS: https://www.ign.es/wmts/ign-base
+- Fuente: [Servicios oficiales del IGN](https://www.ign.es/web/ide-area-nodo-ide-ign).
+
 ## Estructura
 
 ```text
