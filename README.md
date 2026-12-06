@@ -21,9 +21,9 @@ Los cuatro extremos, expresados en grados de longitud y latitud, son:
 - Este: `-3.052983314`.
 - Norte: `41.165844755`.
 
-El desplazamiento horizontal se bloquea al alejar el mapa al máximo y se vuelve a activar al acercarlo. El bloqueo se aplica al arrastre con ratón o con gestos táctiles y a las flechas del teclado; los controles de zoom siguen disponibles.
-Al acercar el mapa, el desplazamiento no tiene límites al este y oeste, y conserva los límites norte y sur de la comunidad. El zoom permite acercarse hasta el nivel 20; el alejamiento máximo se adapta a la altura del marco para respetar esos límites verticales.
-La rotación está desactivada. El mapa se presenta centrado bajo el título, con márgenes y un marco visible. La cartografía ocupa todo el marco, sin recorte horizontal. En pantallas estrechas se puede desplazar el mapa horizontalmente para ver toda la región.
+Los límites de navegación se calculan una sola vez al iniciar la página, usando los extremos norte y sur de Madrid y el ancho y la altura del marco. Los bordes este y oeste coinciden con el encuadre visible en ese momento.
+OpenLayers aplica esos límites directamente: al máximo alejamiento el mapa queda fijo y, al acercarlo, se puede desplazar dentro del encuadre inicial. El zoom permite acercarse hasta el nivel 20.
+La rotación está desactivada. El mapa se presenta centrado bajo el título, con márgenes y un marco visible. La cartografía ocupa todo el marco.
 
 Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles en el mapa, con enlaces al productor y a la licencia.
 
