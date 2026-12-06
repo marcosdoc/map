@@ -22,7 +22,7 @@ Los cuatro extremos, expresados en grados de longitud y latitud, son:
 - Norte: `41.165844755`.
 
 El desplazamiento queda limitado a ese encuadre rectangular. El zoom permite acercarse hasta el nivel 20 y alejarse hasta ver toda la comunidad, con un límite que se adapta al tamaño de la pantalla.
-La rotación está desactivada. El contenedor mantiene la proporción de ese rectángulo en la proyección del visor y la cartografía se recorta en sus cuatro bordes.
+La rotación está desactivada. El marco ocupa todo el ancho y la altura disponible bajo el título. La cartografía se recorta en los cuatro bordes oficiales; las zonas del marco que quedan fuera de ese rectángulo se muestran vacías.
 
 Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles en el mapa, con enlaces al productor y a la licencia.
 
