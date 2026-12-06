@@ -1,5 +1,7 @@
+/* Reserva el espacio que necesita el visor para dibujar el mapa. */
 #map {
     width: 100%;
+    /* vh sirve de respaldo; dvh se adapta al espacio visible en móviles. */
     height: 80vh;
     height: 80dvh;
 }
