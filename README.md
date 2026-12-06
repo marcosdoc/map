@@ -27,6 +27,19 @@ La rotación está desactivada. El mapa se presenta centrado bajo el título, co
 
 Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles debajo del marco del mapa, con enlaces al productor y a la licencia.
 
+## Línea 1 de Metro
+
+El mapa incluye el trazado oficial Pinar de Chamartín–Valdecarros en azul `#009de3`, el color publicado por el CRTM. Las estaciones aparecen al superar el nivel de zoom 11 y sus nombres, al superar el 13.
+
+Los datos se cargan en línea desde el [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer):
+
+- [Recorrido, sentido 1](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/4): 32 tramos continuos, ordenados por `NUMEROORDEN`.
+- [Andenes, sentido 1](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/3): 33 puntos de estación que coinciden con los extremos de los tramos.
+
+Las consultas solicitan GeoJSON en EPSG:4326; OpenLayers lo transforma a la proyección del visor. Se conserva el atributo `FECHAACTUAL` de los datos originales. La información consultada corresponde al 13 de abril de 2026.
+
+Los créditos exteriores incluyen «Powered by CRTM» y un enlace a su [licencia de datos estáticos](https://www.crtm.es/licencia-de-uso). La página sigue pudiendo abrirse directamente desde `index.html` y necesita Internet para cargar la cartografía y los datos del CRTM.
+
 ## Estructura
 
 ```text
@@ -39,6 +52,7 @@ map/
 │   └── scripts/
 │       ├── constants.js    # Coordenadas, proyecciones y parámetros de la cartografía
 │       ├── map.js          # Funciones para crear y encuadrar el mapa
+│       ├── metro-line-1.js # Capas del trazado, estaciones y nombres de la línea 1
 │       └── main.js         # Ejecución principal y conexión de eventos
 ├── assets/
 │   └── images/             # Imágenes e iconos
@@ -48,7 +62,7 @@ map/
 Los archivos `.gitkeep` contienen un espacio como reserva.
 Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
 
-`index.html` carga OpenLayers, las constantes, las funciones del mapa y la ejecución principal, en ese orden, mediante scripts con `defer`.
+`index.html` carga OpenLayers, las constantes, las funciones del mapa, las capas de la línea 1 y la ejecución principal, en ese orden, mediante scripts con `defer`.
 
 ## Estética
 
