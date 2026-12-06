@@ -1,4 +1,4 @@
-/* Paleta clara y formas geométricas inspiradas en Mini Metro. */
+/* Paleta clara y controles geométricos inspirados en Mini Metro. */
 :root {
     color-scheme: light;
     --paper: #f4f2eb;
@@ -23,13 +23,11 @@ body {
     color: var(--paper);
 }
 
-/* La cabecera conserva únicamente el título y motivos decorativos. */
+/* La cabecera conserva únicamente el título. */
 .app-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     flex-shrink: 0;
-    gap: 24px;
     padding: 28px 40px 24px;
 }
 
@@ -51,44 +49,9 @@ body {
     line-height: 1;
 }
 
-.station-motif {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    pointer-events: none;
-}
-
-.station-symbol {
-    position: relative;
-    display: block;
-    width: 19px;
-    height: 19px;
-    border: 3px solid var(--ink);
-}
-
-.station-symbol--circle {
-    border-color: var(--accent);
-    border-radius: 50%;
-}
-
-.station-symbol--triangle {
-    width: 23px;
-    height: 21px;
-    border: 0;
-    background: var(--ink);
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.station-symbol--triangle::after {
-    position: absolute;
-    inset: 6px 5px 3px;
-    background: var(--paper);
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-    content: "";
-}
-
 /* El fondo del visor y la cartografía comparten el tono del papel. */
 #map {
+    border: 2px solid var(--ink);
     background: var(--paper);
 }
 
@@ -169,7 +132,6 @@ body {
 
 @media (max-width: 600px) {
     .app-header {
-        gap: 16px;
         padding: 24px 20px 20px;
     }
 
@@ -180,10 +142,6 @@ body {
     .app-eyebrow {
         font-size: 9px;
         letter-spacing: 0.14em;
-    }
-
-    .station-motif {
-        gap: 12px;
     }
 
     #map .ol-zoom {

@@ -11,9 +11,17 @@ main {
     height: 100dvh;
 }
 
-/* El marco ocupa todo el espacio que queda bajo el título. */
+/* Centra el mapa y deja margen alrededor del marco. */
 #map {
-    width: 100%;
+    width: calc(100% - 80px);
+    margin: 0 auto 32px;
     flex: 1;
     min-height: 0;
+}
+
+@media (max-width: 600px) {
+    #map {
+        width: calc(100% - 40px);
+        margin-bottom: 20px;
+    }
 }
