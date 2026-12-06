@@ -27,14 +27,18 @@ La rotación está desactivada. El mapa se presenta centrado bajo el título, co
 
 Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles debajo del marco del mapa, con enlaces al productor y a la licencia.
 
-## Línea 1 de Metro
+## Líneas de Metro
 
-El mapa incluye el trazado oficial Pinar de Chamartín–Valdecarros en azul `#009de3`, el color publicado por el CRTM. Las estaciones aparecen al superar el nivel de zoom 11 y sus nombres, al superar el 13.
+El mapa incluye los recorridos y colores oficiales de las líneas 1 y 2 publicados por el CRTM. Las estaciones aparecen al superar el nivel de zoom 11 y sus nombres, al superar el 13.
 
 Los datos se cargan en línea desde el [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer):
 
-- [Recorrido, sentido 1](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/4): 32 tramos continuos, ordenados por `NUMEROORDEN`.
-- [Andenes, sentido 1](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/3): 33 puntos de estación que coinciden con los extremos de los tramos.
+| Línea | Recorrido | Color | Tramos | Estaciones |
+| --- | --- | --- | --- | --- |
+| 1 | Pinar de Chamartín–Valdecarros | `#009de3` | [32](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/4) | [33](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/3) |
+| 2 | Las Rosas–Cuatro Caminos | `#f54029` | [19](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/13) | [20](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/12) |
+
+Se utiliza el sentido 1 de cada línea. Los tramos son continuos y están ordenados por `NUMEROORDEN`; los puntos de los andenes coinciden con sus extremos.
 
 Las consultas solicitan GeoJSON en EPSG:4326; OpenLayers lo transforma a la proyección del visor. Se conserva el atributo `FECHAACTUAL` de los datos originales. La información consultada corresponde al 13 de abril de 2026.
 
