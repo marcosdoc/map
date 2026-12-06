@@ -41,3 +41,23 @@ function createMap(target) {
 function fitMadrid(map) {
     map.getView().fit(getMadridExtent());
 }
+
+// Bloquea el desplazamiento al alejar al máximo, sin desactivar las interacciones de zoom.
+function updatePanAvailability(map) {
+    const view = map.getView();
+    // Espera al final del gesto para no interrumpir un arrastre o un zoom táctil.
+    if (view.getInteracting()) {
+        return;
+    }
+
+    const extent = getMadridExtent();
+    const maximumResolution = ol.extent.getHeight(extent) / map.getSize()[1];
+    const canPan = view.getResolution() < maximumResolution * (1 - 1e-9);
+
+    map.getInteractions().forEach((interaction) => {
+        if (interaction instanceof ol.interaction.DragPan
+            || interaction instanceof ol.interaction.KeyboardPan) {
+            interaction.setActive(canPan);
+        }
+    });
+}
