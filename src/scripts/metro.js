@@ -88,7 +88,7 @@ function createMetroNetwork(lines) {
     lines.forEach((line) => {
         const id = line.lineId || line.id;
         if (!network.has(id)) {
-            network.set(id, { id, layers: [] });
+            network.set(id, { id, color: line.color, layers: [] });
         }
         network.get(id).layers.push(...createMetroLineLayers(line));
     });

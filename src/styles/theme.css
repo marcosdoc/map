@@ -107,6 +107,13 @@ body {
     outline-offset: 3px;
 }
 
+/* Distingue las posiciones estimadas de una ubicación de trenes en tiempo real. */
+#metro-train-status {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
 /* El fondo del visor y la cartografía comparten el tono del papel. */
 #map {
     border: 2px solid var(--ink);

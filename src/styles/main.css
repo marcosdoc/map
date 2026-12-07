@@ -22,6 +22,14 @@ main {
     flex-shrink: 0;
 }
 
+/* Alinea la hora de la instantánea y el recuento de trenes con el marco. */
+#metro-train-status {
+    width: calc(100% - 80px);
+    margin: 0 auto;
+    padding-bottom: 12px;
+    flex-shrink: 0;
+}
+
 /* Centra el mapa y deja margen alrededor del marco. */
 #map {
     width: calc(100% - 80px);
@@ -41,6 +49,7 @@ main {
 
 @media (max-width: 600px) {
     #metro-line-controls,
+    #metro-train-status,
     #map,
     #map-attribution {
         width: calc(100% - 40px);
