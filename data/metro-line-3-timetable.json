@@ -1,0 +1,85 @@
+{
+  "timeZone": "Europe/Madrid",
+  "version": "26-27.A",
+  "checkedOn": "2026-12-07",
+  "displayName": "L3",
+  "circular": false,
+  "sources": ["https://crtm.es/media/rmndt4im/00_intervalos-invierno_26-27a.pdf","https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/22","https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/21"],
+  "holidaySources": ["https://www.comunidad.madrid/empleo/calendario-laboral-comunidad-madrid-municipios","https://www.comunidad.madrid/noticias/2026/09/30/comunidad-madrid-aprueba-calendario-laboral-2027-12-festivos-dos-fijaran-ayuntamientos","https://sede.madrid.es/portal/site/tramites/menuitem.b4c91589e7f6a5d829da39e5a8a409a0/?numPagina=2&target=texto&vgnextchannel=741d814231ede410VgnVCM1000000b205a0aRCRD&vgnextfmt=pd&vgnextoid=26ed12cc12441a10VgnVCM200000f921e388RCRD"],
+  "holidays": {
+    "2026": ["01-01","01-06","04-02","04-03","05-01","05-02","05-15","08-15","10-12","11-02","11-09","12-07","12-08","12-25"],
+    "2027": ["01-01","01-06","03-19","03-25","03-26","05-01","05-15","08-16","10-12","11-01","11-09","12-06","12-08","12-25"]
+  },
+  "serviceWindow": {
+    "firstMinute": 365,
+    "lastMinute": 1530
+  },
+  "frequencyPeriods": {
+    "weekday": [
+      [365,420,3,6.5],
+      [420,450,2.5,3.5],
+      [450,570,2,3],
+      [570,660,3,4],
+      [660,840,4,5],
+      [840,1200,3,4],
+      [1200,1260,3.5,4.5],
+      [1260,1320,4.5,5.5],
+      [1320,1380,6,7],
+      [1380,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ],
+    "friday": [
+      [365,420,3,6.5],
+      [420,450,2.5,3.5],
+      [450,570,2,3],
+      [570,660,3,4],
+      [660,840,4,5],
+      [840,960,2.5,3.5],
+      [960,1320,3.5,4.5],
+      [1320,1380,5.5,6.5],
+      [1380,1500,7.5,7.5],
+      [1500,1560,10,10]
+    ],
+    "saturday": [
+      [365,420,7,9],
+      [420,540,7,8],
+      [540,600,6,7],
+      [600,960,5,6],
+      [960,1320,3.5,4.5],
+      [1320,1380,5,6],
+      [1380,1500,7.5,7.5],
+      [1500,1560,10,10]
+    ],
+    "sunday": [
+      [365,420,7,9],
+      [420,600,7,8],
+      [600,1020,5.5,6.5],
+      [1020,1320,4,5],
+      [1320,1380,6,7],
+      [1380,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ]
+  },
+  "directions": [
+    {
+      "id": "3-forward",
+      "destination": "MONCLOA",
+      "stationCodes": ["349","273","272","271","270","269","268","267","43","44","45","46","47","48","49","50","51","52","53"],
+      "runningMinutes": [0,7.22,11.14,13.7,16.07,18.8,20.26,22.76,25.32,27.09,28.37,30.24,31.34,33.63,34.71,36.07,37.18,38.28,39.8]
+    },
+    {
+      "id": "3-reverse",
+      "destination": "EL CASAR",
+      "stationCodes": ["53","52","51","50","49","48","47","46","45","44","43","267","268","269","270","271","272","273","349"],
+      "runningMinutes": [0,1.52,2.62,3.73,5.09,6.17,8.46,9.56,11.43,12.71,14.48,17.04,19.54,21,23.73,26.1,28.66,32.58,39.8]
+    }
+  ],
+  "description": "Posiciones estimadas por frecuencia del tramo 3 de Metro de Madrid.",
+  "notes": {
+    "frequencyPeriods": "[inicio, fin, intervalo mínimo, intervalo máximo], en minutos del día de servicio. Se usa el punto medio del intervalo, también en las franjas marcadas con asterisco: no son salidas exactas.",
+    "runningMinutes": "Duraciones acumuladas aproximadas: LONGITUDTRAMOANTERIOR / VELOCIDADTRAMOANTERIOR × 0,06 en el sentido 1 del GeoJSON del CRTM; se invierten los tramos para la vuelta. No son horas de paso publicadas.",
+    "serviceWindow": "Ventana de referencia del modelo 06:05–25:30. El último viaje estimado termina después de completar su recorrido; no reproduce las salidas exactas de cierre ni las incorporaciones intermedias de apertura.",
+    "circular": "Los trenes invierten el sentido en los extremos de este tramo, sin atravesar los cambios de tren de la línea.",
+    "holidays": "Calendario de referencia autonómico y local de Madrid, compartido con L1 y L2. No modela fiestas locales adicionales de otros municipios, obras ni servicios especiales."
+  }
+}
