@@ -11,17 +11,18 @@ Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base
 
 El visor utiliza OpenLayers 10.11.0, cargado desde jsDelivr. Permite ampliar y desplazar el mapa.
 
-La vista inicial se centra en Madrid y ajusta su altura a los extremos norte y sur de la comunidad; se reajusta al cambiar el tamaño de la ventana.
-El encuadre se calcula a partir de los vértices de la [geometría oficial de la Comunidad de Madrid del IGN](https://api-features.ign.es/collections/administrativeunit/items/1174523?f=json), con código administrativo `34130000000`.
+La vista inicial muestra el espacio ocupado por la red de Metro de Madrid. El encuadre abarca todos los recorridos de las líneas 1 a 12 y el ramal R, y se reajusta al cambiar el tamaño de la ventana.
+Las coordenadas se han calculado a partir de los vértices GeoJSON del [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer) y quedan guardadas en `METRO_BOUNDS`, dentro de `src/scripts/constants.js`.
 
 Los cuatro extremos, expresados en grados de longitud y latitud, son:
 
-- Oeste: `-4.579076175`.
-- Sur: `39.884719334`.
-- Este: `-3.052983314`.
-- Norte: `41.165844755`.
+- Oeste: `-3.875562117`.
+- Sur: `40.281632670`.
+- Este: `-3.447598922`.
+- Norte: `40.559841808`.
 
-Los límites de navegación se calculan una sola vez al iniciar la página, usando los extremos norte y sur de Madrid y el ancho y la altura del marco. Los bordes este y oeste coinciden con el encuadre visible en ese momento.
+El encuadre ajusta tanto el ancho como el alto de la red al tamaño del marco, con un margen de 24 píxeles para separar las líneas de sus bordes. Así se muestra la red completa también en pantallas estrechas.
+Los límites de navegación se calculan una sola vez al iniciar la página y coinciden con ese encuadre inicial. Al cambiar las proporciones de la ventana, se conserva visible toda la extensión.
 OpenLayers aplica esos límites directamente: al máximo alejamiento el mapa queda fijo y, al acercarlo, se puede desplazar dentro del encuadre inicial. El zoom permite acercarse hasta el nivel 20.
 La rotación está desactivada. El mapa se presenta centrado bajo el título, con márgenes y un marco visible. La cartografía ocupa todo el marco.
 
@@ -30,6 +31,14 @@ Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles d
 ## Líneas de Metro
 
 El mapa incluye los recorridos y colores oficiales de las líneas 1 a 12 y el ramal Ópera–Príncipe Pío (R), publicados por el CRTM. Las estaciones aparecen al superar el nivel de zoom 11 y sus nombres, al superar el 13.
+
+Encima del mapa hay un botón con el logotipo de cada línea. Todas empiezan activadas; al pulsar un botón se ocultan o muestran su recorrido, sus estaciones y sus nombres, sin cambiar el encuadre. Las líneas 7, 9 y 10 controlan sus dos tramos con un único botón. Los botones de las líneas ocultas aparecen atenuados y con el borde discontinuo.
+
+El botón «Todas», con el mismo formato cuadrado, oculta la red completa cuando todas las líneas están activadas. Si hay alguna oculta, activa todas. Su estado se actualiza al usar los botones individuales: activo, inactivo o parcial (`aria-pressed="mixed"`), según las líneas visibles.
+
+Los botones también se pueden recorrer con Tab y activar con Enter o espacio. Su estado se indica mediante `aria-pressed`. Al recargar la página vuelven a mostrarse todas las líneas.
+
+Los logotipos SVG se guardan en `assets/images/metro/` y proceden del [directorio de iconos de Metro de Madrid](https://www.metromadrid.es/themes/custom/buson8/images/icons-line/linea-1.svg). Se utiliza `linea-N.svg` para cada número, excepto las fuentes `linea-6-circular.svg`, `linea-12-metrosur.svg` y `ramal.svg`, guardadas localmente como `linea-6.svg`, `linea-12.svg` y `linea-R.svg`.
 
 Los datos se cargan en línea desde el [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer):
 
@@ -73,18 +82,21 @@ map/
 │       ├── constants.js    # Coordenadas, proyecciones y parámetros de la cartografía
 │       ├── map.js          # Funciones para crear y encuadrar el mapa
 │       ├── metro.js        # Creación compartida de fuentes y capas de Metro
+│       ├── metro-controls.js # Botones para mostrar u ocultar líneas completas
 │       └── main.js         # Ejecución principal y conexión de eventos
 ├── assets/
-│   └── images/             # Imágenes e iconos
+│   └── images/
+│       └── metro/          # Logotipos SVG de las líneas de Metro
 └── data/                   # Datos geográficos y otros datos del mapa
 ```
 
 Los archivos `.gitkeep` contienen un espacio como reserva.
 Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
 
-`index.html` carga OpenLayers, las constantes, las funciones del mapa, las funciones compartidas de Metro y la ejecución principal, en ese orden, mediante scripts con `defer`.
+`index.html` carga OpenLayers, las constantes, las funciones del mapa, las funciones compartidas de Metro, los controles de líneas y la ejecución principal, en ese orden, mediante scripts con `defer`.
 
 Las líneas se configuran en `METRO_LINES`, dentro de `src/scripts/constants.js`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
+El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no existe, se utiliza `id`. `createMetroNetwork` reúne las capas de cada línea y `metro-controls.js` se encarga de su visibilidad. Los controles se crean antes de medir el marco para que el encuadre inicial tenga en cuenta el espacio que ocupan.
 
 ## Estética
 

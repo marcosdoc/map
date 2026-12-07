@@ -1,9 +1,12 @@
 // Inicia el mapa una vez cargados OpenLayers, las constantes y las funciones.
+const metroLines = createMetroNetwork(METRO_LINES);
+// Prepara los botones antes de medir el espacio disponible para el mapa.
+createMetroLineControls('metro-line-controls', metroLines);
 const map = createMap('map');
-METRO_LINES.forEach((line) => {
-    map.getLayers().extend(createMetroLineLayers(line));
+metroLines.forEach((line) => {
+    map.getLayers().extend(line.layers);
 });
-fitMadrid(map);
+fitMetro(map);
 
 // Reajusta el encuadre cuando cambia el tamaño de la ventana o su orientación.
-map.on('change:size', () => fitMadrid(map));
+map.on('change:size', () => fitMetro(map));

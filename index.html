@@ -14,6 +14,7 @@
     <script src="./src/scripts/constants.js" defer></script>
     <script src="./src/scripts/map.js" defer></script>
     <script src="./src/scripts/metro.js" defer></script>
+    <script src="./src/scripts/metro-controls.js" defer></script>
     <script src="./src/scripts/main.js" defer></script>
 </head>
 
@@ -25,6 +26,8 @@
                 <h1>Madrid</h1>
             </div>
         </header>
+        <!-- Cada botón permite mostrar u ocultar una línea completa de Metro. -->
+        <div id="metro-line-controls" role="group" aria-label="Líneas de Metro visibles"></div>
         <!-- OpenLayers dibuja aquí el mapa; tabindex permite enfocarlo con el teclado. -->
         <div id="map" tabindex="0"></div>
         <!-- Los créditos quedan fuera del marco y siguen vinculados a la cartografía. -->

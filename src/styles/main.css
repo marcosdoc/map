@@ -11,6 +11,17 @@ main {
     height: 100dvh;
 }
 
+/* Los botones se adaptan al ancho disponible sin cubrir la cartografía. */
+#metro-line-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: calc(100% - 80px);
+    margin: 0 auto;
+    padding-bottom: 16px;
+    flex-shrink: 0;
+}
+
 /* Centra el mapa y deja margen alrededor del marco. */
 #map {
     width: calc(100% - 80px);
@@ -29,6 +40,7 @@ main {
 }
 
 @media (max-width: 600px) {
+    #metro-line-controls,
     #map,
     #map-attribution {
         width: calc(100% - 40px);
