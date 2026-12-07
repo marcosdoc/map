@@ -34,6 +34,8 @@ El mapa incluye los recorridos y colores oficiales de las líneas 1 a 12 y el ra
 
 Encima del mapa hay un botón con el logotipo de cada línea. Todas empiezan activadas; al pulsar un botón se ocultan o muestran su recorrido, sus estaciones y sus nombres, sin cambiar el encuadre. Las líneas 7, 9 y 10 controlan sus dos tramos con un único botón. Los botones de las líneas ocultas aparecen atenuados y con el borde discontinuo.
 
+El botón «Todas», con el mismo formato cuadrado, oculta la red completa cuando todas las líneas están activadas. Si hay alguna oculta, activa todas. Su estado se actualiza al usar los botones individuales: activo, inactivo o parcial (`aria-pressed="mixed"`), según las líneas visibles.
+
 Los botones también se pueden recorrer con Tab y activar con Enter o espacio. Su estado se indica mediante `aria-pressed`. Al recargar la página vuelven a mostrarse todas las líneas.
 
 Los logotipos SVG se guardan en `assets/images/metro/` y proceden del [directorio de iconos de Metro de Madrid](https://www.metromadrid.es/themes/custom/buson8/images/icons-line/linea-1.svg). Se utiliza `linea-N.svg` para cada número, excepto las fuentes `linea-6-circular.svg`, `linea-12-metrosur.svg` y `ramal.svg`, guardadas localmente como `linea-6.svg`, `linea-12.svg` y `linea-R.svg`.

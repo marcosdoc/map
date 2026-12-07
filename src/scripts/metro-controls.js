@@ -2,6 +2,40 @@
 function createMetroLineControls(target, lines) {
     const controls = document.getElementById(target);
     const buttons = document.createDocumentFragment();
+    const lineControls = [];
+
+    const allButton = document.createElement('button');
+    allButton.type = 'button';
+    allButton.className = 'metro-line-button metro-all-lines-button';
+    allButton.setAttribute('aria-label', 'Todas las líneas');
+    allButton.setAttribute('aria-controls', 'map');
+
+    const badge = document.createElement('span');
+    badge.className = 'metro-line-badge';
+    badge.textContent = 'Todas';
+    allButton.append(badge);
+    buttons.append(allButton);
+
+    // Comparte la actualización de capas y botones entre el control individual y el global.
+    const setLineVisible = (line, button, visible) => {
+        line.layers.forEach((layer) => layer.setVisible(visible));
+        button.setAttribute('aria-pressed', String(visible));
+        button.title = `${visible ? 'Ocultar' : 'Mostrar'} ${button.getAttribute('aria-label')}`;
+    };
+
+    const updateAllButton = () => {
+        const activeCount = lineControls.filter(({ button }) => button.getAttribute('aria-pressed') === 'true').length;
+        const allVisible = activeCount === lineControls.length;
+        allButton.setAttribute('aria-pressed', allVisible ? 'true' : activeCount === 0 ? 'false' : 'mixed');
+        allButton.title = `${allVisible ? 'Ocultar' : 'Mostrar'} todas las líneas`;
+    };
+
+    // Si hay una selección parcial, la siguiente pulsación muestra todas las líneas.
+    allButton.addEventListener('click', () => {
+        const visible = allButton.getAttribute('aria-pressed') !== 'true';
+        lineControls.forEach(({ line, button }) => setLineVisible(line, button, visible));
+        updateAllButton();
+    });
 
     lines.forEach((line) => {
         const name = line.id === 'R' ? 'Ramal Ópera–Príncipe Pío' : `Línea ${line.id}`;
@@ -25,12 +59,13 @@ function createMetroLineControls(target, lines) {
 
         button.addEventListener('click', () => {
             const visible = button.getAttribute('aria-pressed') !== 'true';
-            line.layers.forEach((layer) => layer.setVisible(visible));
-            button.setAttribute('aria-pressed', String(visible));
-            button.title = `${visible ? 'Ocultar' : 'Mostrar'} ${name}`;
+            setLineVisible(line, button, visible);
+            updateAllButton();
         });
+        lineControls.push({ line, button });
         buttons.append(button);
     });
 
+    updateAllButton();
     controls.replaceChildren(buttons);
 }
