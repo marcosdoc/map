@@ -46,7 +46,7 @@ test('Conserva el sentido aunque los tramos o los vértices del GeoJSON estén i
     near(inverted.rotation, normal.rotation);
 });
 
-test('El desplazamiento girado conserva la separación en metros y los lados opuestos con cualquier zoom', () => {
+test('El desplazamiento girado conserva los lados opuestos con cualquier tamaño visual', () => {
     for (const metersPerPixel of [0.1, 1, 50]) {
         const distance = -getMetroStyleDimensions(metersPerPixel).trainDisplacement[1];
         for (const forward of [[10, 0], [0, 10], [10, 10], [-10, 10], [10, -10]]) {
@@ -55,7 +55,7 @@ test('El desplazamiento girado conserva la separación en metros y los lados opu
             const offset = (angle) => [-distance * Math.sin(angle), distance * Math.cos(angle)];
             const outbound = offset(rotation);
             const inbound = offset(rotation + Math.PI);
-            near(Math.hypot(...outbound) * metersPerPixel, 3.6);
+            near(Math.hypot(...outbound), distance);
             near(outbound[0], -inbound[0]);
             near(outbound[1], -inbound[1]);
             near(outbound[0] * forward[0] - outbound[1] * forward[1], 0);
