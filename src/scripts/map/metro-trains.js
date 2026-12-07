@@ -7,6 +7,7 @@ import { getMetroTrackPlacement } from './metro-track.js';
 // Conserva una sola capa y actualiza sus trenes según la hora elegida en el reloj.
 export function createMetroTrains(line, timetable, statusTarget) {
     const status = document.getElementById(statusTarget);
+    const lineName = `L${line.id}`;
     const dateFormat = new Intl.DateTimeFormat('es-ES', { timeZone: timetable.timeZone, dateStyle: 'short' });
     const source = new ol.source.Vector({
         attributions: line.attribution,
@@ -52,10 +53,10 @@ export function createMetroTrains(line, timetable, statusTarget) {
         }
         if (!serviceTime.calendarKnown) {
             clearTrains();
-            showStatus(`L1 · No hay calendario de horarios para ${serviceTime.serviceDate.slice(0, 4)}`);
+            showStatus(`${lineName} · No hay calendario de horarios para ${serviceTime.serviceDate.slice(0, 4)}`);
             return;
         }
-        const summary = `L1 · ${trains.length} trenes estimados · ${dateFormat.format(selectedTime)}`;
+        const summary = `${lineName} · ${trains.length} trenes estimados · ${dateFormat.format(selectedTime)}`;
         if (trains.length === 0) {
             clearTrains();
             showStatus(summary);
@@ -63,13 +64,13 @@ export function createMetroTrains(line, timetable, statusTarget) {
         }
         if (failed.size > 0) {
             clearTrains();
-            showStatus(`L1 · No se han podido cargar las vías o estaciones de los trenes`);
+            showStatus(`${lineName} · No se han podido cargar las vías o estaciones de los trenes`);
             return;
         }
         const missingSources = [stationSource, routeSource].filter((item) => item.getFeatures().length === 0);
         if (missingSources.length > 0) {
             clearTrains();
-            showStatus(`L1 · Cargando trenes estimados…`);
+            showStatus(`${lineName} · Cargando trenes estimados…`);
             // Carga también las vías si la línea está oculta al cambiar la hora.
             const projection = ol.proj.get(MAP_PROJECTION);
             for (const item of missingSources) {
@@ -83,7 +84,7 @@ export function createMetroTrains(line, timetable, statusTarget) {
         const stations = new Map(stationSource.getFeatures().map((feature) => [feature.get('CODIGOESTACION'), feature]));
         if (trains.some((train) => !stations.has(train.stationCode))) {
             clearTrains();
-            showStatus(`L1 · No se han podido localizar todas las estaciones de los trenes`);
+            showStatus(`${lineName} · No se han podido localizar todas las estaciones de los trenes`);
             return;
         }
         const nextSignature = trains.map((train) => `${train.id}:${train.stationCode}`).join('|');
@@ -111,7 +112,7 @@ export function createMetroTrains(line, timetable, statusTarget) {
         }
         if ([...placements.values()].some((placement) => !placement)) {
             clearTrains();
-            showStatus(`L1 · No se han podido localizar las vías de los trenes`);
+            showStatus(`${lineName} · No se han podido localizar las vías de los trenes`);
             return;
         }
         showStatus(summary);
