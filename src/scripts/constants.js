@@ -30,7 +30,7 @@ const METRO_STYLE = {
     labelMinZoom: 13,
 };
 
-// Para incorporar otra línea basta con añadir sus capas y su color oficial.
+// Capas y color oficiales de cada tramo de la red de Metro.
 const METRO_LINES = [
     { id: '1', color: '#009de3', routeLayerId: 4, stationLayerId: 3 },
     { id: '2', color: '#f54029', routeLayerId: 13, stationLayerId: 12 },
@@ -38,14 +38,14 @@ const METRO_LINES = [
     { id: '4', color: '#be5416', routeLayerId: 31, stationLayerId: 30 },
     { id: '5', color: '#8fd400', routeLayerId: 40, stationLayerId: 39 },
     { id: '6', color: '#706f6e', routeLayerId: 49, stationLayerId: 48 },
-    // El CRTM publica las líneas 7, 9 y 10 en dos tramos, con el mismo color.
-    { id: '7a', color: '#f55c24', routeLayerId: 58, stationLayerId: 57 },
-    { id: '7b', color: '#f55c24', routeLayerId: 61, stationLayerId: 60 },
+    // lineId agrupa los dos tramos operativos bajo un único botón por línea.
+    { id: '7a', lineId: '7', color: '#f55c24', routeLayerId: 58, stationLayerId: 57 },
+    { id: '7b', lineId: '7', color: '#f55c24', routeLayerId: 61, stationLayerId: 60 },
     { id: '8', color: '#eb6095', routeLayerId: 73, stationLayerId: 72 },
-    { id: '9A', color: '#7b1265', routeLayerId: 82, stationLayerId: 81 },
-    { id: '9B', color: '#7b1265', routeLayerId: 85, stationLayerId: 84 },
-    { id: '10a', color: '#004287', routeLayerId: 97, stationLayerId: 96 },
-    { id: '10b', color: '#004287', routeLayerId: 100, stationLayerId: 99 },
+    { id: '9A', lineId: '9', color: '#7b1265', routeLayerId: 82, stationLayerId: 81 },
+    { id: '9B', lineId: '9', color: '#7b1265', routeLayerId: 85, stationLayerId: 84 },
+    { id: '10a', lineId: '10', color: '#004287', routeLayerId: 97, stationLayerId: 96 },
+    { id: '10b', lineId: '10', color: '#004287', routeLayerId: 100, stationLayerId: 99 },
     { id: '11', color: '#009b3a', routeLayerId: 112, stationLayerId: 111 },
     { id: '12', color: '#9c9100', routeLayerId: 121, stationLayerId: 120 },
     { id: 'R', color: '#000000', routeLayerId: 130, stationLayerId: 129 },

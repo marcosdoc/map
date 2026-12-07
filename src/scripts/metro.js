@@ -81,3 +81,16 @@ function createMetroLineLayers(line) {
 
     return [routeLayer, stationLayer, labelLayer];
 }
+
+// Agrupa las capas de todos los tramos que pertenecen a la misma línea pública.
+function createMetroNetwork(lines) {
+    const network = new Map();
+    lines.forEach((line) => {
+        const id = line.lineId || line.id;
+        if (!network.has(id)) {
+            network.set(id, { id, layers: [] });
+        }
+        network.get(id).layers.push(...createMetroLineLayers(line));
+    });
+    return [...network.values()];
+}
