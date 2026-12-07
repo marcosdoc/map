@@ -88,7 +88,11 @@ Junto a los botones de las líneas hay un reloj con un deslizador de 00:00 a 23:
 
 El reloj aplica los cambios de hora de Madrid: una hora inexistente en primavera avanza al siguiente tramo válido; en otoño se conserva la ocurrencia de la hora repetida desde la que se está ajustando.
 
-Debajo de los controles se indican la fecha y el número de trenes estimados de cada tramo. Los estados se distribuyen en columnas y tienen un alto máximo con desplazamiento para conservar espacio para el mapa en móvil. Los vagones tienen una silueta rectangular sencilla con esquinas redondeadas, del color de su línea, inspirada en Mini Metro. Se sitúan sobre el punto de la vía más próximo a la estación y giran con la tangente local del trazado. La ida y la vuelta quedan a lados opuestos de la vía, con una separación perpendicular de 8 píxeles respecto al eje para cada sentido, independiente del zoom. Cada botón controla también todos los trenes de su línea; «Todas» controla la red completa. Cambiar o reiniciar la hora conserva las líneas ocultas y el encuadre del mapa.
+Debajo de los controles se indican la fecha y el número de trenes estimados de cada tramo. Los estados se distribuyen en columnas y tienen un alto máximo con desplazamiento para conservar espacio para el mapa en móvil. Los vagones tienen una silueta rectangular sencilla con esquinas redondeadas, del color de su línea, inspirada en Mini Metro. Se sitúan sobre el punto de la vía más próximo a la estación y giran con la tangente local del trazado. La ida y la vuelta quedan a lados opuestos de la vía. Cada botón controla también todos los trenes de su línea; «Todas» controla la red completa. Cambiar o reiniciar la hora conserva las líneas ocultas y el encuadre del mapa.
+
+La línea tiene un ancho de referencia de **4 metros**, aproximando el de un andén: la [descripción de Metrosur de la Comunidad de Madrid](https://www.comunidad.madrid/transporte/linea-12-metrosur-metro-madrid) sitúa la anchura habitual de sus andenes entre 4 y 4,30 m. Es una referencia visual para el trazo, no una medición de la caja de vías de cada línea. Los vagones se representan con unas dimensiones de referencia de **16 × 2,4 m**, un borde de 0,2 m y un hueco de 0,4 m respecto al trazo de color; cada centro queda a 3,6 m del eje. El contorno de la línea añade 0,4 m por lado.
+
+Todas estas medidas están en `METRO_DIMENSIONS`, dentro de `config/constants.js`. Se convierten a píxeles con la resolución local de OpenLayers, corrigiendo la distorsión de EPSG:3857 según la latitud. Su tamaño sobre el terreno es constante: al alejar la vista, vías y vagones se ven más pequeños; al acercarla, se amplían junto con la cartografía. No se aplica un tamaño mínimo o máximo en píxeles. Los círculos de las estaciones y sus etiquetas conservan su tamaño de interfaz.
 
 Las líneas 7, 9 y 10 mantienen dos servicios independientes: los trenes utilizan únicamente las vías y estaciones de su tramo y no atraviesan los puntos de cambio de tren. Las líneas 6 y 12 incluyen el tramo de cierre de la circular; su orientación utiliza también los vecinos de la estación de origen a través de ese cierre.
 
@@ -151,7 +155,8 @@ map/
 │       │   ├── map.js      # Creación y encuadre del mapa
 │       │   ├── metro.js    # Fuentes y capas de las líneas
 │       │   ├── metro-trains.js # Vagones orientados y separados por sentido
-│       │   └── metro-track.js  # Posición y tangente local sobre la vía
+│       │   ├── metro-track.js  # Posición y tangente local sobre la vía
+│       │   └── metro-scale.js  # Dimensiones constantes en metros sobre el terreno
 │       ├── schedule/
 │       │   ├── clock-time.js # Conversión de horas del reloj a la zona de Madrid
 │       │   ├── service-time.js # Hora española y calendario del día de servicio
@@ -172,6 +177,7 @@ map/
     ├── clock-time.test.cjs      # Selección horaria y cambios de hora
     ├── data-loader.test.cjs     # Carga JSON, errores y formato de los datos
     ├── metro-track.test.cjs     # Tangente local y separación de sentidos
+    ├── metro-scale.test.cjs     # Escala física constante de vías y vagones
     ├── frequency-trains.test.cjs # Frecuencias, límites y cierre circular
     ├── network-timetables.test.cjs # Cobertura y recorridos de toda la red
     ├── train-schedule.test.cjs  # Fechas, calendario y posiciones de la línea 1
