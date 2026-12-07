@@ -1,0 +1,76 @@
+{
+  "timeZone": "Europe/Madrid",
+  "version": "26-27.A",
+  "checkedOn": "2026-12-07",
+  "displayName": "L5",
+  "circular": false,
+  "sources": ["https://crtm.es/media/rmndt4im/00_intervalos-invierno_26-27a.pdf","https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/40","https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/39"],
+  "holidaySources": ["https://www.comunidad.madrid/empleo/calendario-laboral-comunidad-madrid-municipios","https://www.comunidad.madrid/noticias/2026/09/30/comunidad-madrid-aprueba-calendario-laboral-2027-12-festivos-dos-fijaran-ayuntamientos","https://sede.madrid.es/portal/site/tramites/menuitem.b4c91589e7f6a5d829da39e5a8a409a0/?numPagina=2&target=texto&vgnextchannel=741d814231ede410VgnVCM1000000b205a0aRCRD&vgnextfmt=pd&vgnextoid=26ed12cc12441a10VgnVCM200000f921e388RCRD"],
+  "holidays": {
+    "2026": ["01-01","01-06","04-02","04-03","05-01","05-02","05-15","08-15","10-12","11-02","11-09","12-07","12-08","12-25"],
+    "2027": ["01-01","01-06","03-19","03-25","03-26","05-01","05-15","08-16","10-12","11-01","11-09","12-06","12-08","12-25"]
+  },
+  "serviceWindow": {
+    "firstMinute": 365,
+    "lastMinute": 1530
+  },
+  "frequencyPeriods": {
+    "weekday": [
+      [365,420,5,9],
+      [420,450,4,5],
+      [450,570,3,4],
+      [570,660,4,5],
+      [660,1080,4.5,5.5],
+      [1080,1200,4,5],
+      [1200,1320,4.5,5.5],
+      [1320,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ],
+    "friday": [
+      [365,420,5,9],
+      [420,450,4,5],
+      [450,570,3,4],
+      [570,660,4,5],
+      [660,1260,4.5,5.5],
+      [1260,1320,5,6],
+      [1320,1440,7.5,7.5],
+      [1440,1560,10,10]
+    ],
+    "saturday": [
+      [365,420,7,9],
+      [420,600,7,8],
+      [600,1320,6,7],
+      [1320,1440,7.5,7.5],
+      [1440,1560,10,10]
+    ],
+    "sunday": [
+      [365,420,7,9],
+      [420,660,7,8],
+      [660,1320,5.5,6.5],
+      [1320,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ]
+  },
+  "directions": [
+    {
+      "id": "5-forward",
+      "destination": "CASA DE CAMPO",
+      "stationCodes": ["252","253","74","75","76","77","78","79","80","81","82","83","84","85","86","87","88","89","90","91","92","93","94","95","96","97","98","99","100","101","102","103"],
+      "runningMinutes": [0,1.89,5.53,8.06,10.07,12.49,13.87,15.23,17.06,18.85,21.1,22.82,24.53,26.33,28.16,29.37,30.25,31.52,33.46,34.99,37.27,38.69,40.64,42.6,44.29,46.17,47.77,49.28,51.68,53.41,54.55,57.69]
+    },
+    {
+      "id": "5-reverse",
+      "destination": "ALAMEDA DE OSUNA",
+      "stationCodes": ["103","102","101","100","99","98","97","96","95","94","93","92","91","90","89","88","87","86","85","84","83","82","81","80","79","78","77","76","75","74","253","252"],
+      "runningMinutes": [0,3.14,4.28,6.01,8.41,9.92,11.52,13.4,15.09,17.05,19,20.42,22.7,24.23,26.17,27.44,28.32,29.53,31.36,33.16,34.87,36.59,38.84,40.63,42.46,43.82,45.2,47.62,49.63,52.16,55.8,57.69]
+    }
+  ],
+  "description": "Posiciones estimadas por frecuencia del tramo 5 de Metro de Madrid.",
+  "notes": {
+    "frequencyPeriods": "[inicio, fin, intervalo mínimo, intervalo máximo], en minutos del día de servicio. Se usa el punto medio del intervalo, también en las franjas marcadas con asterisco: no son salidas exactas.",
+    "runningMinutes": "Duraciones acumuladas aproximadas: LONGITUDTRAMOANTERIOR / VELOCIDADTRAMOANTERIOR × 0,06 en el sentido 1 del GeoJSON del CRTM; se invierten los tramos para la vuelta. No son horas de paso publicadas.",
+    "serviceWindow": "Ventana de referencia del modelo 06:05–25:30. El último viaje estimado termina después de completar su recorrido; no reproduce las salidas exactas de cierre ni las incorporaciones intermedias de apertura.",
+    "circular": "Los trenes invierten el sentido en los extremos de este tramo, sin atravesar los cambios de tren de la línea.",
+    "holidays": "Calendario de referencia autonómico y local de Madrid, compartido con L1 y L2. No modela fiestas locales adicionales de otros municipios, obras ni servicios especiales."
+  }
+}
