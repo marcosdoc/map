@@ -19,12 +19,14 @@
     "lines": [
       {
         "id": "1",
+        "timetableUrl": "./data/metro-line-1-timetable.json",
         "color": "#009de3",
         "routeLayerId": 4,
         "stationLayerId": 3
       },
       {
         "id": "2",
+        "timetableUrl": "./data/metro-line-2-timetable.json",
         "color": "#f54029",
         "routeLayerId": 13,
         "stationLayerId": 12
@@ -125,6 +127,7 @@
   "notes": {
     "metroBounds": "Extremos de los vértices de todos los recorridos; orden: oeste, sur, este, norte. Coordenadas en EPSG:4326.",
     "tileUrl": "El servicio TMS numera las filas desde abajo; {-y} invierte la fila.",
-    "lineId": "Agrupa los tramos operativos bajo un único botón por línea."
+    "lineId": "Agrupa los tramos operativos bajo un único botón por línea.",
+    "timetableUrl": "JSON local de horarios que habilita los trenes estimados de una línea."
   }
 }
