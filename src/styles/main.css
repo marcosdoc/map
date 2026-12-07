@@ -1,63 +1,10 @@
-/* Elimina el margen del navegador para aprovechar toda la ventana. */
-body {
-    margin: 0;
-}
-
-main {
-    display: flex;
-    flex-direction: column;
-    /* vh sirve de respaldo; dvh se adapta al espacio visible en móviles. */
-    height: 100vh;
-    height: 100dvh;
-}
-
-/* Los botones se adaptan al ancho disponible sin cubrir la cartografía. */
-#metro-line-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    width: calc(100% - 80px);
-    margin: 0 auto;
-    padding-bottom: 16px;
-    flex-shrink: 0;
-}
-
-/* Alinea la hora de la instantánea y el recuento de trenes con el marco. */
-#metro-train-status {
-    width: calc(100% - 80px);
-    margin: 0 auto;
-    padding-bottom: 12px;
-    flex-shrink: 0;
-}
-
-/* Centra el mapa y deja margen alrededor del marco. */
-#map {
-    width: calc(100% - 80px);
-    margin: 0 auto;
-    flex: 1;
-    min-height: 0;
-}
-
-/* Reserva espacio para que los créditos no cambien el tamaño inicial del mapa. */
-#map-attribution {
-    width: calc(100% - 80px);
-    min-height: 48px;
-    margin: 0 auto;
-    padding: 10px 0 20px;
-    flex-shrink: 0;
-}
-
-@media (max-width: 600px) {
-    #metro-line-controls,
-    #metro-train-status,
-    #map,
-    #map-attribution {
-        width: calc(100% - 40px);
-    }
-
-    #map-attribution {
-        /* Reserva dos líneas para los créditos del IGN y del CRTM. */
-        min-height: 64px;
-        padding: 8px 0 16px;
-    }
-}
+/* Entrada CSS: primero OpenLayers y después los estilos propios. */
+@import url("https://cdn.jsdelivr.net/npm/ol@10.11.0/ol.css");
+@import url("./base/theme.css");
+@import url("./layout/page.css");
+@import url("./components/header.css");
+@import url("./components/metro-controls.css");
+@import url("./components/train-status.css");
+@import url("./components/map.css");
+@import url("./components/attribution.css");
+@import url("./layout/responsive.css");

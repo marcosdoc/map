@@ -1,0 +1,33 @@
+/* Ajusta el marco y los controles en pantallas estrechas. */
+@media (max-width: 600px) {
+    #metro-line-controls,
+    #metro-train-status,
+    #map,
+    #map-attribution {
+        width: calc(100% - 40px);
+    }
+
+    #map-attribution {
+        /* Reserva dos líneas para los créditos del IGN y del CRTM. */
+        min-height: 64px;
+        padding: 8px 0 16px;
+    }
+
+    .app-header {
+        padding: 24px 20px 20px;
+    }
+
+    .app-heading h1 {
+        font-size: 34px;
+    }
+
+    .app-eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.14em;
+    }
+
+    #map .ol-zoom {
+        top: 16px;
+        right: 20px;
+    }
+}

@@ -1,0 +1,29 @@
+/* Elimina el margen del navegador para aprovechar toda la ventana. */
+body {
+    margin: 0;
+}
+
+/* Paleta clara y controles geométricos inspirados en Mini Metro. */
+:root {
+    color-scheme: light;
+    --paper: #f4f2eb;
+    --ink: #343331;
+    --muted: #6e6c65;
+    --accent: #d94b43;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Century Gothic", "Avenir Next", Avenir, "Trebuchet MS", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--paper);
+}
