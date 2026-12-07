@@ -33,30 +33,35 @@
       },
       {
         "id": "3",
+        "timetableUrl": "./data/metro-line-3-timetable.json",
         "color": "#ffbc00",
         "routeLayerId": 22,
         "stationLayerId": 21
       },
       {
         "id": "4",
+        "timetableUrl": "./data/metro-line-4-timetable.json",
         "color": "#be5416",
         "routeLayerId": 31,
         "stationLayerId": 30
       },
       {
         "id": "5",
+        "timetableUrl": "./data/metro-line-5-timetable.json",
         "color": "#8fd400",
         "routeLayerId": 40,
         "stationLayerId": 39
       },
       {
         "id": "6",
+        "timetableUrl": "./data/metro-line-6-timetable.json",
         "color": "#706f6e",
         "routeLayerId": 49,
         "stationLayerId": 48
       },
       {
         "id": "7a",
+        "timetableUrl": "./data/metro-line-7a-timetable.json",
         "lineId": "7",
         "color": "#f55c24",
         "routeLayerId": 58,
@@ -64,6 +69,7 @@
       },
       {
         "id": "7b",
+        "timetableUrl": "./data/metro-line-7b-timetable.json",
         "lineId": "7",
         "color": "#f55c24",
         "routeLayerId": 61,
@@ -71,12 +77,14 @@
       },
       {
         "id": "8",
+        "timetableUrl": "./data/metro-line-8-timetable.json",
         "color": "#eb6095",
         "routeLayerId": 73,
         "stationLayerId": 72
       },
       {
         "id": "9A",
+        "timetableUrl": "./data/metro-line-9A-timetable.json",
         "lineId": "9",
         "color": "#7b1265",
         "routeLayerId": 82,
@@ -84,6 +92,7 @@
       },
       {
         "id": "9B",
+        "timetableUrl": "./data/metro-line-9B-timetable.json",
         "lineId": "9",
         "color": "#7b1265",
         "routeLayerId": 85,
@@ -91,6 +100,7 @@
       },
       {
         "id": "10a",
+        "timetableUrl": "./data/metro-line-10a-timetable.json",
         "lineId": "10",
         "color": "#004287",
         "routeLayerId": 97,
@@ -98,6 +108,7 @@
       },
       {
         "id": "10b",
+        "timetableUrl": "./data/metro-line-10b-timetable.json",
         "lineId": "10",
         "color": "#004287",
         "routeLayerId": 100,
@@ -105,18 +116,21 @@
       },
       {
         "id": "11",
+        "timetableUrl": "./data/metro-line-11-timetable.json",
         "color": "#009b3a",
         "routeLayerId": 112,
         "stationLayerId": 111
       },
       {
         "id": "12",
+        "timetableUrl": "./data/metro-line-12-timetable.json",
         "color": "#9c9100",
         "routeLayerId": 121,
         "stationLayerId": 120
       },
       {
         "id": "R",
+        "timetableUrl": "./data/metro-line-R-timetable.json",
         "color": "#000000",
         "routeLayerId": 130,
         "stationLayerId": 129
