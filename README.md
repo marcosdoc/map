@@ -9,6 +9,7 @@ Todas las fuentes y los ficheros de datos de la aplicación se organizan en `dat
 - `data/map-sources.json`: servicio y créditos del IGN, servicio y campos del CRTM, límites de la red, capas y colores de las líneas.
 - `data/metro-line-1-timetable.json`: horarios de referencia, festivos y enlaces a los documentos originales.
 - `data/metro-line-2-timetable.json`: horarios propios de la línea 2, festivos y fuentes oficiales.
+- `data/metro-line-<tramo>-timetable.json`: frecuencias y recorridos de las líneas 3 a 12 y el ramal, con archivos independientes para 7a/7b, 9A/9B y 10a/10b.
 
 Los JSON incluyen `description` y `notes` para conservar las explicaciones, ya que el formato no admite comentarios. Los parámetros visuales y técnicos del visor permanecen en `src/scripts/config/constants.js`, los estilos CSS en `src/styles/` y las funciones de carga, cálculo y representación en las subcarpetas de `src/scripts/`.
 
@@ -79,17 +80,23 @@ Las consultas solicitan GeoJSON en EPSG:4326; OpenLayers lo transforma a la proy
 
 Los créditos exteriores incluyen «Powered by CRTM» y un enlace a su [licencia de datos estáticos](https://www.crtm.es/licencia-de-uso). La página se sirve por HTTP para cargar los JSON locales y necesita Internet para cargar la cartografía y los datos del CRTM.
 
-## Trenes de las líneas 1 y 2
+## Trenes de toda la red
 
-Las líneas 1 y 2 muestran trenes estimados en ambos sentidos, situados en la última estación por la que deberían haber pasado a la hora del reloj. Cada línea utiliza sus propios horarios. Al abrir la página, el reloj común sigue la hora actual de `Europe/Madrid` y actualiza ambas estimaciones cada segundo, aunque el navegador esté configurado en otro huso horario.
+Las líneas 1 a 12 y el ramal R muestran trenes estimados en ambos sentidos, situados en la última estación prevista a la hora del reloj. Cada tramo utiliza sus propios datos. Al abrir la página, el reloj común sigue la hora actual de `Europe/Madrid` y actualiza las 16 capas de trenes cada segundo, aunque el navegador esté configurado en otro huso horario.
 
 Junto a los botones de las líneas hay un reloj con un deslizador de 00:00 a 23:59, en pasos de un minuto. Al arrastrarlo, la hora queda fijada y los trenes cambian de estación según el horario seleccionado, conservando la fecha local de Madrid. Se indica «Madrid · manual» y el borde pasa a ser discontinuo. Las flechas del teclado permiten ajustar los minutos con precisión. El botón «↺» recupera la hora actual y su actualización automática. En móvil, el reloj y el botón se colocan debajo de los botones de las líneas.
 
 El reloj aplica los cambios de hora de Madrid: una hora inexistente en primavera avanza al siguiente tramo válido; en otoño se conserva la ocurrencia de la hora repetida desde la que se está ajustando.
 
-Debajo de los controles se indican la fecha y el número de trenes estimados de cada línea, en filas independientes. Los vagones tienen una silueta rectangular sencilla con esquinas redondeadas, del color de la línea (azul para la 1 y rojo para la 2), inspirada en Mini Metro. Se sitúan sobre el punto de la vía más próximo a la estación y giran con la tangente local del trazado. La ida y la vuelta quedan a lados opuestos de la vía, con una separación perpendicular de 8 píxeles respecto al eje para cada sentido, independiente del zoom. Los botones «1» y «2» controlan los marcadores de su línea; «Todas» controla ambas. Cambiar o reiniciar la hora conserva las líneas ocultas y el encuadre del mapa.
+Debajo de los controles se indican la fecha y el número de trenes estimados de cada tramo. Los estados se distribuyen en columnas y tienen un alto máximo con desplazamiento para conservar espacio para el mapa en móvil. Los vagones tienen una silueta rectangular sencilla con esquinas redondeadas, del color de su línea, inspirada en Mini Metro. Se sitúan sobre el punto de la vía más próximo a la estación y giran con la tangente local del trazado. La ida y la vuelta quedan a lados opuestos de la vía, con una separación perpendicular de 8 píxeles respecto al eje para cada sentido, independiente del zoom. Cada botón controla también todos los trenes de su línea; «Todas» controla la red completa. Cambiar o reiniciar la hora conserva las líneas ocultas y el encuadre del mapa.
 
-Los datos están en `data/metro-line-1-timetable.json` y `data/metro-line-2-timetable.json`, transcritos de los horarios oficiales del CRTM, edición `26-27.A`, consultados el 7 de diciembre de 2026:
+Las líneas 7, 9 y 10 mantienen dos servicios independientes: los trenes utilizan únicamente las vías y estaciones de su tramo y no atraviesan los puntos de cambio de tren. Las líneas 6 y 12 incluyen el tramo de cierre de la circular; su orientación utiliza también los vecinos de la estación de origen a través de ese cierre.
+
+Las líneas 3 a 12 y R utilizan el [cuadro general de frecuencias de invierno 26-27.A del CRTM](https://crtm.es/media/rmndt4im/00_intervalos-invierno_26-27a.pdf), consultado el 7 de diciembre de 2026. Se conservan las franjas de laborables, viernes, sábados y domingos/festivos, incluidos los intervalos distintos de los dos andenes de L6 y la regla de viernes festivos de TFM (9B). Las duraciones se aproximan con `LONGITUDTRAMOANTERIOR / VELOCIDADTRAMOANTERIOR × 0,06`, usando los atributos de cada tramo del servicio GeoJSON del CRTM, y se invierten para la vuelta.
+
+Estas nuevas líneas usan el punto medio de cada intervalo, también en las franjas marcadas con asterisco, y una ventana de referencia de salidas de 06:05 a 25:30; el último viaje termina después de completar su recorrido. Son estimaciones por frecuencia: no reproducen las salidas nocturnas exactas, las incorporaciones intermedias de apertura, las fiestas locales adicionales de otros municipios ni las obras y servicios especiales. Los JSON documentan estas aproximaciones y sus fuentes. El GTFS público disponible se descartó por tener un calendario que termina antes de la fecha de consulta.
+
+Las líneas 1 y 2 conservan sus tablas detalladas en `data/metro-line-1-timetable.json` y `data/metro-line-2-timetable.json`, transcritas de los horarios oficiales del CRTM, edición `26-27.A`, consultados el 7 de diciembre de 2026:
 
 - [Sentido Pinar de Chamartín, 4001H1](https://www.crtm.es/datos_lineas/horarios/4001H1.pdf).
 - [Sentido Valdecarros, 4001H2](https://www.crtm.es/datos_lineas/horarios/4001H2.pdf).
@@ -98,7 +105,7 @@ Los datos están en `data/metro-line-1-timetable.json` y `data/metro-line-2-time
 
 En la línea 2 se conservan las primeras salidas diferentes de laborables y fines de semana hacia Las Rosas. Sus salidas nocturnas exactas se aplican desde las 23:00, excepto los sábados desde la 01:00; antes se utilizan sus franjas de frecuencia. El último tren parte a la 01:33 de ambas cabeceras y llega a la 01:58. Se conserva el redondeo del PDF que asigna la 01:55 a San Bernardo y Quevedo hacia Cuatro Caminos.
 
-El cálculo es una estimación por horario, no información en tiempo real:
+Para las líneas 1 y 2, el cálculo es una estimación por horario, no información en tiempo real:
 
 - De día, las salidas se generan desde las 06:05 usando el punto medio de los rangos de frecuencia publicados. Las incorporaciones desde estaciones intermedias se estiman con las primeras horas de paso del PDF.
 - Se utiliza el tiempo relativo entre estaciones de un viaje completo de referencia de cada tabla nocturna. Se aplica también a los viajes diurnos; la duración real puede variar.
@@ -148,7 +155,8 @@ map/
 │       ├── schedule/
 │       │   ├── clock-time.js # Conversión de horas del reloj a la zona de Madrid
 │       │   ├── service-time.js # Hora española y calendario del día de servicio
-│       │   └── train-schedule.js # Última estación prevista de cada tren
+│       │   ├── train-schedule.js # Última estación prevista de cada tren
+│       │   └── frequency-trains.js # Estimaciones por franjas de frecuencia
 │       └── ui/
 │           ├── metro-controls.js # Botones de visibilidad de las líneas
 │           └── metro-clock.js # Hora actual, selección manual y reinicio
@@ -158,11 +166,14 @@ map/
 ├── data/
 │   ├── map-sources.json    # Fuentes cartográficas, límites y líneas de Metro
 │   ├── metro-line-1-timetable.json # Horarios de la línea 1 y festivos
-│   └── metro-line-2-timetable.json # Horarios de la línea 2 y festivos
+│   ├── metro-line-2-timetable.json # Horarios de la línea 2 y festivos
+│   └── metro-line-*-timetable.json # Frecuencias y recorridos del resto de tramos
 └── tests/
     ├── clock-time.test.cjs      # Selección horaria y cambios de hora
     ├── data-loader.test.cjs     # Carga JSON, errores y formato de los datos
     ├── metro-track.test.cjs     # Tangente local y separación de sentidos
+    ├── frequency-trains.test.cjs # Frecuencias, límites y cierre circular
+    ├── network-timetables.test.cjs # Cobertura y recorridos de toda la red
     ├── train-schedule.test.cjs  # Fechas, calendario y posiciones de la línea 1
     └── train-schedule-line-2.test.cjs # Apertura, frecuencias y cierre de la línea 2
 ```

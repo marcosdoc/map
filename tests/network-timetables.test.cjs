@@ -12,6 +12,18 @@ test.before(async () => {
     ({ getMetroServiceTime } = await import('../src/scripts/schedule/service-time.js'));
 });
 
+test('Las trece líneas públicas y sus dieciséis tramos tienen un horario activado', () => {
+    const config = JSON.parse(fs.readFileSync(path.join(root, 'data/map-sources.json'), 'utf8'));
+    assert.equal(config.metro.lines.length, 16);
+    assert.equal(new Set(config.metro.lines.map((line) => line.lineId || line.id)).size, 13);
+    for (const line of config.metro.lines) {
+        assert(line.timetableUrl);
+        const timetable = JSON.parse(fs.readFileSync(path.resolve(root, line.timetableUrl), 'utf8'));
+        assert.equal(timetable.timeZone, 'Europe/Madrid');
+        assert.equal(timetable.directions.length, 2);
+    }
+});
+
 for (const [id, timetable] of timetables) {
     test(`L${id}: datos completos, recorridos válidos y posiciones previstas en ambos sentidos`, () => {
         assert.equal(timetable.directions.length, 2);
