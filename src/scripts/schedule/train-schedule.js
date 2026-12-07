@@ -1,5 +1,10 @@
+import { getFrequencyMetroTrains } from './frequency-trains.js';
+
 // Calcula una instantánea: cada tren queda en la última estación prevista a esa hora.
 export function getScheduledMetroTrains(timetable, serviceTime) {
+    if (timetable.frequencyPeriods) {
+        return getFrequencyMetroTrains(timetable, serviceTime);
+    }
     if (!serviceTime.calendarKnown) {
         return [];
     }
