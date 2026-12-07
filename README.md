@@ -69,6 +69,31 @@ Las consultas solicitan GeoJSON en EPSG:4326; OpenLayers lo transforma a la proy
 
 Los créditos exteriores incluyen «Powered by CRTM» y un enlace a su [licencia de datos estáticos](https://www.crtm.es/licencia-de-uso). La página sigue pudiendo abrirse directamente desde `index.html` y necesita Internet para cargar la cartografía y los datos del CRTM.
 
+## Trenes de la línea 1
+
+La línea 1 muestra trenes estimados en ambos sentidos, situados en la última estación por la que deberían haber pasado. La instantánea utiliza la hora de inicio de la navegación (`performance.timeOrigin`), convertida a `Europe/Madrid`, aunque el navegador esté configurado en otro huso horario. Los trenes permanecen fijos hasta recargar la página.
+
+Debajo de los botones se indican la fecha, la hora española y el número de trenes estimados. Cada marcador tiene ventanas y una flecha de sentido; los dos sentidos se separan ligeramente en pantalla, conservando las coordenadas de la estación. Los botones «1» y «Todas» controlan también estos marcadores.
+
+Los datos están en `data/metro-line-1-timetable.js`, transcritos de los horarios oficiales del CRTM, edición `26-27.A`, consultados el 7 de diciembre de 2026:
+
+- [Sentido Pinar de Chamartín, 4001H1](https://www.crtm.es/datos_lineas/horarios/4001H1.pdf).
+- [Sentido Valdecarros, 4001H2](https://www.crtm.es/datos_lineas/horarios/4001H2.pdf).
+
+El cálculo es una estimación por horario, no información en tiempo real:
+
+- De día, las salidas se generan desde las 06:05 usando el punto medio de los rangos de frecuencia publicados. Las incorporaciones desde estaciones intermedias se estiman con las primeras horas de paso del PDF.
+- Se utiliza el tiempo relativo entre estaciones de un viaje completo de referencia de cada tabla nocturna. Se aplica también a los viajes diurnos; la duración real puede variar.
+- Por la noche se conservan las salidas de cabecera publicadas y se aproximan las horas intermedias con ese viaje de referencia. El último tren utiliza directamente su columna completa de horas por estación.
+- Se coloca cada marcador en la última estación con hora de paso menor o igual a la hora de recarga. No se interpola su posición entre estaciones ni se muestran viajes ya finalizados.
+- Antes de las 06:00 se utiliza el día de servicio anterior, con sus horarios de viernes, sábado, domingo o festivo. Se tienen en cuenta los cambios de hora de verano e invierno mediante la zona horaria.
+
+Se incluyen los festivos autonómicos y locales de Madrid de 2026 y 2027, publicados por la [Comunidad de Madrid](https://www.comunidad.madrid/empleo/calendario-laboral-comunidad-madrid-municipios), el [calendario autonómico de 2027](https://www.comunidad.madrid/noticias/2026/09/30/comunidad-madrid-aprueba-calendario-laboral-2027-12-festivos-dos-fijaran-ayuntamientos) y el [Ayuntamiento de Madrid](https://sede.madrid.es/portal/site/tramites/menuitem.b4c91589e7f6a5d829da39e5a8a409a0/?numPagina=2&target=texto&vgnextchannel=741d814231ede410VgnVCM1000000b205a0aRCRD&vgnextfmt=pd&vgnextoid=26ed12cc12441a10VgnVCM200000f921e388RCRD). Para otros años se muestra un aviso y no se extrapola el calendario.
+
+Si falla la carga de estaciones, se avisa y no se dibujan posiciones sin comprobar. Las coordenadas proceden de la misma fuente oficial de estaciones de la línea 1; se cargan también cuando el zoom oculta sus círculos. El horario se guarda localmente para poder seguir abriendo `index.html` directamente, sin servidor ni nuevas dependencias del navegador.
+
+Las frecuencias, tiempos de referencia y festivos deben revisarse cuando cambien los documentos oficiales. No se modelan retrasos, incidencias, servicios especiales ni cambios estacionales no recogidos en estos datos.
+
 ## Estructura
 
 ```text
@@ -83,17 +108,23 @@ map/
 │       ├── map.js          # Funciones para crear y encuadrar el mapa
 │       ├── metro.js        # Creación compartida de fuentes y capas de Metro
 │       ├── metro-controls.js # Botones para mostrar u ocultar líneas completas
+│       ├── service-time.js  # Hora española y calendario del día de servicio
+│       ├── train-schedule.js # Última estación prevista de cada tren
+│       ├── metro-trains.js  # Marcadores de trenes sobre estaciones oficiales
 │       └── main.js         # Ejecución principal y conexión de eventos
 ├── assets/
 │   └── images/
 │       └── metro/          # Logotipos SVG de las líneas de Metro
-└── data/                   # Datos geográficos y otros datos del mapa
+├── data/
+│   └── metro-line-1-timetable.js # Horarios de referencia y festivos
+└── tests/
+    └── train-schedule.test.cjs  # Fechas, calendario y posiciones previstas
 ```
 
 Los archivos `.gitkeep` contienen un espacio como reserva.
 Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
 
-`index.html` carga OpenLayers, las constantes, las funciones del mapa, las funciones compartidas de Metro, los controles de líneas y la ejecución principal, en ese orden, mediante scripts con `defer`.
+`index.html` carga OpenLayers, las constantes, los horarios, las funciones del mapa y de Metro, los controles, el cálculo temporal y los marcadores de trenes antes de la ejecución principal, mediante scripts con `defer`.
 
 Las líneas se configuran en `METRO_LINES`, dentro de `src/scripts/constants.js`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
 El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no existe, se utiliza `id`. `createMetroNetwork` reúne las capas de cada línea y `metro-controls.js` se encarga de su visibilidad. Los controles se crean antes de medir el marco para que el encuadre inicial tenga en cuenta el espacio que ocupan.
@@ -102,6 +133,16 @@ El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no 
 
 La interfaz toma como referencia [Mini Metro](https://dinopoloclub.com/press/mini-metro/): fondo claro, tipografía geométrica y controles circulares.
 Los estilos visuales están en `src/styles/theme.css` y la distribución del marco, en `src/styles/main.css`.
+
+## Comprobaciones
+
+Las pruebas del cálculo se ejecutan con Node.js, sin instalar paquetes:
+
+```powershell
+node --test tests/train-schedule.test.cjs
+```
+
+Comprueban la hora de Madrid, los cambios de hora, festivos, servicio nocturno, apertura y cierre, última estación del último tren y ausencia de extrapolación para años sin calendario.
 
 ## Vista local
 
