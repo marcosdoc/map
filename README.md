@@ -9,7 +9,7 @@ Todas las fuentes y los ficheros de datos de la aplicación se organizan en `dat
 - `data/map-sources.json`: servicio y créditos del IGN, servicio y campos del CRTM, límites de la red, capas y colores de las líneas.
 - `data/metro-line-1-timetable.json`: horarios de referencia, festivos y enlaces a los documentos originales.
 
-Los JSON incluyen `description` y `notes` para conservar las explicaciones, ya que el formato no admite comentarios. Los estilos y parámetros técnicos permanecen en `src/scripts/config/constants.js`, y las funciones de carga, cálculo y representación, en las subcarpetas de `src/scripts/`.
+Los JSON incluyen `description` y `notes` para conservar las explicaciones, ya que el formato no admite comentarios. Los parámetros visuales y técnicos del visor permanecen en `src/scripts/config/constants.js`, los estilos CSS en `src/styles/` y las funciones de carga, cálculo y representación en las subcarpetas de `src/scripts/`.
 
 ## Cartografía base
 
@@ -111,8 +111,18 @@ map/
 ├── package.json            # Módulos ES y comando de pruebas; sin dependencias npm
 ├── src/
 │   ├── styles/
-│   │   ├── main.css        # Distribución de la página
-│   │   └── theme.css       # Estética y apariencia de los controles
+│   │   ├── main.css        # Única entrada; importa todas las hojas de estilo
+│   │   ├── base/
+│   │   │   └── theme.css   # Paleta, tipografía y reglas generales
+│   │   ├── layout/
+│   │   │   ├── page.css    # Distribución y alineación de la página
+│   │   │   └── responsive.css # Adaptación a pantallas estrechas
+│   │   └── components/
+│   │       ├── header.css  # Cabecera y título
+│   │       ├── metro-controls.css # Botones de líneas y control global
+│   │       ├── train-status.css # Hora y recuento de trenes estimados
+│   │       ├── map.css     # Marco, filtro del mapa base y controles de zoom
+│   │       └── attribution.css # Créditos y licencias exteriores
 │   └── scripts/
 │       ├── main.js         # Única entrada; importa módulos y coordina el arranque
 │       ├── config/
@@ -145,6 +155,8 @@ Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen 
 
 `index.html` contiene una sola etiqueta de JavaScript: `src/scripts/main.js`, con `defer`. Desde esa entrada se cargan los módulos mediante `import()`, y cada módulo declara sus dependencias con `import` y sus funciones públicas con `export`.
 
+También contiene una sola referencia CSS: `src/styles/main.css`. Esta hoja importa con `@import` los estilos de OpenLayers primero y después los de `base`, `layout` y `components`. Los ajustes de `layout/responsive.css` se cargan al final para conservar el comportamiento en móvil.
+
 Los scripts se agrupan por responsabilidad: `config` para constantes técnicas y visuales, `loaders` para cargar recursos, `map` para la cartografía y sus capas, `schedule` para los cálculos horarios y `ui` para los controles. Los ficheros de datos siguen siendo JSON dentro de `data/`.
 
 `main.js` lee las fuentes, los horarios JSON y OpenLayers en paralelo antes de crear las capas, los botones y el mapa. `loaders/openlayers.js` comparte una sola carga de la versión 10.11.0 entre los módulos de representación. Si falla un módulo, la biblioteca o un JSON, se muestra un aviso y no se inicia el visor con recursos incompletos.
@@ -155,7 +167,7 @@ El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no 
 ## Estética
 
 La interfaz toma como referencia [Mini Metro](https://dinopoloclub.com/press/mini-metro/): fondo claro, tipografía geométrica y controles circulares.
-Los estilos visuales están en `src/styles/theme.css` y la distribución del marco, en `src/styles/main.css`.
+La paleta y la tipografía están en `src/styles/base/theme.css`; la distribución y los ajustes de pantalla, en `src/styles/layout/`; y la apariencia de cada elemento, en `src/styles/components/`. `src/styles/main.css` conserva únicamente las importaciones y su orden.
 
 ## Comprobaciones
 
