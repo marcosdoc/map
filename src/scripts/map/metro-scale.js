@@ -1,16 +1,24 @@
-import { MAP_PROJECTION, METRO_DIMENSIONS, METRO_ICON_PIXELS_PER_METER } from '../config/constants.js';
+import { MAP_PROJECTION, METRO_DIMENSIONS, METRO_ICON_PIXELS_PER_METER, METRO_VISIBILITY } from '../config/constants.js';
 import { ol } from '../loaders/openlayers.js';
 
-// No se aplica un tamaño mínimo en píxeles: todas las dimensiones conservan su escala real.
+// Conserva las proporciones métricas dentro de unos límites visuales configurables.
 export function getMetroStyleDimensions(metersPerPixel) {
     const pixelsPerMeter = 1 / metersPerPixel;
-    const sideOffset = METRO_DIMENSIONS.trackWidth / 2 + METRO_DIMENSIONS.trainGap
-        + METRO_DIMENSIONS.trainWidth / 2;
+    const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
+    const trackWidth = clamp(METRO_DIMENSIONS.trackWidth * pixelsPerMeter,
+        METRO_VISIBILITY.minTrackWidthPixels, METRO_VISIBILITY.maxTrackWidthPixels);
+    const trainWidth = clamp(METRO_DIMENSIONS.trainWidth * pixelsPerMeter,
+        METRO_VISIBILITY.minTrainWidthPixels, METRO_VISIBILITY.maxTrainWidthPixels);
+    const border = clamp(METRO_DIMENSIONS.trackBorder * pixelsPerMeter,
+        METRO_VISIBILITY.minBorderPixels, METRO_VISIBILITY.maxBorderPixels);
+    const gap = Math.max(border, clamp(METRO_DIMENSIONS.trainGap * pixelsPerMeter,
+        METRO_VISIBILITY.minGapPixels, METRO_VISIBILITY.maxGapPixels));
+    const sideOffset = trackWidth / 2 + gap + trainWidth / 2;
     return {
-        trackWidth: METRO_DIMENSIONS.trackWidth * pixelsPerMeter,
-        trackOutlineWidth: (METRO_DIMENSIONS.trackWidth + 2 * METRO_DIMENSIONS.trackBorder) * pixelsPerMeter,
-        trainScale: pixelsPerMeter / METRO_ICON_PIXELS_PER_METER,
-        trainDisplacement: [0, -sideOffset * pixelsPerMeter],
+        trackWidth,
+        trackOutlineWidth: trackWidth + 2 * border,
+        trainScale: trainWidth / (METRO_DIMENSIONS.trainWidth * METRO_ICON_PIXELS_PER_METER),
+        trainDisplacement: [0, -sideOffset],
     };
 }
 

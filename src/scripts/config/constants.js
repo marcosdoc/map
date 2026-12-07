@@ -5,14 +5,26 @@ export const GEOGRAPHIC_PROJECTION = 'EPSG:4326';
 export const MAP_PROJECTION = 'EPSG:3857';
 export const MAX_ZOOM = 20;
 
-// Referencias visuales en metros: 4 m para la línea, aproximando un andén.
+// Referencias visuales en metros, equilibradas para distinguir vía, borde y vagón.
 export const METRO_DIMENSIONS = {
-    trackWidth: 4,
-    trackBorder: 0.4,
-    trainLength: 16,
-    trainWidth: 2.4,
-    trainBorder: 0.2,
-    trainGap: 0.4,
+    trackWidth: 5,     // Ancho en metros
+    trackBorder: 0.75, // Grosor del borde
+    trainLength: 18,   // Largo del vagón
+    trainWidth: 3.6,   // Ancho
+    trainBorder: 0.35, // Grosor del borde
+    trainGap: 1,       // Separación respecto a la vía
+};
+
+// Límites de dibujo en píxeles: legibles de lejos y contenidos al acercarse.
+export const METRO_VISIBILITY = {
+    minTrackWidthPixels: 1.5,
+    maxTrackWidthPixels: 8,
+    minTrainWidthPixels: 3,
+    maxTrainWidthPixels: 9,
+    minBorderPixels: 0.4,
+    maxBorderPixels: 1.25,
+    minGapPixels: 1,
+    maxGapPixels: 2.5,
 };
 
 // Resolución del SVG de referencia; su escala en el mapa se calcula en metros.
