@@ -32,6 +32,12 @@ Los créditos del IGN y la atribución `CC BY 4.0 scne.es` permanecen visibles d
 
 El mapa incluye los recorridos y colores oficiales de las líneas 1 a 12 y el ramal Ópera–Príncipe Pío (R), publicados por el CRTM. Las estaciones aparecen al superar el nivel de zoom 11 y sus nombres, al superar el 13.
 
+Encima del mapa hay un botón con el logotipo de cada línea. Todas empiezan activadas; al pulsar un botón se ocultan o muestran su recorrido, sus estaciones y sus nombres, sin cambiar el encuadre. Las líneas 7, 9 y 10 controlan sus dos tramos con un único botón. Los botones de las líneas ocultas aparecen atenuados y con el borde discontinuo.
+
+Los botones también se pueden recorrer con Tab y activar con Enter o espacio. Su estado se indica mediante `aria-pressed`. Al recargar la página vuelven a mostrarse todas las líneas.
+
+Los logotipos SVG se guardan en `assets/images/metro/` y proceden del [directorio de iconos de Metro de Madrid](https://www.metromadrid.es/themes/custom/buson8/images/icons-line/linea-1.svg). Se utiliza `linea-N.svg` para cada número, excepto las fuentes `linea-6-circular.svg`, `linea-12-metrosur.svg` y `ramal.svg`, guardadas localmente como `linea-6.svg`, `linea-12.svg` y `linea-R.svg`.
+
 Los datos se cargan en línea desde el [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer):
 
 | Línea | Recorrido | Color | Tramos | Estaciones |
@@ -74,18 +80,21 @@ map/
 │       ├── constants.js    # Coordenadas, proyecciones y parámetros de la cartografía
 │       ├── map.js          # Funciones para crear y encuadrar el mapa
 │       ├── metro.js        # Creación compartida de fuentes y capas de Metro
+│       ├── metro-controls.js # Botones para mostrar u ocultar líneas completas
 │       └── main.js         # Ejecución principal y conexión de eventos
 ├── assets/
-│   └── images/             # Imágenes e iconos
+│   └── images/
+│       └── metro/          # Logotipos SVG de las líneas de Metro
 └── data/                   # Datos geográficos y otros datos del mapa
 ```
 
 Los archivos `.gitkeep` contienen un espacio como reserva.
 Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
 
-`index.html` carga OpenLayers, las constantes, las funciones del mapa, las funciones compartidas de Metro y la ejecución principal, en ese orden, mediante scripts con `defer`.
+`index.html` carga OpenLayers, las constantes, las funciones del mapa, las funciones compartidas de Metro, los controles de líneas y la ejecución principal, en ese orden, mediante scripts con `defer`.
 
 Las líneas se configuran en `METRO_LINES`, dentro de `src/scripts/constants.js`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
+El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no existe, se utiliza `id`. `createMetroNetwork` reúne las capas de cada línea y `metro-controls.js` se encarga de su visibilidad. Los controles se crean antes de medir el marco para que el encuadre inicial tenga en cuenta el espacio que ocupan.
 
 ## Estética
 
