@@ -1,0 +1,69 @@
+{
+  "timeZone": "Europe/Madrid",
+  "version": "26-27.A",
+  "checkedOn": "2026-12-07",
+  "displayName": "R",
+  "circular": false,
+  "sources": ["https://crtm.es/media/rmndt4im/00_intervalos-invierno_26-27a.pdf","https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/130","https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/129"],
+  "holidaySources": ["https://www.comunidad.madrid/empleo/calendario-laboral-comunidad-madrid-municipios","https://www.comunidad.madrid/noticias/2026/09/30/comunidad-madrid-aprueba-calendario-laboral-2027-12-festivos-dos-fijaran-ayuntamientos","https://sede.madrid.es/portal/site/tramites/menuitem.b4c91589e7f6a5d829da39e5a8a409a0/?numPagina=2&target=texto&vgnextchannel=741d814231ede410VgnVCM1000000b205a0aRCRD&vgnextfmt=pd&vgnextoid=26ed12cc12441a10VgnVCM200000f921e388RCRD"],
+  "holidays": {
+    "2026": ["01-01","01-06","04-02","04-03","05-01","05-02","05-15","08-15","10-12","11-02","11-09","12-07","12-08","12-25"],
+    "2027": ["01-01","01-06","03-19","03-25","03-26","05-01","05-15","08-16","10-12","11-01","11-09","12-06","12-08","12-25"]
+  },
+  "serviceWindow": {
+    "firstMinute": 365,
+    "lastMinute": 1530
+  },
+  "frequencyPeriods": {
+    "weekday": [
+      [365,1320,4.5,5.5],
+      [1320,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ],
+    "friday": [
+      [365,1320,4.5,5.5],
+      [1320,1500,7.5,7.5],
+      [1500,1560,15,15]
+    ],
+    "saturday": [
+      [365,420,7,9],
+      [420,660,7.5,8.5],
+      [660,1320,4.5,5.5],
+      [1320,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ],
+    "sunday": [
+      [365,420,7,9],
+      [420,660,7.5,8.5],
+      [660,1320,4.5,5.5],
+      [1320,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ]
+  },
+  "directions": [
+    {
+      "id": "R-forward",
+      "destination": "PRINCIPE PIO",
+      "stationCodes": ["237","238"],
+      "runningMinutes": [0,3.14],
+      "firstDepartureMinutes": {
+        "saturday": 368,
+        "sunday": 368
+      }
+    },
+    {
+      "id": "R-reverse",
+      "destination": "OPERA",
+      "stationCodes": ["238","237"],
+      "runningMinutes": [0,3.14]
+    }
+  ],
+  "description": "Posiciones estimadas por frecuencia del tramo R de Metro de Madrid.",
+  "notes": {
+    "frequencyPeriods": "[inicio, fin, intervalo mínimo, intervalo máximo], en minutos del día de servicio. Se usa el punto medio del intervalo, también en las franjas marcadas con asterisco: no son salidas exactas.",
+    "runningMinutes": "Duraciones acumuladas aproximadas: LONGITUDTRAMOANTERIOR / VELOCIDADTRAMOANTERIOR × 0,06 en el sentido 1 del GeoJSON del CRTM; se invierten los tramos para la vuelta. No son horas de paso publicadas.",
+    "serviceWindow": "Ventana de referencia del modelo 06:05–25:30. El último viaje estimado termina después de completar su recorrido; no reproduce las salidas exactas de cierre ni las incorporaciones intermedias de apertura.",
+    "circular": "Los trenes invierten el sentido en los extremos de este tramo, sin atravesar los cambios de tren de la línea.",
+    "holidays": "Calendario de referencia autonómico y local de Madrid, compartido con L1 y L2. No modela fiestas locales adicionales de otros municipios, obras ni servicios especiales."
+  }
+}
