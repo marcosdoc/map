@@ -3,7 +3,13 @@ export function getFrequencyMetroTrains(timetable, serviceTime) {
     if (!serviceTime.calendarKnown) {
         return [];
     }
-    const { dayType, seconds, serviceDate } = serviceTime;
+    const { seconds, serviceDate } = serviceTime;
+    let { dayType } = serviceTime;
+    // El panel de TFM asigna a los viernes festivos los intervalos de sábado.
+    if (timetable.fridayHolidayAsSaturday && dayType === 'sunday'
+        && new Date(`${serviceDate}T12:00:00Z`).getUTCDay() === 5) {
+        dayType = 'saturday';
+    }
     const trains = [];
     for (const direction of timetable.directions) {
         const periods = direction.frequencyPeriods?.[dayType]

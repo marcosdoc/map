@@ -51,3 +51,13 @@ test('Se respetan las ventanas y frecuencias específicas de cada sentido y tipo
     assert.equal(service(368).length, 1);
     assert.equal(service(1390.01).length, 0);
 });
+
+test('El tramo TFM aplica las frecuencias de sábado en los viernes festivos', () => {
+    const custom = {
+        ...timetable, fridayHolidayAsSaturday: true,
+        frequencyPeriods: { sunday: [[365, 1560, 15, 15]], saturday: [[365, 1560, 5, 5]] },
+    };
+    const service = { dayType: 'sunday', serviceDate: '2026-12-25', calendarKnown: true, seconds: 375 * 60 };
+    assert.equal(getScheduledMetroTrains(custom, service).length, 3);
+    assert.equal(getScheduledMetroTrains({ ...custom, fridayHolidayAsSaturday: false }, service).length, 1);
+});
