@@ -2,6 +2,15 @@
 
 Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base del IGN.
 
+## Datos y fuentes
+
+Todas las fuentes y los ficheros de datos de la aplicación se organizan en `data/`. Los nuevos ficheros de datos deben ser JSON, sin declaraciones JavaScript ni código ejecutable.
+
+- `data/map-sources.json`: servicio y créditos del IGN, servicio y campos del CRTM, límites de la red, capas y colores de las líneas.
+- `data/metro-line-1-timetable.json`: horarios de referencia, festivos y enlaces a los documentos originales.
+
+Los JSON incluyen `description` y `notes` para conservar las explicaciones, ya que el formato no admite comentarios. Los estilos y parámetros técnicos permanecen en `src/scripts/constants.js`, y las funciones de carga, cálculo y representación, en `src/scripts/`.
+
 ## Cartografía base
 
 - Capa elegida: `IGNBaseGris` (Mapa Base de España del IGN en escala de grises).
@@ -12,7 +21,7 @@ Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base
 El visor utiliza OpenLayers 10.11.0, cargado desde jsDelivr. Permite ampliar y desplazar el mapa.
 
 La vista inicial muestra el espacio ocupado por la red de Metro de Madrid. El encuadre abarca todos los recorridos de las líneas 1 a 12 y el ramal R, y se reajusta al cambiar el tamaño de la ventana.
-Las coordenadas se han calculado a partir de los vértices GeoJSON del [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer) y quedan guardadas en `METRO_BOUNDS`, dentro de `src/scripts/constants.js`.
+Las coordenadas se han calculado a partir de los vértices GeoJSON del [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer) y quedan guardadas en `metroBounds`, dentro de `data/map-sources.json`.
 
 Los cuatro extremos, expresados en grados de longitud y latitud, son:
 
@@ -67,7 +76,7 @@ Se utiliza el sentido 1 de cada línea. Los tramos están ordenados por `NUMEROO
 
 Las consultas solicitan GeoJSON en EPSG:4326; OpenLayers lo transforma a la proyección del visor. Se conserva el atributo `FECHAACTUAL` de los datos originales. La información consultada corresponde al 13 de abril de 2026.
 
-Los créditos exteriores incluyen «Powered by CRTM» y un enlace a su [licencia de datos estáticos](https://www.crtm.es/licencia-de-uso). La página sigue pudiendo abrirse directamente desde `index.html` y necesita Internet para cargar la cartografía y los datos del CRTM.
+Los créditos exteriores incluyen «Powered by CRTM» y un enlace a su [licencia de datos estáticos](https://www.crtm.es/licencia-de-uso). La página se sirve por HTTP para cargar los JSON locales y necesita Internet para cargar la cartografía y los datos del CRTM.
 
 ## Trenes de la línea 1
 
@@ -75,7 +84,7 @@ La línea 1 muestra trenes estimados en ambos sentidos, situados en la última e
 
 Debajo de los botones se indican la fecha, la hora española y el número de trenes estimados. Cada marcador tiene ventanas y una flecha de sentido; los dos sentidos se separan ligeramente en pantalla, conservando las coordenadas de la estación. Los botones «1» y «Todas» controlan también estos marcadores.
 
-Los datos están en `data/metro-line-1-timetable.js`, transcritos de los horarios oficiales del CRTM, edición `26-27.A`, consultados el 7 de diciembre de 2026:
+Los datos están en `data/metro-line-1-timetable.json`, transcritos de los horarios oficiales del CRTM, edición `26-27.A`, consultados el 7 de diciembre de 2026:
 
 - [Sentido Pinar de Chamartín, 4001H1](https://www.crtm.es/datos_lineas/horarios/4001H1.pdf).
 - [Sentido Valdecarros, 4001H2](https://www.crtm.es/datos_lineas/horarios/4001H2.pdf).
@@ -90,7 +99,7 @@ El cálculo es una estimación por horario, no información en tiempo real:
 
 Se incluyen los festivos autonómicos y locales de Madrid de 2026 y 2027, publicados por la [Comunidad de Madrid](https://www.comunidad.madrid/empleo/calendario-laboral-comunidad-madrid-municipios), el [calendario autonómico de 2027](https://www.comunidad.madrid/noticias/2026/09/30/comunidad-madrid-aprueba-calendario-laboral-2027-12-festivos-dos-fijaran-ayuntamientos) y el [Ayuntamiento de Madrid](https://sede.madrid.es/portal/site/tramites/menuitem.b4c91589e7f6a5d829da39e5a8a409a0/?numPagina=2&target=texto&vgnextchannel=741d814231ede410VgnVCM1000000b205a0aRCRD&vgnextfmt=pd&vgnextoid=26ed12cc12441a10VgnVCM200000f921e388RCRD). Para otros años se muestra un aviso y no se extrapola el calendario.
 
-Si falla la carga de estaciones, se avisa y no se dibujan posiciones sin comprobar. Las coordenadas proceden de la misma fuente oficial de estaciones de la línea 1; se cargan también cuando el zoom oculta sus círculos. El horario se guarda localmente para poder seguir abriendo `index.html` directamente, sin servidor ni nuevas dependencias del navegador.
+Si falla la carga de estaciones, se avisa y no se dibujan posiciones sin comprobar. Las coordenadas proceden de la misma fuente oficial de estaciones de la línea 1; se cargan también cuando el zoom oculta sus círculos. El horario se guarda localmente en JSON y se carga por HTTP, sin nuevas dependencias del navegador.
 
 Las frecuencias, tiempos de referencia y festivos deben revisarse cuando cambien los documentos oficiales. No se modelan retrasos, incidencias, servicios especiales ni cambios estacionales no recogidos en estos datos.
 
@@ -104,7 +113,8 @@ map/
 │   │   ├── main.css        # Distribución de la página
 │   │   └── theme.css       # Estética y apariencia de los controles
 │   └── scripts/
-│       ├── constants.js    # Coordenadas, proyecciones y parámetros de la cartografía
+│       ├── constants.js    # Parámetros visuales, proyecciones y zoom
+│       ├── data-loader.js  # Lectura HTTP de los ficheros JSON
 │       ├── map.js          # Funciones para crear y encuadrar el mapa
 │       ├── metro.js        # Creación compartida de fuentes y capas de Metro
 │       ├── metro-controls.js # Botones para mostrar u ocultar líneas completas
@@ -116,17 +126,19 @@ map/
 │   └── images/
 │       └── metro/          # Logotipos SVG de las líneas de Metro
 ├── data/
-│   └── metro-line-1-timetable.js # Horarios de referencia y festivos
+│   ├── map-sources.json    # Fuentes cartográficas, límites y líneas de Metro
+│   └── metro-line-1-timetable.json # Horarios de referencia y festivos
 └── tests/
+    ├── data-loader.test.cjs     # Carga JSON, errores y formato de los datos
     └── train-schedule.test.cjs  # Fechas, calendario y posiciones previstas
 ```
 
 Los archivos `.gitkeep` contienen un espacio como reserva.
 Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
 
-`index.html` carga OpenLayers, las constantes, los horarios, las funciones del mapa y de Metro, los controles, el cálculo temporal y los marcadores de trenes antes de la ejecución principal, mediante scripts con `defer`.
+`index.html` carga OpenLayers, las constantes y las funciones antes de la ejecución principal, mediante scripts con `defer`. `main.js` lee las fuentes y los horarios JSON en paralelo antes de crear las capas, los botones y el mapa. Si falla la carga o un JSON es inválido, muestra un aviso y no inicia el visor con datos incompletos.
 
-Las líneas se configuran en `METRO_LINES`, dentro de `src/scripts/constants.js`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
+Las líneas se configuran en `metro.lines`, dentro de `data/map-sources.json`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
 El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no existe, se utiliza `id`. `createMetroNetwork` reúne las capas de cada línea y `metro-controls.js` se encarga de su visibilidad. Los controles se crean antes de medir el marco para que el encuadre inicial tenga en cuenta el espacio que ocupan.
 
 ## Estética
@@ -136,21 +148,24 @@ Los estilos visuales están en `src/styles/theme.css` y la distribución del mar
 
 ## Comprobaciones
 
-Las pruebas del cálculo se ejecutan con Node.js, sin instalar paquetes:
+Las pruebas de carga y cálculo se ejecutan con Node.js, sin instalar paquetes:
 
 ```powershell
-node --test tests/train-schedule.test.cjs
+node --test tests/*.test.cjs
 ```
 
-Comprueban la hora de Madrid, los cambios de hora, festivos, servicio nocturno, apertura y cierre, última estación del último tren y ausencia de extrapolación para años sin calendario.
+Comprueban la lectura de JSON, los fallos de carga y formato, la hora de Madrid, los cambios de hora, festivos, servicio nocturno, apertura y cierre, última estación del último tren y ausencia de extrapolación para años sin calendario. También verifican que `data/` no contenga ficheros de datos JS.
 
 ## Vista local
 
-Abre `index.html` en el navegador. Desde PowerShell, en la carpeta del proyecto:
+Desde PowerShell, en la carpeta del proyecto, inicia un servidor local con Python:
 
 ```powershell
-Start-Process .\index.html
+python -m http.server 8000 --bind 127.0.0.1
 ```
+
+Abre [http://127.0.0.1:8000/](http://127.0.0.1:8000/) en el navegador. Mantén esa terminal abierta y usa `Ctrl+C` para detener el servidor.
+La lectura de JSON con `fetch` requiere HTTP: al abrir `index.html` directamente como archivo se muestra un aviso para usar el servidor local.
 
 Guarda los cambios y actualiza el navegador para verlos.
 Se necesita conexión a Internet para cargar OpenLayers y la cartografía del IGN.
