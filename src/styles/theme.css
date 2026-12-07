@@ -49,6 +49,44 @@ body {
     line-height: 1;
 }
 
+/* Los logotipos oficiales identifican las líneas y el borde indica su estado. */
+.metro-line-button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 2px;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--paper);
+    cursor: pointer;
+}
+
+.metro-line-button img {
+    display: block;
+    width: 36px;
+    height: 36px;
+}
+
+.metro-line-button[aria-pressed="false"] {
+    border-style: dashed;
+    border-color: var(--muted);
+}
+
+.metro-line-button[aria-pressed="false"] img {
+    filter: grayscale(1);
+    opacity: 0.4;
+}
+
+.metro-line-button:hover {
+    background: #e6e3db;
+}
+
+.metro-line-button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
 /* El fondo del visor y la cartografía comparten el tono del papel. */
 #map {
     border: 2px solid var(--ink);
@@ -60,7 +98,7 @@ body {
     outline-offset: -2px;
 }
 
-/* El filtro se aplica solo al mapa base para conservar el azul de la línea. */
+/* El filtro se aplica solo al mapa base para conservar los colores de las líneas. */
 #map .basemap-layer canvas {
     filter: grayscale(1) sepia(0.1) brightness(0.93);
 }

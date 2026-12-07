@@ -1,7 +1,10 @@
 // Inicia el mapa una vez cargados OpenLayers, las constantes y las funciones.
+const metroLines = createMetroNetwork(METRO_LINES);
+// Prepara los botones antes de medir el espacio disponible para el mapa.
+createMetroLineControls('metro-line-controls', metroLines);
 const map = createMap('map');
-METRO_LINES.forEach((line) => {
-    map.getLayers().extend(createMetroLineLayers(line));
+metroLines.forEach((line) => {
+    map.getLayers().extend(line.layers);
 });
 fitMetro(map);
 
