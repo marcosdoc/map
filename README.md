@@ -80,9 +80,13 @@ Los créditos exteriores incluyen «Powered by CRTM» y un enlace a su [licencia
 
 ## Trenes de la línea 1
 
-La línea 1 muestra trenes estimados en ambos sentidos, situados en la última estación por la que deberían haber pasado. La instantánea utiliza la hora de inicio de la navegación (`performance.timeOrigin`), convertida a `Europe/Madrid`, aunque el navegador esté configurado en otro huso horario. Los trenes permanecen fijos hasta recargar la página.
+La línea 1 muestra trenes estimados en ambos sentidos, situados en la última estación por la que deberían haber pasado a la hora del reloj. Al abrir la página, el reloj sigue la hora actual de `Europe/Madrid` y actualiza la estimación cada segundo, aunque el navegador esté configurado en otro huso horario.
 
-Debajo de los botones se indican la fecha, la hora española y el número de trenes estimados. Cada marcador tiene ventanas y una flecha de sentido; los dos sentidos se separan ligeramente en pantalla, conservando las coordenadas de la estación. Los botones «1» y «Todas» controlan también estos marcadores.
+Junto a los botones de las líneas hay un reloj con un deslizador de 00:00 a 23:59, en pasos de un minuto. Al arrastrarlo, la hora queda fijada y los trenes cambian de estación según el horario seleccionado, conservando la fecha local de Madrid. Se indica «Madrid · manual» y el borde pasa a ser discontinuo. Las flechas del teclado permiten ajustar los minutos con precisión. El botón «↺» recupera la hora actual y su actualización automática. En móvil, el reloj y el botón se colocan debajo de los botones de las líneas.
+
+El reloj aplica los cambios de hora de Madrid: una hora inexistente en primavera avanza al siguiente tramo válido; en otoño se conserva la ocurrencia de la hora repetida desde la que se está ajustando.
+
+Debajo de los controles se indican la fecha y el número de trenes estimados. Cada marcador tiene ventanas y una flecha de sentido; los dos sentidos se separan ligeramente en pantalla, conservando las coordenadas de la estación. Los botones «1» y «Todas» controlan también estos marcadores. Cambiar o reiniciar la hora conserva las líneas ocultas y el encuadre del mapa.
 
 Los datos están en `data/metro-line-1-timetable.json`, transcritos de los horarios oficiales del CRTM, edición `26-27.A`, consultados el 7 de diciembre de 2026:
 
@@ -94,12 +98,12 @@ El cálculo es una estimación por horario, no información en tiempo real:
 - De día, las salidas se generan desde las 06:05 usando el punto medio de los rangos de frecuencia publicados. Las incorporaciones desde estaciones intermedias se estiman con las primeras horas de paso del PDF.
 - Se utiliza el tiempo relativo entre estaciones de un viaje completo de referencia de cada tabla nocturna. Se aplica también a los viajes diurnos; la duración real puede variar.
 - Por la noche se conservan las salidas de cabecera publicadas y se aproximan las horas intermedias con ese viaje de referencia. El último tren utiliza directamente su columna completa de horas por estación.
-- Se coloca cada marcador en la última estación con hora de paso menor o igual a la hora de recarga. No se interpola su posición entre estaciones ni se muestran viajes ya finalizados.
+- Se coloca cada marcador en la última estación con hora de paso menor o igual a la hora del reloj. No se interpola su posición entre estaciones ni se muestran viajes ya finalizados.
 - Antes de las 06:00 se utiliza el día de servicio anterior, con sus horarios de viernes, sábado, domingo o festivo. Se tienen en cuenta los cambios de hora de verano e invierno mediante la zona horaria.
 
 Se incluyen los festivos autonómicos y locales de Madrid de 2026 y 2027, publicados por la [Comunidad de Madrid](https://www.comunidad.madrid/empleo/calendario-laboral-comunidad-madrid-municipios), el [calendario autonómico de 2027](https://www.comunidad.madrid/noticias/2026/09/30/comunidad-madrid-aprueba-calendario-laboral-2027-12-festivos-dos-fijaran-ayuntamientos) y el [Ayuntamiento de Madrid](https://sede.madrid.es/portal/site/tramites/menuitem.b4c91589e7f6a5d829da39e5a8a409a0/?numPagina=2&target=texto&vgnextchannel=741d814231ede410VgnVCM1000000b205a0aRCRD&vgnextfmt=pd&vgnextoid=26ed12cc12441a10VgnVCM200000f921e388RCRD). Para otros años se muestra un aviso y no se extrapola el calendario.
 
-Si falla la carga de estaciones, se avisa y no se dibujan posiciones sin comprobar. Las coordenadas proceden de la misma fuente oficial de estaciones de la línea 1; se cargan también cuando el zoom oculta sus círculos. El horario se guarda localmente en JSON y se carga por HTTP, sin nuevas dependencias del navegador.
+Si falla la carga de estaciones, se avisa y no se dibujan posiciones sin comprobar. Las coordenadas proceden de la misma fuente oficial de estaciones de la línea 1; se cargan también cuando el zoom oculta sus círculos. Se reutilizan al cambiar la hora, sin repetir la descarga. Si se cambia la hora durante la carga, al terminar se utiliza la última selección. El horario se guarda localmente en JSON y se carga por HTTP, sin nuevas dependencias del navegador.
 
 Las frecuencias, tiempos de referencia y festivos deben revisarse cuando cambien los documentos oficiales. No se modelan retrasos, incidencias, servicios especiales ni cambios estacionales no recogidos en estos datos.
 
@@ -120,7 +124,8 @@ map/
 │   │   └── components/
 │   │       ├── header.css  # Cabecera y título
 │   │       ├── metro-controls.css # Botones de líneas y control global
-│   │       ├── train-status.css # Hora y recuento de trenes estimados
+│   │       ├── metro-clock.css # Reloj, deslizador y botón de reinicio
+│   │       ├── train-status.css # Fecha y recuento de trenes estimados
 │   │       ├── map.css     # Marco, filtro del mapa base y controles de zoom
 │   │       └── attribution.css # Créditos y licencias exteriores
 │   └── scripts/
@@ -135,10 +140,12 @@ map/
 │       │   ├── metro.js    # Fuentes y capas de las líneas
 │       │   └── metro-trains.js # Marcadores de trenes sobre las estaciones
 │       ├── schedule/
+│       │   ├── clock-time.js # Conversión de horas del reloj a la zona de Madrid
 │       │   ├── service-time.js # Hora española y calendario del día de servicio
 │       │   └── train-schedule.js # Última estación prevista de cada tren
 │       └── ui/
-│           └── metro-controls.js # Botones de visibilidad de las líneas
+│           ├── metro-controls.js # Botones de visibilidad de las líneas
+│           └── metro-clock.js # Hora actual, selección manual y reinicio
 ├── assets/
 │   └── images/
 │       └── metro/          # Logotipos SVG de las líneas de Metro
@@ -146,6 +153,7 @@ map/
 │   ├── map-sources.json    # Fuentes cartográficas, límites y líneas de Metro
 │   └── metro-line-1-timetable.json # Horarios de referencia y festivos
 └── tests/
+    ├── clock-time.test.cjs      # Selección horaria y cambios de hora
     ├── data-loader.test.cjs     # Carga JSON, errores y formato de los datos
     └── train-schedule.test.cjs  # Fechas, calendario y posiciones previstas
 ```
@@ -159,7 +167,7 @@ También contiene una sola referencia CSS: `src/styles/main.css`. Esta hoja impo
 
 Los scripts se agrupan por responsabilidad: `config` para constantes técnicas y visuales, `loaders` para cargar recursos, `map` para la cartografía y sus capas, `schedule` para los cálculos horarios y `ui` para los controles. Los ficheros de datos siguen siendo JSON dentro de `data/`.
 
-`main.js` lee las fuentes, los horarios JSON y OpenLayers en paralelo antes de crear las capas, los botones y el mapa. `loaders/openlayers.js` comparte una sola carga de la versión 10.11.0 entre los módulos de representación. Si falla un módulo, la biblioteca o un JSON, se muestra un aviso y no se inicia el visor con recursos incompletos.
+`main.js` lee las fuentes, los horarios JSON y OpenLayers en paralelo antes de crear las capas, los botones, el reloj y el mapa. `ui/metro-clock.js` comunica la hora elegida a `map/metro-trains.js`, que actualiza la misma capa de trenes cuando cambia su última estación prevista. `loaders/openlayers.js` comparte una sola carga de la versión 10.11.0 entre los módulos de representación. Si falla un módulo, la biblioteca o un JSON, se muestra un aviso y no se inicia el visor con recursos incompletos.
 
 Las líneas se configuran en `metro.lines`, dentro de `data/map-sources.json`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `map/metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
 El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no existe, se utiliza `id`. `createMetroNetwork` reúne las capas de cada línea y `ui/metro-controls.js` se encarga de su visibilidad. Los controles se crean antes de medir el marco para que el encuadre inicial tenga en cuenta el espacio que ocupan.
