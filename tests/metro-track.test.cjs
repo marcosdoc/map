@@ -3,8 +3,10 @@ const assert = require('node:assert/strict');
 
 let getMetroTrackPlacement;
 let getMetroStationNeighbours;
+let getMetroStyleDimensions;
 test.before(async () => {
     ({ getMetroTrackPlacement, getMetroStationNeighbours } = await import('../src/scripts/map/metro-track.js'));
+    ({ getMetroStyleDimensions } = await import('../src/scripts/map/metro-scale.js'));
 });
 
 test('La orientación de las circulares conecta ambos extremos sin perder ni repetir vecinos', () => {
@@ -44,17 +46,20 @@ test('Conserva el sentido aunque los tramos o los vértices del GeoJSON estén i
     near(inverted.rotation, normal.rotation);
 });
 
-test('El desplazamiento del icono girado separa ida y vuelta perpendicularmente, con distancia fija', () => {
-    for (const forward of [[10, 0], [0, 10], [10, 10], [-10, 10], [10, -10]]) {
-        const { rotation } = getMetroTrackPlacement([0, 0], [[[0, 0], forward]], forward);
-        // OpenLayers aplica el desplazamiento al ancla antes de girar el icono.
-        const offset = (angle) => [-8 * Math.sin(angle), 8 * Math.cos(angle)];
-        const outbound = offset(rotation);
-        const inbound = offset(rotation + Math.PI);
-        near(Math.hypot(...outbound), 8);
-        near(outbound[0], -inbound[0]);
-        near(outbound[1], -inbound[1]);
-        near(outbound[0] * forward[0] - outbound[1] * forward[1], 0);
+test('El desplazamiento girado conserva la separación en metros y los lados opuestos con cualquier zoom', () => {
+    for (const metersPerPixel of [0.1, 1, 50]) {
+        const distance = -getMetroStyleDimensions(metersPerPixel).trainDisplacement[1];
+        for (const forward of [[10, 0], [0, 10], [10, 10], [-10, 10], [10, -10]]) {
+            const { rotation } = getMetroTrackPlacement([0, 0], [[[0, 0], forward]], forward);
+            // OpenLayers aplica el desplazamiento al ancla antes de girar el icono.
+            const offset = (angle) => [-distance * Math.sin(angle), distance * Math.cos(angle)];
+            const outbound = offset(rotation);
+            const inbound = offset(rotation + Math.PI);
+            near(Math.hypot(...outbound) * metersPerPixel, 3.6);
+            near(outbound[0], -inbound[0]);
+            near(outbound[1], -inbound[1]);
+            near(outbound[0] * forward[0] - outbound[1] * forward[1], 0);
+        }
     }
 });
 
