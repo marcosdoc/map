@@ -1,5 +1,6 @@
 import { METRO_STYLE } from '../config/constants.js';
 import { ol } from '../loaders/openlayers.js';
+import { getMetroMapDimensions } from './metro-scale.js';
 
 // Centraliza la consulta GeoJSON, la proyección de origen y los créditos del CRTM.
 function createMetroSource(metroSource, layerId, fields, orderBy) {
@@ -27,21 +28,30 @@ function createMetroLineLayers(line, metroSource) {
     const stationSource = createMetroSource(metroSource, line.stationLayerId, metroSource.fields.stations);
     const classPrefix = `metro-line-${line.id}`;
 
+    // Comparte los estilos y convierte su anchura física a la resolución de cada vista.
+    const routeStyles = [
+        new ol.style.Style({
+            zIndex: 0,
+            stroke: new ol.style.Stroke({ color: METRO_STYLE.paper }),
+        }),
+        new ol.style.Style({
+            zIndex: 1,
+            stroke: new ol.style.Stroke({ color: line.color }),
+        }),
+    ];
+
     const routeLayer = new ol.layer.Vector({
         className: `${classPrefix}-route`,
         source: routeSource,
         zIndex: 10,
         // El contorno claro mantiene el trazado legible sobre la cartografía.
-        style: [
-            new ol.style.Style({
-                zIndex: 0,
-                stroke: new ol.style.Stroke({ color: METRO_STYLE.paper, width: 8 }),
-            }),
-            new ol.style.Style({
-                zIndex: 1,
-                stroke: new ol.style.Stroke({ color: line.color, width: 5 }),
-            }),
-        ],
+        style: (feature, resolution) => {
+            const center = ol.extent.getCenter(feature.getGeometry().getExtent());
+            const dimensions = getMetroMapDimensions(resolution, center);
+            routeStyles[0].getStroke().setWidth(dimensions.trackOutlineWidth);
+            routeStyles[1].getStroke().setWidth(dimensions.trackWidth);
+            return routeStyles;
+        },
     });
 
     const stationLayer = new ol.layer.Vector({
