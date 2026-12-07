@@ -1,5 +1,10 @@
+import { MAP_PROJECTION, METRO_STYLE } from '../config/constants.js';
+import { ol } from '../loaders/openlayers.js';
+import { getMetroServiceTime } from '../schedule/service-time.js';
+import { getScheduledMetroTrains } from '../schedule/train-schedule.js';
+
 // Dibuja una instantánea de los trenes sobre las estaciones oficiales de la línea.
-function createMetroTrainLayer(line, timetable, loadedAt, statusTarget) {
+export function createMetroTrainLayer(line, timetable, loadedAt, statusTarget) {
     const status = document.getElementById(statusTarget);
     const serviceTime = getMetroServiceTime(loadedAt, timetable.timeZone, timetable.holidays);
     const trains = getScheduledMetroTrains(timetable, serviceTime);

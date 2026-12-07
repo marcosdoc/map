@@ -1,3 +1,6 @@
+import { METRO_STYLE } from '../config/constants.js';
+import { ol } from '../loaders/openlayers.js';
+
 // Centraliza la consulta GeoJSON, la proyección de origen y los créditos del CRTM.
 function createMetroSource(metroSource, layerId, fields, orderBy) {
     const parameters = new URLSearchParams({
@@ -83,7 +86,7 @@ function createMetroLineLayers(line, metroSource) {
 }
 
 // Agrupa las capas de todos los tramos que pertenecen a la misma línea pública.
-function createMetroNetwork(metroSource) {
+export function createMetroNetwork(metroSource) {
     const network = new Map();
     metroSource.lines.forEach((line) => {
         const id = line.lineId || line.id;

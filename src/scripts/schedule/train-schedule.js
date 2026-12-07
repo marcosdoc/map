@@ -1,5 +1,5 @@
 // Calcula una instantánea: cada tren queda en la última estación prevista a esa hora.
-function getScheduledMetroTrains(timetable, serviceTime) {
+export function getScheduledMetroTrains(timetable, serviceTime) {
     if (!serviceTime.calendarKnown) {
         return [];
     }

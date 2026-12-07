@@ -1,10 +1,13 @@
+import { GEOGRAPHIC_PROJECTION, MAP_PROJECTION, MAP_PADDING, MAX_ZOOM } from '../config/constants.js';
+import { ol } from '../loaders/openlayers.js';
+
 // Convierte los extremos geográficos a la proyección utilizada por el visor.
 function getMetroExtent(bounds) {
     return ol.proj.transformExtent(bounds, GEOGRAPHIC_PROJECTION, MAP_PROJECTION);
 }
 
 // Crea el visor con la cartografía oficial y los límites de navegación del Metro.
-function createMap(target, sources) {
+export function createMap(target, sources) {
     const extent = getMetroExtent(sources.metroBounds);
     const element = document.getElementById(target);
     // Ajusta ambas dimensiones para que toda la red quepa también en pantallas estrechas.
@@ -58,6 +61,6 @@ function createMap(target, sources) {
 }
 
 // Centra la vista en la red completa de Metro con un margen respecto al marco.
-function fitMetro(map, bounds) {
+export function fitMetro(map, bounds) {
     map.getView().fit(getMetroExtent(bounds), { padding: Array(4).fill(MAP_PADDING) });
 }

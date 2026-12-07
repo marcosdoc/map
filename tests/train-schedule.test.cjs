@@ -2,13 +2,17 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
 
-// Los scripts clásicos de la página se prueban sin navegador ni dependencias adicionales.
+// Importa los mismos módulos de la página, sin navegador ni dependencias adicionales.
 const root = path.resolve(__dirname, '..');
-const code = ['src/scripts/service-time.js', 'src/scripts/train-schedule.js']
-    .map((file) => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
-const api = vm.runInNewContext(`${code}\n({ getMetroServiceTime, getScheduledMetroTrains })`);
+const api = {};
+test.before(async () => {
+    const modules = await Promise.all([
+        import('../src/scripts/schedule/service-time.js'),
+        import('../src/scripts/schedule/train-schedule.js'),
+    ]);
+    Object.assign(api, ...modules);
+});
 const timetable = JSON.parse(fs.readFileSync(path.join(root, 'data/metro-line-1-timetable.json'), 'utf8'));
 const at = (iso) => {
     const time = api.getMetroServiceTime(new Date(iso), timetable.timeZone, timetable.holidays);

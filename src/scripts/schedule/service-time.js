@@ -1,5 +1,5 @@
 // Convierte un instante a la hora local y al día de servicio de la red de Metro.
-function getMetroServiceTime(date, timeZone, holidays) {
+export function getMetroServiceTime(date, timeZone, holidays) {
     const parts = new Intl.DateTimeFormat('en-GB', {
         timeZone,
         year: 'numeric', month: '2-digit', day: '2-digit',

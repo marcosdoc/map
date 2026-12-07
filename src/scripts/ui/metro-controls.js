@@ -1,5 +1,5 @@
 // Cada botón controla el recorrido, las estaciones y los nombres de una línea completa.
-function createMetroLineControls(target, lines) {
+export function createMetroLineControls(target, lines) {
     const controls = document.getElementById(target);
     const buttons = document.createDocumentFragment();
     const lineControls = [];
