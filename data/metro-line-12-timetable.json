@@ -1,0 +1,65 @@
+{
+  "timeZone": "Europe/Madrid",
+  "version": "26-27.A",
+  "checkedOn": "2026-12-07",
+  "displayName": "L12",
+  "circular": true,
+  "sources": ["https://crtm.es/media/rmndt4im/00_intervalos-invierno_26-27a.pdf","https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/121","https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/120"],
+  "holidaySources": ["https://www.comunidad.madrid/empleo/calendario-laboral-comunidad-madrid-municipios","https://www.comunidad.madrid/noticias/2026/09/30/comunidad-madrid-aprueba-calendario-laboral-2027-12-festivos-dos-fijaran-ayuntamientos","https://sede.madrid.es/portal/site/tramites/menuitem.b4c91589e7f6a5d829da39e5a8a409a0/?numPagina=2&target=texto&vgnextchannel=741d814231ede410VgnVCM1000000b205a0aRCRD&vgnextfmt=pd&vgnextoid=26ed12cc12441a10VgnVCM200000f921e388RCRD"],
+  "holidays": {
+    "2026": ["01-01","01-06","04-02","04-03","05-01","05-02","05-15","08-15","10-12","11-02","11-09","12-07","12-08","12-25"],
+    "2027": ["01-01","01-06","03-19","03-25","03-26","05-01","05-15","08-16","10-12","11-01","11-09","12-06","12-08","12-25"]
+  },
+  "serviceWindow": {
+    "firstMinute": 365,
+    "lastMinute": 1530
+  },
+  "frequencyPeriods": {
+    "weekday": [
+      [365,420,5.5,9],
+      [420,570,5.5,6.5],
+      [570,600,7,8],
+      [600,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ],
+    "friday": [
+      [365,420,5.5,9],
+      [420,570,5.5,6.5],
+      [570,600,7,8],
+      [600,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ],
+    "saturday": [
+      [365,420,7,9],
+      [420,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ],
+    "sunday": [
+      [365,420,7,9],
+      [420,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ]
+  },
+  "directions": [
+    {
+      "id": "12-forward",
+      "destination": "Circular · andén 1",
+      "stationCodes": ["209","210","211","212","213","214","215","216","217","218","219","220","221","222","223","224","225","226","227","228","229","230","231","232","233","234","235","236","209"],
+      "runningMinutes": [0,1.25,3.14,5.46,9.32,11.25,12.28,13.81,16.18,20.48,23.85,24.92,26.22,28.14,32.17,33.58,35.38,37.33,39.29,41.62,42.83,44.61,46.9,48.47,50.49,51.75,53.38,55.1,60.08]
+    },
+    {
+      "id": "12-reverse",
+      "destination": "Circular · andén 2",
+      "stationCodes": ["209","236","235","234","233","232","231","230","229","228","227","226","225","224","223","222","221","220","219","218","217","216","215","214","213","212","211","210","209"],
+      "runningMinutes": [0,4.98,6.7,8.33,9.59,11.61,13.18,15.47,17.25,18.46,20.79,22.75,24.7,26.5,27.91,31.94,33.86,35.16,36.23,39.6,43.9,46.27,47.8,48.83,50.76,54.62,56.94,58.83,60.08]
+    }
+  ],
+  "description": "Posiciones estimadas por frecuencia del tramo 12 de Metro de Madrid.",
+  "notes": {
+    "frequencyPeriods": "[inicio, fin, intervalo mínimo, intervalo máximo], en minutos del día de servicio. Se usa el punto medio del intervalo, también en las franjas marcadas con asterisco: no son salidas exactas.",
+    "runningMinutes": "Duraciones acumuladas aproximadas: LONGITUDTRAMOANTERIOR / VELOCIDADTRAMOANTERIOR × 0,06 en el sentido 1 del GeoJSON del CRTM; se invierten los tramos para la vuelta. No son horas de paso publicadas.",
+    "serviceWindow": "Ventana de referencia del modelo 06:05–25:30. El último viaje estimado termina después de completar su recorrido; no reproduce las salidas exactas de cierre ni las incorporaciones intermedias de apertura.",
+    "circular": "Incluye de nuevo la estación de origen al final para recorrer también el tramo de cierre.",
+    "holidays": "Calendario de referencia autonómico y local de Madrid, compartido con L1 y L2. No modela fiestas locales adicionales de otros municipios, obras ni servicios especiales."
+  }
+}
