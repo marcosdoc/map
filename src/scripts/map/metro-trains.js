@@ -1,8 +1,9 @@
-import { MAP_PROJECTION, METRO_STYLE } from '../config/constants.js';
+import { MAP_PROJECTION, METRO_DIMENSIONS, METRO_ICON_PIXELS_PER_METER, METRO_STYLE } from '../config/constants.js';
 import { ol } from '../loaders/openlayers.js';
 import { getMetroServiceTime } from '../schedule/service-time.js';
 import { getScheduledMetroTrains } from '../schedule/train-schedule.js';
 import { getMetroStationNeighbours, getMetroTrackPlacement } from './metro-track.js';
+import { getMetroMapDimensions } from './metro-scale.js';
 
 // Conserva una sola capa y actualiza sus trenes según la hora elegida en el reloj.
 export function createMetroTrains(line, timetable, statusTarget) {
@@ -14,8 +15,9 @@ export function createMetroTrains(line, timetable, statusTarget) {
         attributionsCollapsible: false,
     });
     // Vagón geométrico del color de la línea, con la silueta sencilla de Mini Metro.
-    const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="10" viewBox="0 0 24 10">`
-        + `<rect x="1" y="1" width="22" height="8" rx="2" fill="${line.color}" stroke="${METRO_STYLE.paper}" stroke-width="2"/></svg>`;
+    const { trainLength: length, trainWidth: width, trainBorder: border } = METRO_DIMENSIONS;
+    const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="${length * METRO_ICON_PIXELS_PER_METER}" height="${width * METRO_ICON_PIXELS_PER_METER}" viewBox="0 0 ${length} ${width}">`
+        + `<rect x="${border / 2}" y="${border / 2}" width="${length - border}" height="${width - border}" rx="${width / 4}" fill="${line.color}" stroke="${METRO_STYLE.paper}" stroke-width="${border}"/></svg>`;
     const iconSource = `data:image/svg+xml,${encodeURIComponent(icon)}`;
     const styles = new Map();
     const styleKey = (train) => `${train.direction}:${train.stationCode}`;
@@ -23,7 +25,15 @@ export function createMetroTrains(line, timetable, statusTarget) {
         className: `metro-line-${line.id}-trains`,
         source,
         zIndex: 20,
-        style: (feature) => styles.get(styleKey(feature.getProperties())),
+        style: (feature, resolution) => {
+            const style = styles.get(styleKey(feature.getProperties()));
+            if (style) {
+                const dimensions = getMetroMapDimensions(resolution, feature.getGeometry().getCoordinates());
+                style.getImage().setScale(dimensions.trainScale);
+                style.getImage().setDisplacement(dimensions.trainDisplacement);
+            }
+            return style;
+        },
     });
 
     const stationSource = line.layers.find((item) => item.getClassName().endsWith('-stations')).getSource();
@@ -129,9 +139,8 @@ export function createMetroTrains(line, timetable, statusTarget) {
                         src: iconSource,
                         rotation: placement.rotation + (reverse ? Math.PI : 0),
                         rotateWithView: true,
-                        // OpenLayers gira este desplazamiento con el icono: queda siempre
-                        // perpendicular a la vía y pasa al lado opuesto al invertir la marcha.
-                        displacement: [0, -8],
+                        // El estilo convierte tamaño y separación física a píxeles al dibujar.
+                        // El giro también invierte el lado ocupado por la vuelta.
                     }),
                 }));
             }
