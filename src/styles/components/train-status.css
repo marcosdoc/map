@@ -1,5 +1,10 @@
 /* Distingue las posiciones estimadas de una ubicación de trenes en tiempo real. */
 #metro-train-status {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 2px 16px;
+    max-height: 120px;
+    overflow-y: auto;
     color: var(--muted);
     font-size: 11px;
     line-height: 1.5;
@@ -7,4 +12,5 @@
 
 #metro-train-status > span {
     display: block;
+    min-width: 0;
 }
