@@ -1,5 +1,5 @@
 // Centraliza la consulta GeoJSON, la proyección de origen y los créditos del CRTM.
-function createMetroSource(layerId, fields, orderBy) {
+function createMetroSource(metroSource, layerId, fields, orderBy) {
     const parameters = new URLSearchParams({
         where: '1=1',
         outFields: fields,
@@ -11,17 +11,17 @@ function createMetroSource(layerId, fields, orderBy) {
     }
 
     return new ol.source.Vector({
-        url: `${CRTM_METRO_SERVICE}/${layerId}/query?${parameters}`,
+        url: `${metroSource.url}/${layerId}/query?${parameters}`,
         format: new ol.format.GeoJSON(),
-        attributions: CRTM_ATTRIBUTION,
+        attributions: metroSource.attribution,
         attributionsCollapsible: false,
     });
 }
 
 // Reutiliza la misma estructura de capas para cada configuración de línea.
-function createMetroLineLayers(line) {
-    const routeSource = createMetroSource(line.routeLayerId, METRO_FIELDS.route, 'NUMEROORDEN');
-    const stationSource = createMetroSource(line.stationLayerId, METRO_FIELDS.stations);
+function createMetroLineLayers(line, metroSource) {
+    const routeSource = createMetroSource(metroSource, line.routeLayerId, metroSource.fields.route, 'NUMEROORDEN');
+    const stationSource = createMetroSource(metroSource, line.stationLayerId, metroSource.fields.stations);
     const classPrefix = `metro-line-${line.id}`;
 
     const routeLayer = new ol.layer.Vector({
@@ -83,14 +83,14 @@ function createMetroLineLayers(line) {
 }
 
 // Agrupa las capas de todos los tramos que pertenecen a la misma línea pública.
-function createMetroNetwork(lines) {
+function createMetroNetwork(metroSource) {
     const network = new Map();
-    lines.forEach((line) => {
+    metroSource.lines.forEach((line) => {
         const id = line.lineId || line.id;
         if (!network.has(id)) {
-            network.set(id, { id, color: line.color, layers: [] });
+            network.set(id, { id, color: line.color, attribution: metroSource.attribution, layers: [] });
         }
-        network.get(id).layers.push(...createMetroLineLayers(line));
+        network.get(id).layers.push(...createMetroLineLayers(line, metroSource));
     });
     return [...network.values()];
 }

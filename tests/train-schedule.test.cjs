@@ -6,10 +6,10 @@ const vm = require('node:vm');
 
 // Los scripts clásicos de la página se prueban sin navegador ni dependencias adicionales.
 const root = path.resolve(__dirname, '..');
-const code = ['data/metro-line-1-timetable.js', 'src/scripts/service-time.js', 'src/scripts/train-schedule.js']
+const code = ['src/scripts/service-time.js', 'src/scripts/train-schedule.js']
     .map((file) => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
-const api = vm.runInNewContext(`${code}\n({ timetable: LINE_1_TIMETABLE, getMetroServiceTime, getScheduledMetroTrains })`);
-const timetable = api.timetable;
+const api = vm.runInNewContext(`${code}\n({ getMetroServiceTime, getScheduledMetroTrains })`);
+const timetable = JSON.parse(fs.readFileSync(path.join(root, 'data/metro-line-1-timetable.json'), 'utf8'));
 const at = (iso) => {
     const time = api.getMetroServiceTime(new Date(iso), timetable.timeZone, timetable.holidays);
     return { time, trains: api.getScheduledMetroTrains(timetable, time) };

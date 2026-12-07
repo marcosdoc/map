@@ -11,7 +11,7 @@ function createMetroTrainLayer(line, timetable, loadedAt, statusTarget) {
         : `L1 · No hay calendario de horarios para ${serviceTime.serviceDate.slice(0, 4)}`;
 
     const source = new ol.source.Vector({
-        attributions: CRTM_ATTRIBUTION,
+        attributions: line.attribution,
         attributionsCollapsible: false,
     });
     const styles = new Map(timetable.directions.map((direction, index) => {
@@ -68,7 +68,8 @@ function createMetroTrainLayer(line, timetable, loadedAt, statusTarget) {
         placeTrains();
     } else {
         // Carga las estaciones también cuando el zoom inicial oculta sus círculos y nombres.
-        stationSource.loadFeatures(getMetroExtent(), 1, ol.proj.get(MAP_PROJECTION));
+        const projection = ol.proj.get(MAP_PROJECTION);
+        stationSource.loadFeatures(projection.getExtent(), 1, projection);
     }
     return layer;
 }
