@@ -5,16 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mapa de la Comunidad de Madrid</title>
-    <!-- Los estilos propios se cargan después de los del visor. -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.11.0/ol.css">
+    <!-- main.css importa los estilos del visor y los propios, en ese orden. -->
     <link rel="stylesheet" href="./src/styles/main.css">
-    <link rel="stylesheet" href="./src/styles/theme.css">
-    <!-- defer mantiene el orden y ejecuta los scripts cuando el HTML está preparado. -->
-    <script src="https://cdn.jsdelivr.net/npm/ol@10.11.0/dist/ol.js" defer></script>
-    <script src="./src/scripts/constants.js" defer></script>
-    <script src="./src/scripts/map.js" defer></script>
-    <script src="./src/scripts/metro.js" defer></script>
-    <script src="./src/scripts/metro-controls.js" defer></script>
+    <!-- main.js importa el resto de módulos cuando el HTML está preparado. -->
     <script src="./src/scripts/main.js" defer></script>
 </head>
 
@@ -22,12 +15,17 @@
     <main>
         <header class="app-header">
             <div class="app-heading">
-                <p class="app-eyebrow">Comunidad de Madrid</p>
+                <p class="app-eyebrow">Mapa de metro</p>
                 <h1>Madrid</h1>
             </div>
         </header>
-        <!-- Cada botón permite mostrar u ocultar una línea completa de Metro. -->
-        <div id="metro-line-controls" role="group" aria-label="Líneas de Metro visibles"></div>
+        <!-- Los botones y el reloj controlan las líneas visibles y la hora representada. -->
+        <div id="map-toolbar">
+            <div id="metro-line-controls" role="group" aria-label="Líneas de Metro visibles"></div>
+            <div id="metro-time-controls" role="group" aria-label="Reloj del mapa"></div>
+        </div>
+        <!-- La hora se muestra en el reloj; este texto resume la estimación de trenes. -->
+        <p id="metro-train-status" role="status"></p>
         <!-- OpenLayers dibuja aquí el mapa; tabindex permite enfocarlo con el teclado. -->
         <div id="map" tabindex="0"></div>
         <!-- Los créditos quedan fuera del marco y siguen vinculados a la cartografía. -->

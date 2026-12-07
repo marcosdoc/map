@@ -1,0 +1,52 @@
+/* Alinea los elementos de la página con el marco del mapa. */
+main {
+    display: flex;
+    flex-direction: column;
+    /* vh sirve de respaldo; dvh se adapta al espacio visible en móviles. */
+    height: 100vh;
+    height: 100dvh;
+}
+
+/* Los controles comparten una barra junto al reloj sin cubrir la cartografía. */
+#map-toolbar {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: calc(100% - 80px);
+    margin: 0 auto;
+    padding-bottom: 16px;
+    flex-shrink: 0;
+}
+
+#metro-line-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* Alinea la fecha y el recuento de trenes con el marco. */
+#metro-train-status {
+    width: calc(100% - 80px);
+    margin: 0 auto;
+    padding-bottom: 12px;
+    flex-shrink: 0;
+}
+
+/* Centra el mapa y deja margen alrededor del marco. */
+#map {
+    width: calc(100% - 80px);
+    margin: 0 auto;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Reserva espacio para que los créditos no cambien el tamaño inicial del mapa. */
+#map-attribution {
+    width: calc(100% - 80px);
+    min-height: 48px;
+    margin: 0 auto;
+    padding: 10px 0 20px;
+    flex-shrink: 0;
+}

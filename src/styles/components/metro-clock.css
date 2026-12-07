@@ -1,0 +1,98 @@
+/* Reloj compacto y reinicio con el mismo marco de los botones de línea. */
+#metro-time-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.metro-clock-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 184px;
+    height: 44px;
+    padding: 3px 6px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--paper);
+}
+
+#metro-time-controls[data-mode="manual"] .metro-clock-panel {
+    border-style: dashed;
+}
+
+.metro-clock-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.metro-clock-label {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.metro-clock-value {
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 20px;
+}
+
+.metro-time-slider {
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: ew-resize;
+}
+
+.metro-time-slider::-webkit-slider-runnable-track {
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ink);
+}
+
+.metro-time-slider::-moz-range-track {
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ink);
+}
+
+.metro-time-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    margin-top: -4px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+}
+
+.metro-time-slider::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+    box-sizing: border-box;
+}
+
+.metro-time-slider:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.metro-time-reset {
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 28px;
+    line-height: 1;
+}
