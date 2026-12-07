@@ -1,13 +1,10 @@
+import { getZonedTimeParts } from './clock-time.js';
+
 // Convierte un instante a la hora local y al día de servicio de la red de Metro.
 export function getMetroServiceTime(date, timeZone, holidays) {
-    const parts = new Intl.DateTimeFormat('en-GB', {
-        timeZone,
-        year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
-    }).formatToParts(date);
-    const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-    const day = new Date(Date.UTC(Number(values.year), Number(values.month) - 1, Number(values.day)));
-    let seconds = Number(values.hour) * 3600 + Number(values.minute) * 60 + Number(values.second);
+    const values = getZonedTimeParts(date, timeZone);
+    const day = new Date(Date.UTC(values.year, values.month - 1, values.day));
+    let seconds = values.hour * 3600 + values.minute * 60 + values.second;
 
     // El servicio nocturno pertenece al día anterior, incluidos sus festivos y fin de semana.
     if (seconds < 6 * 3600) {
