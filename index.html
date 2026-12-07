@@ -19,9 +19,12 @@
                 <h1>Madrid</h1>
             </div>
         </header>
-        <!-- Cada botón permite mostrar u ocultar una línea completa de Metro. -->
-        <div id="metro-line-controls" role="group" aria-label="Líneas de Metro visibles"></div>
-        <!-- La estimación queda vinculada a la hora de recarga, sin actualización automática. -->
+        <!-- Los botones y el reloj controlan las líneas visibles y la hora representada. -->
+        <div id="map-toolbar">
+            <div id="metro-line-controls" role="group" aria-label="Líneas de Metro visibles"></div>
+            <div id="metro-time-controls" role="group" aria-label="Reloj del mapa"></div>
+        </div>
+        <!-- La hora se muestra en el reloj; este texto resume la estimación de trenes. -->
         <p id="metro-train-status" role="status"></p>
         <!-- OpenLayers dibuja aquí el mapa; tabindex permite enfocarlo con el teclado. -->
         <div id="map" tabindex="0"></div>

@@ -7,18 +7,26 @@ main {
     height: 100dvh;
 }
 
-/* Los botones se adaptan al ancho disponible sin cubrir la cartografía. */
-#metro-line-controls {
+/* Los controles comparten una barra junto al reloj sin cubrir la cartografía. */
+#map-toolbar {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    align-items: flex-start;
+    gap: 12px;
     width: calc(100% - 80px);
     margin: 0 auto;
     padding-bottom: 16px;
     flex-shrink: 0;
 }
 
-/* Alinea la hora de la instantánea y el recuento de trenes con el marco. */
+#metro-line-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* Alinea la fecha y el recuento de trenes con el marco. */
 #metro-train-status {
     width: calc(100% - 80px);
     margin: 0 auto;

@@ -1,14 +1,13 @@
 // Única entrada del HTML: importa los módulos y coordina el arranque del visor.
 async function main() {
-    // Conserva la hora de recarga aunque los JSON o la cartografía tarden en descargarse.
-    const loadedAt = new Date(performance.timeOrigin);
     const [
         { loadJsonData },
         { loadOpenLayers },
         { createMap, fitMetro },
         { createMetroNetwork },
-        { createMetroTrainLayer },
+        { createMetroTrains },
         { createMetroLineControls },
+        { createMetroClock },
     ] = await Promise.all([
         import('./loaders/json.js'),
         import('./loaders/openlayers.js'),
@@ -16,6 +15,7 @@ async function main() {
         import('./map/metro.js'),
         import('./map/metro-trains.js'),
         import('./ui/metro-controls.js'),
+        import('./ui/metro-clock.js'),
     ]);
     // Los datos y la biblioteca del mapa se descargan en paralelo.
     const [sources, timetable] = await Promise.all([
@@ -25,9 +25,11 @@ async function main() {
     ]);
     const metroLines = createMetroNetwork(sources.metro);
     const line1 = metroLines.find((line) => line.id === '1');
-    line1.layers.push(createMetroTrainLayer(line1, timetable, loadedAt, 'metro-train-status'));
+    const trains = createMetroTrains(line1, timetable, 'metro-train-status');
+    line1.layers.push(trains.layer);
     // Prepara los controles antes de medir el espacio disponible para el mapa.
     createMetroLineControls('metro-line-controls', metroLines);
+    createMetroClock('metro-time-controls', timetable.timeZone, trains.setTime);
     const map = createMap('map', sources);
     metroLines.forEach((line) => {
         map.getLayers().extend(line.layers);

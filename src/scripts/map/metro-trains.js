@@ -3,18 +3,10 @@ import { ol } from '../loaders/openlayers.js';
 import { getMetroServiceTime } from '../schedule/service-time.js';
 import { getScheduledMetroTrains } from '../schedule/train-schedule.js';
 
-// Dibuja una instantánea de los trenes sobre las estaciones oficiales de la línea.
-export function createMetroTrainLayer(line, timetable, loadedAt, statusTarget) {
+// Conserva una sola capa y actualiza sus trenes según la hora elegida en el reloj.
+export function createMetroTrains(line, timetable, statusTarget) {
     const status = document.getElementById(statusTarget);
-    const serviceTime = getMetroServiceTime(loadedAt, timetable.timeZone, timetable.holidays);
-    const trains = getScheduledMetroTrains(timetable, serviceTime);
-    const snapshotTime = new Intl.DateTimeFormat('es-ES', {
-        timeZone: timetable.timeZone, dateStyle: 'short', timeStyle: 'medium',
-    }).format(loadedAt);
-    status.textContent = serviceTime.calendarKnown
-        ? `L1 · ${trains.length} trenes estimados · ${snapshotTime} (Madrid)`
-        : `L1 · No hay calendario de horarios para ${serviceTime.serviceDate.slice(0, 4)}`;
-
+    const dateFormat = new Intl.DateTimeFormat('es-ES', { timeZone: timetable.timeZone, dateStyle: 'short' });
     const source = new ol.source.Vector({
         attributions: line.attribution,
         attributionsCollapsible: false,
@@ -41,17 +33,69 @@ export function createMetroTrainLayer(line, timetable, loadedAt, statusTarget) {
         style: (feature) => styles.get(feature.get('direction')),
     });
 
-    if (trains.length === 0) {
-        return layer;
-    }
-
     const stationSource = line.layers.find((item) => item.getClassName().endsWith('-stations')).getSource();
+    let selectedTime;
+    let serviceTime;
+    let trains = [];
+    let requested = false;
+    let loadFailed = false;
+    let signature = '';
+
+    const showStatus = (text) => {
+        // Evita anunciar cambios de segundos: el reloj muestra la hora por separado.
+        if (status.textContent !== text) {
+            status.textContent = text;
+        }
+    };
+    const clearTrains = () => {
+        if (source.getFeatures().length > 0) {
+            source.clear();
+        }
+        signature = '';
+    };
     const placeTrains = () => {
-        const stations = new Map(stationSource.getFeatures().map((feature) => [feature.get('CODIGOESTACION'), feature]));
-        if (trains.some((train) => !stations.has(train.stationCode))) {
-            status.textContent = 'L1 · No se han podido localizar todas las estaciones de los trenes';
+        if (!selectedTime) {
             return;
         }
+        if (!serviceTime.calendarKnown) {
+            clearTrains();
+            showStatus(`L1 · No hay calendario de horarios para ${serviceTime.serviceDate.slice(0, 4)}`);
+            return;
+        }
+        const summary = `L1 · ${trains.length} trenes estimados · ${dateFormat.format(selectedTime)}`;
+        if (trains.length === 0) {
+            clearTrains();
+            showStatus(summary);
+            return;
+        }
+        if (loadFailed) {
+            clearTrains();
+            showStatus('L1 · No se han podido cargar las estaciones de los trenes');
+            return;
+        }
+        if (stationSource.getFeatures().length === 0) {
+            clearTrains();
+            showStatus('L1 · Cargando trenes estimados…');
+            if (!requested) {
+                requested = true;
+                // También se necesitan las estaciones cuando el zoom oculta sus círculos.
+                const projection = ol.proj.get(MAP_PROJECTION);
+                stationSource.loadFeatures(projection.getExtent(), 1, projection);
+            }
+            return;
+        }
+        const stations = new Map(stationSource.getFeatures().map((feature) => [feature.get('CODIGOESTACION'), feature]));
+        if (trains.some((train) => !stations.has(train.stationCode))) {
+            clearTrains();
+            showStatus('L1 · No se han podido localizar todas las estaciones de los trenes');
+            return;
+        }
+        showStatus(summary);
+        const nextSignature = trains.map((train) => `${train.id}:${train.stationCode}`).join('|');
+        if (nextSignature === signature) {
+            return;
+        }
+        signature = nextSignature;
         source.clear();
         source.addFeatures(trains.map((train) => {
             const station = stations.get(train.stationCode);
@@ -65,16 +109,21 @@ export function createMetroTrainLayer(line, timetable, loadedAt, statusTarget) {
         }));
     };
 
-    stationSource.once('featuresloadend', placeTrains);
-    stationSource.once('featuresloaderror', () => {
-        status.textContent = 'L1 · No se han podido cargar las estaciones de los trenes';
-    });
-    if (stationSource.getFeatures().length > 0) {
+    stationSource.on('featuresloadend', () => {
+        loadFailed = false;
+        signature = '';
         placeTrains();
-    } else {
-        // Carga las estaciones también cuando el zoom inicial oculta sus círculos y nombres.
-        const projection = ol.proj.get(MAP_PROJECTION);
-        stationSource.loadFeatures(projection.getExtent(), 1, projection);
-    }
-    return layer;
+    });
+    stationSource.on('featuresloaderror', () => {
+        loadFailed = true;
+        placeTrains();
+    });
+
+    const setTime = (date) => {
+        selectedTime = new Date(date);
+        serviceTime = getMetroServiceTime(selectedTime, timetable.timeZone, timetable.holidays);
+        trains = getScheduledMetroTrains(timetable, serviceTime);
+        placeTrains();
+    };
+    return { layer, setTime };
 }

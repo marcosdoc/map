@@ -4,6 +4,7 @@
 @import url("./layout/page.css");
 @import url("./components/header.css");
 @import url("./components/metro-controls.css");
+@import url("./components/metro-clock.css");
 @import url("./components/train-status.css");
 @import url("./components/map.css");
 @import url("./components/attribution.css");
