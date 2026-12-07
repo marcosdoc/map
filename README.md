@@ -9,7 +9,7 @@ Todas las fuentes y los ficheros de datos de la aplicación se organizan en `dat
 - `data/map-sources.json`: servicio y créditos del IGN, servicio y campos del CRTM, límites de la red, capas y colores de las líneas.
 - `data/metro-line-1-timetable.json`: horarios de referencia, festivos y enlaces a los documentos originales.
 
-Los JSON incluyen `description` y `notes` para conservar las explicaciones, ya que el formato no admite comentarios. Los estilos y parámetros técnicos permanecen en `src/scripts/constants.js`, y las funciones de carga, cálculo y representación, en `src/scripts/`.
+Los JSON incluyen `description` y `notes` para conservar las explicaciones, ya que el formato no admite comentarios. Los estilos y parámetros técnicos permanecen en `src/scripts/config/constants.js`, y las funciones de carga, cálculo y representación, en las subcarpetas de `src/scripts/`.
 
 ## Cartografía base
 
@@ -108,20 +108,27 @@ Las frecuencias, tiempos de referencia y festivos deben revisarse cuando cambien
 ```text
 map/
 ├── index.html              # Entrada de la página
+├── package.json            # Módulos ES y comando de pruebas; sin dependencias npm
 ├── src/
 │   ├── styles/
 │   │   ├── main.css        # Distribución de la página
 │   │   └── theme.css       # Estética y apariencia de los controles
 │   └── scripts/
-│       ├── constants.js    # Parámetros visuales, proyecciones y zoom
-│       ├── data-loader.js  # Lectura HTTP de los ficheros JSON
-│       ├── map.js          # Funciones para crear y encuadrar el mapa
-│       ├── metro.js        # Creación compartida de fuentes y capas de Metro
-│       ├── metro-controls.js # Botones para mostrar u ocultar líneas completas
-│       ├── service-time.js  # Hora española y calendario del día de servicio
-│       ├── train-schedule.js # Última estación prevista de cada tren
-│       ├── metro-trains.js  # Marcadores de trenes sobre estaciones oficiales
-│       └── main.js         # Ejecución principal y conexión de eventos
+│       ├── main.js         # Única entrada; importa módulos y coordina el arranque
+│       ├── config/
+│       │   └── constants.js # Parámetros visuales, proyecciones y zoom
+│       ├── loaders/
+│       │   ├── json.js     # Lectura HTTP de los ficheros JSON
+│       │   └── openlayers.js # Carga compartida de la biblioteca del mapa
+│       ├── map/
+│       │   ├── map.js      # Creación y encuadre del mapa
+│       │   ├── metro.js    # Fuentes y capas de las líneas
+│       │   └── metro-trains.js # Marcadores de trenes sobre las estaciones
+│       ├── schedule/
+│       │   ├── service-time.js # Hora española y calendario del día de servicio
+│       │   └── train-schedule.js # Última estación prevista de cada tren
+│       └── ui/
+│           └── metro-controls.js # Botones de visibilidad de las líneas
 ├── assets/
 │   └── images/
 │       └── metro/          # Logotipos SVG de las líneas de Metro
@@ -136,10 +143,14 @@ map/
 Los archivos `.gitkeep` contienen un espacio como reserva.
 Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
 
-`index.html` carga OpenLayers, las constantes y las funciones antes de la ejecución principal, mediante scripts con `defer`. `main.js` lee las fuentes y los horarios JSON en paralelo antes de crear las capas, los botones y el mapa. Si falla la carga o un JSON es inválido, muestra un aviso y no inicia el visor con datos incompletos.
+`index.html` contiene una sola etiqueta de JavaScript: `src/scripts/main.js`, con `defer`. Desde esa entrada se cargan los módulos mediante `import()`, y cada módulo declara sus dependencias con `import` y sus funciones públicas con `export`.
 
-Las líneas se configuran en `metro.lines`, dentro de `data/map-sources.json`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
-El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no existe, se utiliza `id`. `createMetroNetwork` reúne las capas de cada línea y `metro-controls.js` se encarga de su visibilidad. Los controles se crean antes de medir el marco para que el encuadre inicial tenga en cuenta el espacio que ocupan.
+Los scripts se agrupan por responsabilidad: `config` para constantes técnicas y visuales, `loaders` para cargar recursos, `map` para la cartografía y sus capas, `schedule` para los cálculos horarios y `ui` para los controles. Los ficheros de datos siguen siendo JSON dentro de `data/`.
+
+`main.js` lee las fuentes, los horarios JSON y OpenLayers en paralelo antes de crear las capas, los botones y el mapa. `loaders/openlayers.js` comparte una sola carga de la versión 10.11.0 entre los módulos de representación. Si falla un módulo, la biblioteca o un JSON, se muestra un aviso y no se inicia el visor con recursos incompletos.
+
+Las líneas se configuran en `metro.lines`, dentro de `data/map-sources.json`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `map/metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
+El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no existe, se utiliza `id`. `createMetroNetwork` reúne las capas de cada línea y `ui/metro-controls.js` se encarga de su visibilidad. Los controles se crean antes de medir el marco para que el encuadre inicial tenga en cuenta el espacio que ocupan.
 
 ## Estética
 
@@ -153,6 +164,8 @@ Las pruebas de carga y cálculo se ejecutan con Node.js, sin instalar paquetes:
 ```powershell
 node --test tests/*.test.cjs
 ```
+
+Las pruebas importan los mismos módulos de la página. `package.json` declara el formato ES y permite ejecutarlas también con el comando de pruebas de npm.
 
 Comprueban la lectura de JSON, los fallos de carga y formato, la hora de Madrid, los cambios de hora, festivos, servicio nocturno, apertura y cierre, última estación del último tren y ausencia de extrapolación para años sin calendario. También verifican que `data/` no contenga ficheros de datos JS.
 
