@@ -1,0 +1,76 @@
+{
+  "timeZone": "Europe/Madrid",
+  "version": "26-27.A",
+  "checkedOn": "2026-12-07",
+  "displayName": "L9A",
+  "circular": false,
+  "sources": ["https://crtm.es/media/rmndt4im/00_intervalos-invierno_26-27a.pdf","https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/82","https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer/81"],
+  "holidaySources": ["https://www.comunidad.madrid/empleo/calendario-laboral-comunidad-madrid-municipios","https://www.comunidad.madrid/noticias/2026/09/30/comunidad-madrid-aprueba-calendario-laboral-2027-12-festivos-dos-fijaran-ayuntamientos","https://sede.madrid.es/portal/site/tramites/menuitem.b4c91589e7f6a5d829da39e5a8a409a0/?numPagina=2&target=texto&vgnextchannel=741d814231ede410VgnVCM1000000b205a0aRCRD&vgnextfmt=pd&vgnextoid=26ed12cc12441a10VgnVCM200000f921e388RCRD"],
+  "holidays": {
+    "2026": ["01-01","01-06","04-02","04-03","05-01","05-02","05-15","08-15","10-12","11-02","11-09","12-07","12-08","12-25"],
+    "2027": ["01-01","01-06","03-19","03-25","03-26","05-01","05-15","08-16","10-12","11-01","11-09","12-06","12-08","12-25"]
+  },
+  "serviceWindow": {
+    "firstMinute": 365,
+    "lastMinute": 1530
+  },
+  "frequencyPeriods": {
+    "weekday": [
+      [365,420,4.5,9],
+      [420,450,3.5,4.5],
+      [450,570,4,5],
+      [570,1200,4.5,5.5],
+      [1200,1320,5,6],
+      [1320,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ],
+    "friday": [
+      [365,420,4.5,9],
+      [420,450,3.5,4.5],
+      [450,570,4,5],
+      [570,840,4.5,5.5],
+      [840,960,4,5],
+      [960,1320,4.5,5.5],
+      [1320,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ],
+    "saturday": [
+      [365,420,7,9],
+      [420,660,7,8],
+      [660,1260,6,7],
+      [1260,1320,7,8],
+      [1320,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ],
+    "sunday": [
+      [365,420,7,9],
+      [420,660,7,8],
+      [660,1260,6,7],
+      [1260,1320,7,8],
+      [1320,1440,7.5,7.5],
+      [1440,1560,15,15]
+    ]
+  },
+  "directions": [
+    {
+      "id": "9A-forward",
+      "destination": "PUERTA DE ARGANDA",
+      "stationCodes": ["345","326","161","162","163","164","165","166","167","168","169","170","171","172","173","174","175","176","177","178","179","180","181","182"],
+      "runningMinutes": [0,3.25,5.97,8.13,10.43,12.39,13.77,15.46,17.04,18.66,20.27,21.86,23.49,25.34,26.95,29.08,30.96,32.99,34.9,37,40.16,43.26,44.41,45.87]
+    },
+    {
+      "id": "9A-reverse",
+      "destination": "PACO DE LUCIA",
+      "stationCodes": ["182","181","180","179","178","177","176","175","174","173","172","171","170","169","168","167","166","165","164","163","162","161","326","345"],
+      "runningMinutes": [0,1.46,2.61,5.71,8.87,10.97,12.88,14.91,16.79,18.92,20.53,22.38,24.01,25.6,27.21,28.83,30.41,32.1,33.48,35.44,37.74,39.9,42.62,45.87]
+    }
+  ],
+  "description": "Posiciones estimadas por frecuencia del tramo 9A de Metro de Madrid.",
+  "notes": {
+    "frequencyPeriods": "[inicio, fin, intervalo mínimo, intervalo máximo], en minutos del día de servicio. Se usa el punto medio del intervalo, también en las franjas marcadas con asterisco: no son salidas exactas.",
+    "runningMinutes": "Duraciones acumuladas aproximadas: LONGITUDTRAMOANTERIOR / VELOCIDADTRAMOANTERIOR × 0,06 en el sentido 1 del GeoJSON del CRTM; se invierten los tramos para la vuelta. No son horas de paso publicadas.",
+    "serviceWindow": "Ventana de referencia del modelo 06:05–25:30. El último viaje estimado termina después de completar su recorrido; no reproduce las salidas exactas de cierre ni las incorporaciones intermedias de apertura.",
+    "circular": "Los trenes invierten el sentido en los extremos de este tramo, sin atravesar los cambios de tren de la línea.",
+    "holidays": "Calendario de referencia autonómico y local de Madrid, compartido con L1 y L2. No modela fiestas locales adicionales de otros municipios, obras ni servicios especiales."
+  }
+}
