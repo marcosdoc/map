@@ -2,8 +2,17 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 let getMetroTrackPlacement;
+let getMetroStationNeighbours;
 test.before(async () => {
-    ({ getMetroTrackPlacement } = await import('../src/scripts/map/metro-track.js'));
+    ({ getMetroTrackPlacement, getMetroStationNeighbours } = await import('../src/scripts/map/metro-track.js'));
+});
+
+test('La orientación de las circulares conecta ambos extremos sin perder ni repetir vecinos', () => {
+    const codes = ['A', 'B', 'C', 'A'];
+    assert.deepEqual(getMetroStationNeighbours(codes, 'A', true), { previous: 'C', next: 'B' });
+    assert.deepEqual(getMetroStationNeighbours(codes, 'C', true), { previous: 'B', next: 'A' });
+    assert.deepEqual(getMetroStationNeighbours(['A', 'B', 'C'], 'A'), { previous: 'A', next: 'B' });
+    assert.deepEqual(getMetroStationNeighbours(['A', 'B', 'C'], 'C'), { previous: 'B', next: 'C' });
 });
 
 const near = (actual, expected) => assert(Math.abs(actual - expected) < 1e-10, `${actual} != ${expected}`);

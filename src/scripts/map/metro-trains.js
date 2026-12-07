@@ -2,12 +2,12 @@ import { MAP_PROJECTION, METRO_STYLE } from '../config/constants.js';
 import { ol } from '../loaders/openlayers.js';
 import { getMetroServiceTime } from '../schedule/service-time.js';
 import { getScheduledMetroTrains } from '../schedule/train-schedule.js';
-import { getMetroTrackPlacement } from './metro-track.js';
+import { getMetroStationNeighbours, getMetroTrackPlacement } from './metro-track.js';
 
 // Conserva una sola capa y actualiza sus trenes según la hora elegida en el reloj.
 export function createMetroTrains(line, timetable, statusTarget) {
     const status = document.getElementById(statusTarget);
-    const lineName = `L${line.id}`;
+    const lineName = timetable.displayName || (line.id === 'R' ? 'R' : `L${line.id}`);
     const dateFormat = new Intl.DateTimeFormat('es-ES', { timeZone: timetable.timeZone, dateStyle: 'short' });
     const source = new ol.source.Vector({
         attributions: line.attribution,
@@ -103,10 +103,10 @@ export function createMetroTrains(line, timetable, statusTarget) {
             if (placements.has(train.stationCode)) {
                 continue;
             }
-            const index = stationCodes.indexOf(train.stationCode);
+            const neighbours = getMetroStationNeighbours(stationCodes, train.stationCode, timetable.circular);
             const station = stations.get(train.stationCode).getGeometry().getCoordinates();
-            const previous = stations.get(stationCodes[index - 1])?.getGeometry().getCoordinates() || station;
-            const next = stations.get(stationCodes[index + 1])?.getGeometry().getCoordinates() || station;
+            const previous = stations.get(neighbours.previous)?.getGeometry().getCoordinates() || station;
+            const next = stations.get(neighbours.next)?.getGeometry().getCoordinates() || station;
             placements.set(train.stationCode, getMetroTrackPlacement(station, paths,
                 [next[0] - previous[0], next[1] - previous[1]]));
         }

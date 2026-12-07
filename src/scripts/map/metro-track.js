@@ -1,3 +1,13 @@
+// Los extremos de una circular también tienen una estación anterior y otra siguiente.
+export function getMetroStationNeighbours(stationCodes, stationCode, circular = false) {
+    const codes = [...new Set(stationCodes)];
+    const index = codes.indexOf(stationCode);
+    return {
+        previous: codes[index - 1] ?? (circular ? codes.at(-1) : stationCode),
+        next: codes[index + 1] ?? (circular ? codes[0] : stationCode),
+    };
+}
+
 // Proyecta la estación sobre la vía y obtiene la tangente local en el sentido de ida.
 export function getMetroTrackPlacement(coordinate, paths, forward) {
     let closest;

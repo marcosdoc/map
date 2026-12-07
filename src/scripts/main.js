@@ -27,11 +27,17 @@ async function main() {
     const metroLines = createMetroNetwork(sources.metro);
     const status = document.getElementById('metro-train-status');
     const trains = scheduledLines.map((config, index) => {
-        const line = metroLines.find((item) => item.id === config.id);
+        const line = metroLines.find((item) => item.id === (config.lineId || config.id));
+        // Los tramos comparten botón, pero cada servicio usa solo sus vías y estaciones.
+        const segment = {
+            ...line,
+            id: config.id,
+            layers: line.layers.filter((layer) => layer.getClassName().startsWith(`metro-line-${config.id}-`)),
+        };
         const item = document.createElement('span');
-        item.id = `metro-line-${line.id}-train-status`;
+        item.id = `metro-line-${config.id}-train-status`;
         status.append(item);
-        const service = createMetroTrains(line, timetables[index], item.id);
+        const service = createMetroTrains(segment, timetables[index], item.id);
         line.layers.push(service.layer);
         return service;
     });
