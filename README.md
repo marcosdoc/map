@@ -86,7 +86,7 @@ Junto a los botones de las líneas hay un reloj con un deslizador de 00:00 a 23:
 
 El reloj aplica los cambios de hora de Madrid: una hora inexistente en primavera avanza al siguiente tramo válido; en otoño se conserva la ocurrencia de la hora repetida desde la que se está ajustando.
 
-Debajo de los controles se indican la fecha y el número de trenes estimados. Cada marcador tiene ventanas y una flecha de sentido; los dos sentidos se separan ligeramente en pantalla, conservando las coordenadas de la estación. Los botones «1» y «Todas» controlan también estos marcadores. Cambiar o reiniciar la hora conserva las líneas ocultas y el encuadre del mapa.
+Debajo de los controles se indican la fecha y el número de trenes estimados. Los vagones tienen una silueta rectangular sencilla con esquinas redondeadas, del color de la línea, inspirada en Mini Metro. Se sitúan sobre el punto de la vía más próximo a la estación y giran con la tangente local del trazado. La ida y la vuelta quedan a lados opuestos de la vía, con una separación perpendicular de 8 píxeles respecto al eje para cada sentido, independiente del zoom. Los botones «1» y «Todas» controlan también estos marcadores. Cambiar o reiniciar la hora conserva las líneas ocultas y el encuadre del mapa.
 
 Los datos están en `data/metro-line-1-timetable.json`, transcritos de los horarios oficiales del CRTM, edición `26-27.A`, consultados el 7 de diciembre de 2026:
 
@@ -103,7 +103,7 @@ El cálculo es una estimación por horario, no información en tiempo real:
 
 Se incluyen los festivos autonómicos y locales de Madrid de 2026 y 2027, publicados por la [Comunidad de Madrid](https://www.comunidad.madrid/empleo/calendario-laboral-comunidad-madrid-municipios), el [calendario autonómico de 2027](https://www.comunidad.madrid/noticias/2026/09/30/comunidad-madrid-aprueba-calendario-laboral-2027-12-festivos-dos-fijaran-ayuntamientos) y el [Ayuntamiento de Madrid](https://sede.madrid.es/portal/site/tramites/menuitem.b4c91589e7f6a5d829da39e5a8a409a0/?numPagina=2&target=texto&vgnextchannel=741d814231ede410VgnVCM1000000b205a0aRCRD&vgnextfmt=pd&vgnextoid=26ed12cc12441a10VgnVCM200000f921e388RCRD). Para otros años se muestra un aviso y no se extrapola el calendario.
 
-Si falla la carga de estaciones, se avisa y no se dibujan posiciones sin comprobar. Las coordenadas proceden de la misma fuente oficial de estaciones de la línea 1; se cargan también cuando el zoom oculta sus círculos. Se reutilizan al cambiar la hora, sin repetir la descarga. Si se cambia la hora durante la carga, al terminar se utiliza la última selección. El horario se guarda localmente en JSON y se carga por HTTP, sin nuevas dependencias del navegador.
+Si falla la carga de vías o estaciones, se avisa y no se dibujan posiciones sin comprobar. Las coordenadas proceden de las mismas fuentes oficiales de trazados y estaciones de la línea 1; se cargan también cuando la línea o sus círculos están ocultos. Se reutilizan al cambiar la hora, sin repetir la descarga. Si se cambia la hora durante la carga, al terminar se utiliza la última selección. El horario se guarda localmente en JSON y se carga por HTTP, sin nuevas dependencias del navegador.
 
 Las frecuencias, tiempos de referencia y festivos deben revisarse cuando cambien los documentos oficiales. No se modelan retrasos, incidencias, servicios especiales ni cambios estacionales no recogidos en estos datos.
 
@@ -138,7 +138,8 @@ map/
 │       ├── map/
 │       │   ├── map.js      # Creación y encuadre del mapa
 │       │   ├── metro.js    # Fuentes y capas de las líneas
-│       │   └── metro-trains.js # Marcadores de trenes sobre las estaciones
+│       │   ├── metro-trains.js # Vagones orientados y separados por sentido
+│       │   └── metro-track.js  # Posición y tangente local sobre la vía
 │       ├── schedule/
 │       │   ├── clock-time.js # Conversión de horas del reloj a la zona de Madrid
 │       │   ├── service-time.js # Hora española y calendario del día de servicio
@@ -155,6 +156,7 @@ map/
 └── tests/
     ├── clock-time.test.cjs      # Selección horaria y cambios de hora
     ├── data-loader.test.cjs     # Carga JSON, errores y formato de los datos
+    ├── metro-track.test.cjs     # Tangente local y separación de sentidos
     └── train-schedule.test.cjs  # Fechas, calendario y posiciones previstas
 ```
 

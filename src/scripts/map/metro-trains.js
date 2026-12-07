@@ -2,6 +2,7 @@ import { MAP_PROJECTION, METRO_STYLE } from '../config/constants.js';
 import { ol } from '../loaders/openlayers.js';
 import { getMetroServiceTime } from '../schedule/service-time.js';
 import { getScheduledMetroTrains } from '../schedule/train-schedule.js';
+import { getMetroTrackPlacement } from './metro-track.js';
 
 // Conserva una sola capa y actualiza sus trenes según la hora elegida en el reloj.
 export function createMetroTrains(line, timetable, statusTarget) {
@@ -11,34 +12,26 @@ export function createMetroTrains(line, timetable, statusTarget) {
         attributions: line.attribution,
         attributionsCollapsible: false,
     });
-    const styles = new Map(timetable.directions.map((direction, index) => {
-        // Distintivo de tren con ventanas y flecha; ambos sentidos se separan en píxeles.
-        const arrow = index === 0 ? 'M15 5 L18 8 L15 11' : 'M5 5 L2 8 L5 11';
-        const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16">`
-            + `<rect x="1" y="2" width="18" height="12" rx="3" fill="${METRO_STYLE.ink}" stroke="${METRO_STYLE.paper}" stroke-width="2"/>`
-            + `<path d="${arrow}" fill="none" stroke="${line.color}" stroke-width="2"/>`
-            + `<rect x="7" y="5" width="2" height="6" fill="${METRO_STYLE.paper}"/>`
-            + `<rect x="11" y="5" width="2" height="6" fill="${METRO_STYLE.paper}"/></svg>`;
-        return [direction.id, new ol.style.Style({
-            image: new ol.style.Icon({
-                src: `data:image/svg+xml,${encodeURIComponent(icon)}`,
-                displacement: [0, index === 0 ? 8 : -8],
-            }),
-        })];
-    }));
+    // Vagón geométrico del color de la línea, con la silueta sencilla de Mini Metro.
+    const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="10" viewBox="0 0 24 10">`
+        + `<rect x="1" y="1" width="22" height="8" rx="2" fill="${line.color}" stroke="${METRO_STYLE.paper}" stroke-width="2"/></svg>`;
+    const iconSource = `data:image/svg+xml,${encodeURIComponent(icon)}`;
+    const styles = new Map();
+    const styleKey = (train) => `${train.direction}:${train.stationCode}`;
     const layer = new ol.layer.Vector({
         className: `metro-line-${line.id}-trains`,
         source,
         zIndex: 20,
-        style: (feature) => styles.get(feature.get('direction')),
+        style: (feature) => styles.get(styleKey(feature.getProperties())),
     });
 
     const stationSource = line.layers.find((item) => item.getClassName().endsWith('-stations')).getSource();
+    const routeSource = line.layers.find((item) => item.getClassName().endsWith('-route')).getSource();
+    const requested = new Set();
+    const failed = new Set();
     let selectedTime;
     let serviceTime;
     let trains = [];
-    let requested = false;
-    let loadFailed = false;
     let signature = '';
 
     const showStatus = (text) => {
@@ -68,56 +61,101 @@ export function createMetroTrains(line, timetable, statusTarget) {
             showStatus(summary);
             return;
         }
-        if (loadFailed) {
+        if (failed.size > 0) {
             clearTrains();
-            showStatus('L1 · No se han podido cargar las estaciones de los trenes');
+            showStatus(`L1 · No se han podido cargar las vías o estaciones de los trenes`);
             return;
         }
-        if (stationSource.getFeatures().length === 0) {
+        const missingSources = [stationSource, routeSource].filter((item) => item.getFeatures().length === 0);
+        if (missingSources.length > 0) {
             clearTrains();
-            showStatus('L1 · Cargando trenes estimados…');
-            if (!requested) {
-                requested = true;
-                // También se necesitan las estaciones cuando el zoom oculta sus círculos.
-                const projection = ol.proj.get(MAP_PROJECTION);
-                stationSource.loadFeatures(projection.getExtent(), 1, projection);
+            showStatus(`L1 · Cargando trenes estimados…`);
+            // Carga también las vías si la línea está oculta al cambiar la hora.
+            const projection = ol.proj.get(MAP_PROJECTION);
+            for (const item of missingSources) {
+                if (!requested.has(item)) {
+                    requested.add(item);
+                    item.loadFeatures(projection.getExtent(), 1, projection);
+                }
             }
             return;
         }
         const stations = new Map(stationSource.getFeatures().map((feature) => [feature.get('CODIGOESTACION'), feature]));
         if (trains.some((train) => !stations.has(train.stationCode))) {
             clearTrains();
-            showStatus('L1 · No se han podido localizar todas las estaciones de los trenes');
+            showStatus(`L1 · No se han podido localizar todas las estaciones de los trenes`);
+            return;
+        }
+        const nextSignature = trains.map((train) => `${train.id}:${train.stationCode}`).join('|');
+        if (nextSignature === signature) {
+            showStatus(summary);
+            return;
+        }
+        const paths = routeSource.getFeatures().flatMap((feature) => {
+            const geometry = feature.getGeometry();
+            return geometry.getType() === 'MultiLineString' ? geometry.getCoordinates()
+                : geometry.getType() === 'LineString' ? [geometry.getCoordinates()] : [];
+        });
+        const stationCodes = timetable.directions[0].stationCodes;
+        const placements = new Map();
+        for (const train of trains) {
+            if (placements.has(train.stationCode)) {
+                continue;
+            }
+            const index = stationCodes.indexOf(train.stationCode);
+            const station = stations.get(train.stationCode).getGeometry().getCoordinates();
+            const previous = stations.get(stationCodes[index - 1])?.getGeometry().getCoordinates() || station;
+            const next = stations.get(stationCodes[index + 1])?.getGeometry().getCoordinates() || station;
+            placements.set(train.stationCode, getMetroTrackPlacement(station, paths,
+                [next[0] - previous[0], next[1] - previous[1]]));
+        }
+        if ([...placements.values()].some((placement) => !placement)) {
+            clearTrains();
+            showStatus(`L1 · No se han podido localizar las vías de los trenes`);
             return;
         }
         showStatus(summary);
-        const nextSignature = trains.map((train) => `${train.id}:${train.stationCode}`).join('|');
-        if (nextSignature === signature) {
-            return;
-        }
         signature = nextSignature;
         source.clear();
         source.addFeatures(trains.map((train) => {
             const station = stations.get(train.stationCode);
+            const placement = placements.get(train.stationCode);
+            const key = styleKey(train);
+            if (!styles.has(key)) {
+                const reverse = train.direction !== timetable.directions[0].id;
+                styles.set(key, new ol.style.Style({
+                    image: new ol.style.Icon({
+                        src: iconSource,
+                        rotation: placement.rotation + (reverse ? Math.PI : 0),
+                        rotateWithView: true,
+                        // OpenLayers gira este desplazamiento con el icono: queda siempre
+                        // perpendicular a la vía y pasa al lado opuesto al invertir la marcha.
+                        displacement: [0, -8],
+                    }),
+                }));
+            }
             const feature = new ol.Feature({
                 ...train,
                 stationName: station.get('DENOMINACIONESTACION'),
-                geometry: station.getGeometry().clone(),
+                geometry: new ol.geom.Point(placement.coordinate),
             });
             feature.setId(train.id);
             return feature;
         }));
     };
 
-    stationSource.on('featuresloadend', () => {
-        loadFailed = false;
-        signature = '';
-        placeTrains();
-    });
-    stationSource.on('featuresloaderror', () => {
-        loadFailed = true;
-        placeTrains();
-    });
+    for (const item of [stationSource, routeSource]) {
+        item.on('featuresloadend', () => {
+            failed.delete(item);
+            styles.clear();
+            signature = '';
+            placeTrains();
+        });
+        item.on('featuresloaderror', () => {
+            failed.add(item);
+            placeTrains();
+        });
+    }
 
     const setTime = (date) => {
         selectedTime = new Date(date);
