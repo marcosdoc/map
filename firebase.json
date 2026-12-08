@@ -1,10 +1,17 @@
 {
   "hosting": {
-    "public": "web",
+    "public": ".",
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/.*/**",
+      "**/node_modules/**",
+      "**/*.log",
+      "AGENTS.md",
+      "README.md",
+      "package*.json",
+      "tests/**",
+      "web/**"
     ]
   }
 }
