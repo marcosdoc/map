@@ -5,8 +5,8 @@ let getMetroTrackPlacement;
 let getMetroStationNeighbours;
 let getMetroStyleDimensions;
 test.before(async () => {
-    ({ getMetroTrackPlacement, getMetroStationNeighbours } = await import('../src/scripts/map/metro-track.js'));
-    ({ getMetroStyleDimensions } = await import('../src/scripts/map/metro-scale.js'));
+    ({ getMetroTrackPlacement, getMetroStationNeighbours } = await import('../web/src/scripts/map/metro-track.js'));
+    ({ getMetroStyleDimensions } = await import('../web/src/scripts/map/metro-scale.js'));
 });
 
 test('La orientación de las circulares conecta ambos extremos sin perder ni repetir vecinos', () => {

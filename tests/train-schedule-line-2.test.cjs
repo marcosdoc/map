@@ -3,12 +3,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const timetable = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/metro-line-2-timetable.json'), 'utf8'));
+const timetable = JSON.parse(fs.readFileSync(path.join(__dirname, '../web/data/metro-line-2-timetable.json'), 'utf8'));
 let getMetroServiceTime;
 let getScheduledMetroTrains;
 test.before(async () => {
-    ({ getMetroServiceTime } = await import('../src/scripts/schedule/service-time.js'));
-    ({ getScheduledMetroTrains } = await import('../src/scripts/schedule/train-schedule.js'));
+    ({ getMetroServiceTime } = await import('../web/src/scripts/schedule/service-time.js'));
+    ({ getScheduledMetroTrains } = await import('../web/src/scripts/schedule/train-schedule.js'));
 });
 const at = (iso) => {
     const time = getMetroServiceTime(new Date(iso), timetable.timeZone, timetable.holidays);

@@ -3,8 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = path.resolve(__dirname, '..');
-const moduleReady = import('../src/scripts/loaders/json.js');
+const root = path.resolve(__dirname, '../web');
+const moduleReady = import('../web/src/scripts/loaders/json.js');
 
 test('Carga el horario JSON sin ejecutarlo como JavaScript', async (context) => {
     const { loadJsonData } = await moduleReady;

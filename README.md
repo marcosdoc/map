@@ -4,14 +4,14 @@ Página web para mostrar el mapa de la Comunidad de Madrid con cartografía base
 
 ## Datos y fuentes
 
-Todas las fuentes y los ficheros de datos de la aplicación se organizan en `data/`. Los nuevos ficheros de datos deben ser JSON, sin declaraciones JavaScript ni código ejecutable.
+Todas las fuentes y los ficheros de datos de la aplicación se organizan en `web/data/`. Los nuevos ficheros de datos deben ser JSON, sin declaraciones JavaScript ni código ejecutable.
 
-- `data/map-sources.json`: servicio y créditos del IGN, servicio y campos del CRTM, límites de la red, capas y colores de las líneas.
-- `data/metro-line-1-timetable.json`: horarios de referencia, festivos y enlaces a los documentos originales.
-- `data/metro-line-2-timetable.json`: horarios propios de la línea 2, festivos y fuentes oficiales.
-- `data/metro-line-<tramo>-timetable.json`: frecuencias y recorridos de las líneas 3 a 12 y el ramal, con archivos independientes para 7a/7b, 9A/9B y 10a/10b.
+- `web/data/map-sources.json`: servicio y créditos del IGN, servicio y campos del CRTM, límites de la red, capas y colores de las líneas.
+- `web/data/metro-line-1-timetable.json`: horarios de referencia, festivos y enlaces a los documentos originales.
+- `web/data/metro-line-2-timetable.json`: horarios propios de la línea 2, festivos y fuentes oficiales.
+- `web/data/metro-line-<tramo>-timetable.json`: frecuencias y recorridos de las líneas 3 a 12 y el ramal, con archivos independientes para 7a/7b, 9A/9B y 10a/10b.
 
-Los JSON incluyen `description` y `notes` para conservar las explicaciones, ya que el formato no admite comentarios. Los parámetros visuales y técnicos del visor permanecen en `src/scripts/config/constants.js`, los estilos CSS en `src/styles/` y las funciones de carga, cálculo y representación en las subcarpetas de `src/scripts/`.
+Los JSON incluyen `description` y `notes` para conservar las explicaciones, ya que el formato no admite comentarios. Los parámetros visuales y técnicos del visor permanecen en `web/src/scripts/config/constants.js`, los estilos CSS en `web/src/styles/` y las funciones de carga, cálculo y representación en las subcarpetas de `web/src/scripts/`.
 
 ## Cartografía base
 
@@ -23,7 +23,7 @@ Los JSON incluyen `description` y `notes` para conservar las explicaciones, ya q
 El visor utiliza OpenLayers 10.11.0, cargado desde jsDelivr. Permite ampliar y desplazar el mapa.
 
 La vista inicial muestra el espacio ocupado por la red de Metro de Madrid. El encuadre abarca todos los recorridos de las líneas 1 a 12 y el ramal R, y se reajusta al cambiar el tamaño de la ventana.
-Las coordenadas se han calculado a partir de los vértices GeoJSON del [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer) y quedan guardadas en `metroBounds`, dentro de `data/map-sources.json`.
+Las coordenadas se han calculado a partir de los vértices GeoJSON del [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer) y quedan guardadas en `metroBounds`, dentro de `web/data/map-sources.json`.
 
 Los cuatro extremos, expresados en grados de longitud y latitud, son:
 
@@ -49,7 +49,7 @@ El botón «Todas», con el mismo formato cuadrado, oculta la red completa cuand
 
 Los botones también se pueden recorrer con Tab y activar con Enter o espacio. Su estado se indica mediante `aria-pressed`. Al recargar la página vuelven a mostrarse todas las líneas.
 
-Los logotipos SVG se guardan en `assets/images/metro/` y proceden del [directorio de iconos de Metro de Madrid](https://www.metromadrid.es/themes/custom/buson8/images/icons-line/linea-1.svg). Se utiliza `linea-N.svg` para cada número, excepto las fuentes `linea-6-circular.svg`, `linea-12-metrosur.svg` y `ramal.svg`, guardadas localmente como `linea-6.svg`, `linea-12.svg` y `linea-R.svg`.
+Los logotipos SVG se guardan en `web/assets/images/metro/` y proceden del [directorio de iconos de Metro de Madrid](https://www.metromadrid.es/themes/custom/buson8/images/icons-line/linea-1.svg). Se utiliza `linea-N.svg` para cada número, excepto las fuentes `linea-6-circular.svg`, `linea-12-metrosur.svg` y `ramal.svg`, guardadas localmente como `linea-6.svg`, `linea-12.svg` y `linea-R.svg`.
 
 Los datos se cargan en línea desde el [servicio oficial de líneas de Metro del CRTM](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer):
 
@@ -100,7 +100,7 @@ Las líneas 3 a 12 y R utilizan el [cuadro general de frecuencias de invierno 26
 
 Estas nuevas líneas usan el punto medio de cada intervalo, también en las franjas marcadas con asterisco, y una ventana de referencia de salidas de 06:05 a 25:30; el último viaje termina después de completar su recorrido. Son estimaciones por frecuencia: no reproducen las salidas nocturnas exactas, las incorporaciones intermedias de apertura, las fiestas locales adicionales de otros municipios ni las obras y servicios especiales. Los JSON documentan estas aproximaciones y sus fuentes. El GTFS público disponible se descartó por tener un calendario que termina antes de la fecha de consulta.
 
-Las líneas 1 y 2 conservan sus tablas detalladas en `data/metro-line-1-timetable.json` y `data/metro-line-2-timetable.json`, transcritas de los horarios oficiales del CRTM, edición `26-27.A`, consultados el 7 de diciembre de 2026:
+Las líneas 1 y 2 conservan sus tablas detalladas en `web/data/metro-line-1-timetable.json` y `web/data/metro-line-2-timetable.json`, transcritas de los horarios oficiales del CRTM, edición `26-27.A`, consultados el 7 de diciembre de 2026:
 
 - [Sentido Pinar de Chamartín, 4001H1](https://www.crtm.es/datos_lineas/horarios/4001H1.pdf).
 - [Sentido Valdecarros, 4001H2](https://www.crtm.es/datos_lineas/horarios/4001H2.pdf).
@@ -125,54 +125,62 @@ Las frecuencias, tiempos de referencia y festivos deben revisarse cuando cambien
 
 ## Estructura
 
+Firebase Hosting utiliza `web/` como raíz pública: contiene la entrada del mapa, sus módulos, estilos, imágenes y datos. La bienvenida original `web/index-firebase.html` se conserva como referencia y se excluye del despliegue.
+
 ```text
 map/
-├── index.html              # Entrada de la página
-├── package.json            # Módulos ES y comando de pruebas; sin dependencias npm
-├── src/
-│   ├── styles/
-│   │   ├── main.css        # Única entrada; importa todas las hojas de estilo
-│   │   ├── base/
-│   │   │   └── theme.css   # Paleta, tipografía y reglas generales
-│   │   ├── layout/
-│   │   │   ├── page.css    # Distribución y alineación de la página
-│   │   │   └── responsive.css # Adaptación a pantallas estrechas
-│   │   └── components/
-│   │       ├── header.css  # Cabecera y título
-│   │       ├── metro-controls.css # Botones de líneas y control global
-│   │       ├── metro-clock.css # Reloj, deslizador y botón de reinicio
-│   │       ├── train-status.css # Fecha y recuento de trenes estimados
-│   │       ├── map.css     # Marco, filtro del mapa base y controles de zoom
-│   │       └── attribution.css # Créditos y licencias exteriores
-│   └── scripts/
-│       ├── main.js         # Única entrada; importa módulos y coordina el arranque
-│       ├── config/
-│       │   └── constants.js # Parámetros visuales, proyecciones y zoom
-│       ├── loaders/
-│       │   ├── json.js     # Lectura HTTP de los ficheros JSON
-│       │   └── openlayers.js # Carga compartida de la biblioteca del mapa
-│       ├── map/
-│       │   ├── map.js      # Creación y encuadre del mapa
-│       │   ├── metro.js    # Fuentes y capas de las líneas
-│       │   ├── metro-trains.js # Vagones orientados y separados por sentido
-│       │   ├── metro-track.js  # Posición y tangente local sobre la vía
-│       │   └── metro-scale.js  # Dimensiones constantes en metros sobre el terreno
-│       ├── schedule/
-│       │   ├── clock-time.js # Conversión de horas del reloj a la zona de Madrid
-│       │   ├── service-time.js # Hora española y calendario del día de servicio
-│       │   ├── train-schedule.js # Última estación prevista de cada tren
-│       │   └── frequency-trains.js # Estimaciones por franjas de frecuencia
-│       └── ui/
-│           ├── metro-controls.js # Botones de visibilidad de las líneas
-│           └── metro-clock.js # Hora actual, selección manual y reinicio
-├── assets/
-│   └── images/
-│       └── metro/          # Logotipos SVG de las líneas de Metro
-├── data/
-│   ├── map-sources.json    # Fuentes cartográficas, límites y líneas de Metro
-│   ├── metro-line-1-timetable.json # Horarios de la línea 1 y festivos
-│   ├── metro-line-2-timetable.json # Horarios de la línea 2 y festivos
-│   └── metro-line-*-timetable.json # Frecuencias y recorridos del resto de tramos
+├── web/
+│   ├── index.html          # Entrada del mapa
+│   ├── 404.html            # Página de error de Hosting
+│   ├── index-firebase.html # Bienvenida original; excluida del despliegue
+│   ├── src/
+│   │   ├── styles/
+│   │   │   ├── main.css        # Única entrada; importa todas las hojas de estilo
+│   │   │   ├── base/
+│   │   │   │   └── theme.css   # Paleta, tipografía y reglas generales
+│   │   │   ├── layout/
+│   │   │   │   ├── page.css    # Distribución y alineación de la página
+│   │   │   │   └── responsive.css # Adaptación a pantallas estrechas
+│   │   │   └── components/
+│   │   │       ├── header.css  # Cabecera y título
+│   │   │       ├── metro-controls.css # Botones de líneas y control global
+│   │   │       ├── metro-clock.css # Reloj, deslizador y botón de reinicio
+│   │   │       ├── train-status.css # Fecha y recuento de trenes estimados
+│   │   │       ├── map.css     # Marco, filtro del mapa base y controles de zoom
+│   │   │       └── attribution.css # Créditos y licencias exteriores
+│   │   └── scripts/
+│   │       ├── main.js         # Única entrada; importa módulos y coordina el arranque
+│   │       ├── config/
+│   │       │   └── constants.js # Parámetros visuales, proyecciones y zoom
+│   │       ├── loaders/
+│   │       │   ├── json.js     # Lectura HTTP de los ficheros JSON
+│   │       │   └── openlayers.js # Carga compartida de la biblioteca del mapa
+│   │       ├── map/
+│   │       │   ├── map.js      # Creación y encuadre del mapa
+│   │       │   ├── metro.js    # Fuentes y capas de las líneas
+│   │       │   ├── metro-trains.js # Vagones orientados y separados por sentido
+│   │       │   ├── metro-track.js  # Posición y tangente local sobre la vía
+│   │       │   └── metro-scale.js  # Dimensiones constantes en metros sobre el terreno
+│   │       ├── schedule/
+│   │       │   ├── clock-time.js # Conversión de horas del reloj a la zona de Madrid
+│   │       │   ├── service-time.js # Hora española y calendario del día de servicio
+│   │       │   ├── train-schedule.js # Última estación prevista de cada tren
+│   │       │   └── frequency-trains.js # Estimaciones por franjas de frecuencia
+│   │       └── ui/
+│   │           ├── metro-controls.js # Botones de visibilidad de las líneas
+│   │           └── metro-clock.js # Hora actual, selección manual y reinicio
+│   ├── assets/
+│   │   └── images/
+│   │       └── metro/          # Logotipos SVG de las líneas de Metro
+│   └── data/
+│       ├── map-sources.json    # Fuentes cartográficas, límites y líneas de Metro
+│       ├── metro-line-1-timetable.json # Horarios de la línea 1 y festivos
+│       ├── metro-line-2-timetable.json # Horarios de la línea 2 y festivos
+│       └── metro-line-*-timetable.json # Frecuencias y recorridos del resto de tramos
+├── firebase.json           # Publica exclusivamente web/
+├── package.json            # Módulos ES, pruebas y versión auditada de OpenLayers
+├── package-lock.json       # Versiones del árbol auditado
+├── .github/                # Workflows, controles de seguridad y Dependabot
 └── tests/
     ├── clock-time.test.cjs      # Selección horaria y cambios de hora
     ├── data-loader.test.cjs     # Carga JSON, errores y formato de los datos
@@ -181,24 +189,25 @@ map/
     ├── frequency-trains.test.cjs # Frecuencias, límites y cierre circular
     ├── network-timetables.test.cjs # Cobertura y recorridos de toda la red
     ├── train-schedule.test.cjs  # Fechas, calendario y posiciones de la línea 1
-    └── train-schedule-line-2.test.cjs # Apertura, frecuencias y cierre de la línea 2
+    ├── train-schedule-line-2.test.cjs # Apertura, frecuencias y cierre de la línea 2
+    └── security-checks.test.cjs # Controles de bloqueo SAST y versiones auditadas
 ```
 
-`index.html` contiene una sola etiqueta de JavaScript: `src/scripts/main.js`, con `defer`. Desde esa entrada se cargan los módulos mediante `import()`, y cada módulo declara sus dependencias con `import` y sus funciones públicas con `export`.
+`web/index.html` contiene una sola etiqueta de JavaScript: `web/src/scripts/main.js`, con `defer`. Desde esa entrada se cargan los módulos mediante `import()`, y cada módulo declara sus dependencias con `import` y sus funciones públicas con `export`.
 
-También contiene una sola referencia CSS: `src/styles/main.css`. Esta hoja importa con `@import` los estilos de OpenLayers primero y después los de `base`, `layout` y `components`. Los ajustes de `layout/responsive.css` se cargan al final para conservar el comportamiento en móvil.
+También contiene una sola referencia CSS: `web/src/styles/main.css`. Esta hoja importa con `@import` los estilos de OpenLayers primero y después los de `base`, `layout` y `components`. Los ajustes de `layout/responsive.css` se cargan al final para conservar el comportamiento en móvil.
 
-Los scripts se agrupan por responsabilidad: `config` para constantes técnicas y visuales, `loaders` para cargar recursos, `map` para la cartografía y sus capas, `schedule` para los cálculos horarios y `ui` para los controles. Los ficheros de datos siguen siendo JSON dentro de `data/`.
+Los scripts se agrupan por responsabilidad: `config` para constantes técnicas y visuales, `loaders` para cargar recursos, `map` para la cartografía y sus capas, `schedule` para los cálculos horarios y `ui` para los controles. Los ficheros de datos siguen siendo JSON dentro de `web/data/`.
 
 `main.js` lee las fuentes y descarga en paralelo los horarios configurados y OpenLayers antes de crear las capas, los botones, el reloj y el mapa. El campo opcional `timetableUrl` de `metro.lines` habilita los trenes de esa línea y señala su JSON de horarios. `ui/metro-clock.js` comunica la hora elegida a todas las capas de `map/metro-trains.js`, que actualizan sus trenes y estados de forma independiente cuando cambia su última estación prevista. `loaders/openlayers.js` comparte una sola carga de la versión 10.11.0 entre los módulos de representación. Si falla un módulo, la biblioteca o un JSON, se muestra un aviso y no se inicia el visor con recursos incompletos.
 
-Las líneas se configuran en `metro.lines`, dentro de `data/map-sources.json`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `map/metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
+Las líneas se configuran en `metro.lines`, dentro de `web/data/map-sources.json`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `map/metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
 El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no existe, se utiliza `id`. `createMetroNetwork` reúne las capas de cada línea y `ui/metro-controls.js` se encarga de su visibilidad. Los controles se crean antes de medir el marco para que el encuadre inicial tenga en cuenta el espacio que ocupan.
 
 ## Estética
 
 La interfaz toma como referencia [Mini Metro](https://dinopoloclub.com/press/mini-metro/): fondo claro, tipografía geométrica y controles circulares.
-La paleta y la tipografía están en `src/styles/base/theme.css`; la distribución y los ajustes de pantalla, en `src/styles/layout/`; y la apariencia de cada elemento, en `src/styles/components/`. `src/styles/main.css` conserva únicamente las importaciones y su orden.
+La paleta y la tipografía están en `web/src/styles/base/theme.css`; la distribución y los ajustes de pantalla, en `web/src/styles/layout/`; y la apariencia de cada elemento, en `web/src/styles/components/`. `web/src/styles/main.css` conserva únicamente las importaciones y su orden.
 
 ## Comprobaciones
 
@@ -210,18 +219,41 @@ node --test tests/*.test.cjs
 
 Las pruebas importan los mismos módulos de la página. `package.json` declara el formato ES y permite ejecutarlas también con el comando de pruebas de npm.
 
-Comprueban la lectura de JSON, los fallos de carga y formato, la hora de Madrid, los cambios de hora, festivos, servicio nocturno, apertura y cierre, última estación del último tren y ausencia de extrapolación para años sin calendario. También verifican que `data/` no contenga ficheros de datos JS.
+Comprueban la lectura de JSON, los fallos de carga y formato, la hora de Madrid, los cambios de hora, festivos, servicio nocturno, apertura y cierre, última estación del último tren y ausencia de extrapolación para años sin calendario. También verifican que `web/data/` no contenga ficheros de datos JS.
+
+## Seguridad en GitHub Actions
+
+El workflow reutilizable [security.yml](.github/workflows/security.yml) ejecuta dos controles antes del despliegue:
+
+- **SAST:** CodeQL analiza JavaScript con las consultas `security-extended` y publica sus alertas en **Security → Code scanning**. El control de resultados SARIF bloquea hallazgos con severidad de seguridad igual o superior a 7 (altos y críticos), así como errores sin severidad de seguridad. También falla si falta el informe o el análisis está incompleto.
+- **SCA:** `npm audit --audit-level=high` consulta vulnerabilidades conocidas del árbol registrado en `package-lock.json`. La versión de OpenLayers se declara en `package.json`; una comprobación exige que el JavaScript y el CSS del CDN usen esa misma versión exacta. Los avisos altos y críticos hacen fallar el job.
+
+Los workflows de producción y de vistas previas dependen de estos dos controles mediante `needs: security`. Un fallo impide ejecutar el despliegue de Firebase. Los jobs de análisis usan permisos limitados y no reciben el secreto de la cuenta de servicio de Firebase. La instalación de npm usa `--ignore-scripts`.
+
+Los análisis se ejecutan al subir cambios a `feature/*` y `features`, en cada PR a través del workflow de vistas previas, y al subir a `main` a través del workflow de producción. También hay una ejecución semanal y otra manual desde Actions. Los avisos de CodeQL por debajo del umbral quedan visibles sin bloquear el despliegue.
+
+[Dependabot](.github/dependabot.yml) propone semanalmente actualizaciones de npm y de las acciones, con PR dirigidas a `features`. Al actualizar OpenLayers hay que mantener sincronizados el manifiesto, el lockfile y ambos enlaces del CDN; las pruebas detectan discrepancias. El navegador sigue cargando OpenLayers desde el CDN y no requiere un paso de compilación.
+
+Para reproducir SCA y las pruebas desde PowerShell:
+
+```powershell
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+npm.cmd test
+npm.cmd run security:sca
+```
+
+El análisis completo de CodeQL se ejecuta en GitHub Actions. Las pruebas locales verifican el control de resultados SARIF, incluidos los casos de bloqueo y de informe ausente.
 
 ## Vista local
 
 Desde PowerShell, en la carpeta del proyecto, inicia un servidor local con Python:
 
 ```powershell
-python -m http.server 8000 --bind 127.0.0.1
+python -m http.server 8000 --directory web --bind 127.0.0.1
 ```
 
 Abre [http://127.0.0.1:8000/](http://127.0.0.1:8000/) en el navegador. Mantén esa terminal abierta y usa `Ctrl+C` para detener el servidor.
-La lectura de JSON con `fetch` requiere HTTP: al abrir `index.html` directamente como archivo se muestra un aviso para usar el servidor local.
+La lectura de JSON con `fetch` requiere HTTP: al abrir `web/index.html` directamente como archivo se muestra un aviso para usar el servidor local.
 
 Guarda los cambios y actualiza el navegador para verlos.
 Se necesita conexión a Internet para cargar OpenLayers y la cartografía del IGN.
