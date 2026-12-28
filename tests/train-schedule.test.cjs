@@ -4,12 +4,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 // Importa los mismos módulos de la página, sin navegador ni dependencias adicionales.
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '../web');
 const api = {};
 test.before(async () => {
     const modules = await Promise.all([
-        import('../src/scripts/schedule/service-time.js'),
-        import('../src/scripts/schedule/train-schedule.js'),
+        import('../web/src/scripts/schedule/service-time.js'),
+        import('../web/src/scripts/schedule/train-schedule.js'),
     ]);
     Object.assign(api, ...modules);
 });

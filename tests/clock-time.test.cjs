@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const moduleReady = import('../src/scripts/schedule/clock-time.js');
+const moduleReady = import('../web/src/scripts/schedule/clock-time.js');
 const timeZone = 'Europe/Madrid';
 
 test('Selecciona una hora de Madrid conservando el día local en invierno y verano', async () => {

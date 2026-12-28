@@ -5,8 +5,8 @@ let METRO_DIMENSIONS;
 let METRO_ICON_PIXELS_PER_METER;
 let METRO_VISIBILITY;
 test.before(async () => {
-    ({ getMetroStyleDimensions } = await import('../src/scripts/map/metro-scale.js'));
-    ({ METRO_DIMENSIONS, METRO_ICON_PIXELS_PER_METER, METRO_VISIBILITY } = await import('../src/scripts/config/constants.js'));
+    ({ getMetroStyleDimensions } = await import('../web/src/scripts/map/metro-scale.js'));
+    ({ METRO_DIMENSIONS, METRO_ICON_PIXELS_PER_METER, METRO_VISIBILITY } = await import('../web/src/scripts/config/constants.js'));
 });
 const near = (actual, expected) => assert(Math.abs(actual - expected) < 1e-10, `${actual} != ${expected}`);
 
