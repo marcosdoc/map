@@ -2,14 +2,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const root = path.join(__dirname, '..');
+const root = path.join(__dirname, '../web');
 const ids = ['3', '4', '5', '6', '7a', '7b', '8', '9A', '9B', '10a', '10b', '11', '12', 'R'];
 const timetables = new Map(ids.map((id) => [id, JSON.parse(fs.readFileSync(path.join(root, `data/metro-line-${id}-timetable.json`), 'utf8'))]));
 let getScheduledMetroTrains;
 let getMetroServiceTime;
 test.before(async () => {
-    ({ getScheduledMetroTrains } = await import('../src/scripts/schedule/train-schedule.js'));
-    ({ getMetroServiceTime } = await import('../src/scripts/schedule/service-time.js'));
+    ({ getScheduledMetroTrains } = await import('../web/src/scripts/schedule/train-schedule.js'));
+    ({ getMetroServiceTime } = await import('../web/src/scripts/schedule/service-time.js'));
 });
 
 test('Las trece líneas públicas y sus dieciséis tramos tienen un horario activado', () => {

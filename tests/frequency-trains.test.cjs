@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 let getScheduledMetroTrains;
 test.before(async () => {
-    ({ getScheduledMetroTrains } = await import('../src/scripts/schedule/train-schedule.js'));
+    ({ getScheduledMetroTrains } = await import('../web/src/scripts/schedule/train-schedule.js'));
 });
 const timetable = {
     serviceWindow: { firstMinute: 365, lastMinute: 1530 },

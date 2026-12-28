@@ -24,7 +24,7 @@ if (require.main === module) {
         const version = checkCdnDependencies(
             JSON.parse(read('package.json')),
             JSON.parse(read('package-lock.json')),
-            [read('src/scripts/loaders/openlayers.js'), read('src/styles/main.css')],
+            [read('web/src/scripts/loaders/openlayers.js'), read('web/src/styles/main.css')],
         );
         console.log('OpenLayers: la versión del CDN coincide con el inventario auditado (' + version + ').');
     } catch (error) {
