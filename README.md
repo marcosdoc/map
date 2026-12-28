@@ -184,9 +184,6 @@ map/
     └── train-schedule-line-2.test.cjs # Apertura, frecuencias y cierre de la línea 2
 ```
 
-Los archivos `.gitkeep` contienen un espacio como reserva.
-Los archivos `.gitkeep` permiten incluir en Git las carpetas que aún no tienen contenido.
-
 `index.html` contiene una sola etiqueta de JavaScript: `src/scripts/main.js`, con `defer`. Desde esa entrada se cargan los módulos mediante `import()`, y cada módulo declara sus dependencias con `import` y sus funciones públicas con `export`.
 
 También contiene una sola referencia CSS: `src/styles/main.css`. Esta hoja importa con `@import` los estilos de OpenLayers primero y después los de `base`, `layout` y `components`. Los ajustes de `layout/responsive.css` se cargan al final para conservar el comportamiento en móvil.
