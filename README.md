@@ -128,7 +128,7 @@ Las frecuencias, tiempos de referencia y festivos deben revisarse cuando cambien
 ```text
 map/
 ├── index.html              # Entrada de la página
-├── package.json            # Módulos ES y comando de pruebas; sin dependencias npm
+├── package.json            # Módulos ES, pruebas y versión auditada de OpenLayers
 ├── src/
 │   ├── styles/
 │   │   ├── main.css        # Única entrada; importa todas las hojas de estilo
@@ -211,6 +211,29 @@ node --test tests/*.test.cjs
 Las pruebas importan los mismos módulos de la página. `package.json` declara el formato ES y permite ejecutarlas también con el comando de pruebas de npm.
 
 Comprueban la lectura de JSON, los fallos de carga y formato, la hora de Madrid, los cambios de hora, festivos, servicio nocturno, apertura y cierre, última estación del último tren y ausencia de extrapolación para años sin calendario. También verifican que `data/` no contenga ficheros de datos JS.
+
+## Seguridad en GitHub Actions
+
+El workflow reutilizable [security.yml](.github/workflows/security.yml) ejecuta dos controles antes del despliegue:
+
+- **SAST:** CodeQL analiza JavaScript con las consultas `security-extended` y publica sus alertas en **Security → Code scanning**. El control de resultados SARIF bloquea hallazgos con severidad de seguridad igual o superior a 7 (altos y críticos), así como errores sin severidad de seguridad. También falla si falta el informe o el análisis está incompleto.
+- **SCA:** `npm audit --audit-level=high` consulta vulnerabilidades conocidas del árbol registrado en `package-lock.json`. La versión de OpenLayers se declara en `package.json`; una comprobación exige que el JavaScript y el CSS del CDN usen esa misma versión exacta. Los avisos altos y críticos hacen fallar el job.
+
+Los workflows de producción y de vistas previas dependen de estos dos controles mediante `needs: security`. Un fallo impide ejecutar el despliegue de Firebase. Los jobs de análisis usan permisos limitados y no reciben el secreto de la cuenta de servicio de Firebase. La instalación de npm usa `--ignore-scripts`.
+
+Los análisis se ejecutan al subir cambios a `feature/*` y `features`, en cada PR a través del workflow de vistas previas, y al subir a `main` a través del workflow de producción. También hay una ejecución semanal y otra manual desde Actions. Los avisos de CodeQL por debajo del umbral quedan visibles sin bloquear el despliegue.
+
+[Dependabot](.github/dependabot.yml) propone semanalmente actualizaciones de npm y de las acciones, con PR dirigidas a `features`. Al actualizar OpenLayers hay que mantener sincronizados el manifiesto, el lockfile y ambos enlaces del CDN; las pruebas detectan discrepancias. El navegador sigue cargando OpenLayers desde el CDN y no requiere un paso de compilación.
+
+Para reproducir SCA y las pruebas desde PowerShell:
+
+```powershell
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+npm.cmd test
+npm.cmd run security:sca
+```
+
+El análisis completo de CodeQL se ejecuta en GitHub Actions. Las pruebas locales verifican el control de resultados SARIF, incluidos los casos de bloqueo y de informe ausente.
 
 ## Vista local
 
