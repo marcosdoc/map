@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-function countBlockingResults(report) {
+function appCountBlockingResults(report) {
     if (report.version !== '2.1.0' || !Array.isArray(report.runs) || !report.runs.length) {
         throw new Error('El informe SARIF no contiene una ejecución válida.');
     }
@@ -39,18 +39,18 @@ function countBlockingResults(report) {
     return blocking;
 }
 
-function checkDirectory(directory) {
+function appCheckDirectory(directory) {
     if (!directory) throw new Error('No se ha recibido el directorio de resultados de CodeQL.');
     const files = fs.readdirSync(directory).filter(file => file.endsWith('.sarif'));
     if (!files.length) throw new Error('CodeQL no ha generado ningún informe SARIF.');
-    return files.reduce((total, file) => total + countBlockingResults(
+    return files.reduce((total, file) => total + appCountBlockingResults(
         JSON.parse(fs.readFileSync(path.join(directory, file), 'utf8')),
     ), 0);
 }
 
 if (require.main === module) {
     try {
-        const count = checkDirectory(process.argv[2]);
+        const count = appCheckDirectory(process.argv[2]);
         if (count) {
             console.error('SAST bloqueado: ' + count + ' hallazgos altos, críticos o errores sin severidad de seguridad.');
             process.exitCode = 1;
@@ -63,4 +63,4 @@ if (require.main === module) {
     }
 }
 
-module.exports = { countBlockingResults, checkDirectory };
+module.exports = { appCountBlockingResults, appCheckDirectory };
