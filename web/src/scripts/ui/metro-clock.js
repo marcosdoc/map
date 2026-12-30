@@ -1,7 +1,7 @@
-import { getDateAtClockMinute, getZonedTimeParts } from '../schedule/clock-time.js';
+import * as clock_ from '../schedule/clock-time.js';
 
 // Sigue la hora actual o mantiene la elegida al arrastrar el deslizador.
-export function createMetroClock(target, timeZone, onTimeChange) {
+export function appCreateMetroClock(target, timeZone, appOnTimeChange) {
     const controls = document.getElementById(target);
     controls.innerHTML = `
         <div class="metro-clock-panel">
@@ -23,30 +23,30 @@ export function createMetroClock(target, timeZone, onTimeChange) {
     let selectedTime;
     let current = true;
 
-    const showTime = (date) => {
+    const appShowTime = (date) => {
         selectedTime = date;
         controls.dataset.mode = current ? 'current' : 'manual';
-        const parts = getZonedTimeParts(date, timeZone);
+        const parts = clock_.appGetZonedTimeParts(date, timeZone);
         output.value = format.format(date);
         label.textContent = current ? 'Madrid' : 'Madrid · manual';
         slider.value = String(parts.hour * 60 + parts.minute);
         slider.setAttribute('aria-valuetext', `${output.value}, hora de Madrid`);
-        onTimeChange(date);
+        appOnTimeChange(date);
     };
     slider.addEventListener('input', () => {
         current = false;
-        showTime(getDateAtClockMinute(selectedTime, Number(slider.value), timeZone));
+        appShowTime(clock_.appGetDateAtClockMinute(selectedTime, Number(slider.value), timeZone));
     });
-    const reset = () => {
+    const appReset = () => {
         current = true;
-        showTime(new Date());
+        appShowTime(new Date());
     };
-    controls.querySelector('button').addEventListener('click', reset);
-    reset();
+    controls.querySelector('button').addEventListener('click', appReset);
+    appReset();
     // Lee siempre el reloj del sistema para evitar acumular desfases del temporizador.
     setInterval(() => {
         if (current) {
-            showTime(new Date());
+            appShowTime(new Date());
         }
     }, 1000);
 }

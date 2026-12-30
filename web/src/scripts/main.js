@@ -1,13 +1,13 @@
 // Única entrada del HTML: importa los módulos y coordina el arranque del visor.
-async function main() {
+async function appMain() {
     const [
-        { loadJsonData },
-        { loadOpenLayers },
-        { createMap, fitMetro },
-        { createMetroNetwork },
-        { createMetroTrains },
-        { createMetroLineControls },
-        { createMetroClock },
+        json_,
+        openlayers_,
+        map_,
+        metro_,
+        trains_,
+        controls_,
+        clock_,
     ] = await Promise.all([
         import('./loaders/json.js'),
         import('./loaders/openlayers.js'),
@@ -17,14 +17,14 @@ async function main() {
         import('./ui/metro-controls.js'),
         import('./ui/metro-clock.js'),
     ]);
-    const sources = await loadJsonData('./data/map-sources.json');
+    const sources = await json_.appLoadJsonData('./data/map-sources.json');
     const scheduledLines = sources.metro.lines.filter((line) => line.timetableUrl);
     // Los horarios configurados y la biblioteca del mapa se descargan en paralelo.
     const [timetables] = await Promise.all([
-        Promise.all(scheduledLines.map((line) => loadJsonData(line.timetableUrl))),
-        loadOpenLayers(),
+        Promise.all(scheduledLines.map((line) => json_.appLoadJsonData(line.timetableUrl))),
+        openlayers_.appLoadOpenLayers(),
     ]);
-    const metroLines = createMetroNetwork(sources.metro);
+    const metroLines = metro_.appCreateMetroNetwork(sources.metro);
     const status = document.getElementById('metro-train-status');
     const trains = scheduledLines.map((config, index) => {
         const line = metroLines.find((item) => item.id === (config.lineId || config.id));
@@ -37,26 +37,26 @@ async function main() {
         const item = document.createElement('span');
         item.id = `metro-line-${config.id}-train-status`;
         status.append(item);
-        const service = createMetroTrains(segment, timetables[index], item.id);
+        const service = trains_.appCreateMetroTrains(segment, timetables[index], item.id);
         line.layers.push(service.layer);
         return service;
     });
     // Prepara los controles antes de medir el espacio disponible para el mapa.
-    createMetroLineControls('metro-line-controls', metroLines);
-    createMetroClock('metro-time-controls', timetables[0].timeZone, (date) => {
-        trains.forEach((service) => service.setTime(date));
+    controls_.appCreateMetroLineControls('metro-line-controls', metroLines);
+    clock_.appCreateMetroClock('metro-time-controls', timetables[0].timeZone, (date) => {
+        trains.forEach((service) => service.appSetTime(date));
     });
-    const map = createMap('map', sources);
+    const map = map_.appCreateMap('map', sources);
     metroLines.forEach((line) => {
         map.getLayers().extend(line.layers);
     });
-    fitMetro(map, sources.metroBounds);
+    map_.appFitMetro(map, sources.metroBounds);
 
     // Reajusta el encuadre cuando cambia el tamaño de la ventana o su orientación.
-    map.on('change:size', () => fitMetro(map, sources.metroBounds));
+    map.on('change:size', () => map_.appFitMetro(map, sources.metroBounds));
 }
 
-main().catch((error) => {
+appMain().catch((error) => {
     document.getElementById('metro-train-status').textContent = location.protocol === 'file:'
         ? 'Abre esta página desde un servidor local para cargar los datos JSON.'
         : 'No se ha podido iniciar el mapa. Comprueba la conexión y recarga la página.';

@@ -202,12 +202,28 @@ Los scripts se agrupan por responsabilidad: `config` para constantes técnicas y
 `main.js` lee las fuentes y descarga en paralelo los horarios configurados y OpenLayers antes de crear las capas, los botones, el reloj y el mapa. El campo opcional `timetableUrl` de `metro.lines` habilita los trenes de esa línea y señala su JSON de horarios. `ui/metro-clock.js` comunica la hora elegida a todas las capas de `map/metro-trains.js`, que actualizan sus trenes y estados de forma independiente cuando cambia su última estación prevista. `loaders/openlayers.js` comparte una sola carga de la versión 10.11.0 entre los módulos de representación. Si falla un módulo, la biblioteca o un JSON, se muestra un aviso y no se inicia el visor con recursos incompletos.
 
 Las líneas se configuran en `metro.lines`, dentro de `web/data/map-sources.json`. Las 13 líneas se representan mediante 16 configuraciones, por la separación de las líneas 7, 9 y 10. `map/metro.js` reutiliza las consultas GeoJSON, los créditos y los estilos, y comparte un único estilo de etiquetas y una fuente de estaciones por configuración.
-El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no existe, se utiliza `id`. `createMetroNetwork` reúne las capas de cada línea y `ui/metro-controls.js` se encarga de su visibilidad. Los controles se crean antes de medir el marco para que el encuadre inicial tenga en cuenta el espacio que ocupan.
+El atributo opcional `lineId` agrupa los tramos bajo el mismo botón; cuando no existe, se utiliza `id`. `metro_.appCreateMetroNetwork` reúne las capas de cada línea y `ui/metro-controls.js` se encarga de su visibilidad. Los controles se crean antes de medir el marco para que el encuadre inicial tenga en cuenta el espacio que ocupan.
 
 ## Estética
 
 La interfaz toma como referencia [Mini Metro](https://dinopoloclub.com/press/mini-metro/): fondo claro, tipografía geométrica y controles circulares.
 La paleta y la tipografía están en `web/src/styles/base/theme.css`; la distribución y los ajustes de pantalla, en `web/src/styles/layout/`; y la apariencia de cada elemento, en `web/src/styles/components/`. `web/src/styles/main.css` conserva únicamente las importaciones y su orden.
+
+## Convención de funciones
+
+Las funciones propias con nombre llevan el prefijo `app`, tanto si se exportan como si son auxiliares privadas: `appCreateMetroNetwork`, `appMain` o `appShowTime`. Los métodos de las APIs propias también lo usan, como `service.appSetTime(date)`.
+
+Los módulos propios se importan como espacios de nombres con un alias terminado en `_`. Cada llamada entre módulos muestra así su procedencia:
+
+```javascript
+import * as metro_ from './map/metro.js';
+
+metro_.appCreateMetroNetwork(config.metro);
+```
+
+El arranque conserva sus importaciones dinámicas en paralelo y guarda los módulos completos en alias como `metro_` y `clock_`. Los scripts de Node y sus pruebas siguen la misma convención usando el objeto devuelto por `require`.
+
+Las funciones y métodos externos mantienen sus nombres originales, por ejemplo `document.getElementById(...)` y `openlayers_.ol.proj.getPointResolution(...)`. Las constantes y los datos exportados conservan su nombre; las funciones anónimas y las firmas exigidas por APIs externas no se renombran.
 
 ## Comprobaciones
 

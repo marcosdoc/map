@@ -5,11 +5,12 @@ const path = require('node:path');
 const root = path.join(__dirname, '../web');
 const ids = ['3', '4', '5', '6', '7a', '7b', '8', '9A', '9B', '10a', '10b', '11', '12', 'R'];
 const timetables = new Map(ids.map((id) => [id, JSON.parse(fs.readFileSync(path.join(root, `data/metro-line-${id}-timetable.json`), 'utf8'))]));
-let getScheduledMetroTrains;
-let getMetroServiceTime;
+let schedule_;
+let serviceTime_;
+
 test.before(async () => {
-    ({ getScheduledMetroTrains } = await import('../web/src/scripts/schedule/train-schedule.js'));
-    ({ getMetroServiceTime } = await import('../web/src/scripts/schedule/service-time.js'));
+    schedule_ = await import('../web/src/scripts/schedule/train-schedule.js');
+    serviceTime_ = await import('../web/src/scripts/schedule/service-time.js');
 });
 
 test('Las trece líneas públicas y sus dieciséis tramos tienen un horario activado', () => {
@@ -49,18 +50,18 @@ for (const [id, timetable] of timetables) {
             }
         }
         for (const date of ['2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-25']) {
-            const time = getMetroServiceTime(new Date(`${date}T11:00:00Z`), timetable.timeZone, timetable.holidays);
-            const trains = getScheduledMetroTrains(timetable, time);
+            const time = serviceTime_.appGetMetroServiceTime(new Date(`${date}T11:00:00Z`), timetable.timeZone, timetable.holidays);
+            const trains = schedule_.appGetScheduledMetroTrains(timetable, time);
             assert(trains.length > 0 && trains.length < 100);
             assert.equal(new Set(trains.map((train) => train.id)).size, trains.length);
             assert.equal(new Set(trains.map((train) => train.direction)).size, 2);
             assert(trains.every((train) => train.passSeconds <= time.seconds
                 && timetable.directions.find((direction) => direction.id === train.direction).stationCodes.includes(train.stationCode)));
-            assert.deepEqual(trains, getScheduledMetroTrains(timetable, time));
+            assert.deepEqual(trains, schedule_.appGetScheduledMetroTrains(timetable, time));
         }
         for (const iso of ['2026-12-10T03:00:00Z', '2026-12-10T05:04:59Z', '2028-07-10T10:00:00Z']) {
-            const time = getMetroServiceTime(new Date(iso), timetable.timeZone, timetable.holidays);
-            assert.equal(getScheduledMetroTrains(timetable, time).length, 0);
+            const time = serviceTime_.appGetMetroServiceTime(new Date(iso), timetable.timeZone, timetable.holidays);
+            assert.equal(schedule_.appGetScheduledMetroTrains(timetable, time).length, 0);
         }
     });
 }
