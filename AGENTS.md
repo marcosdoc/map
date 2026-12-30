@@ -22,3 +22,9 @@
 - Integra `features` en `main` solo cuando el usuario lo autorice explícitamente. Una petición de commit, push o publicación de archivos no implica esa autorización; la orden «aplica los cambios» sí la concede.
 - Antes de cada commit, revisa todos los archivos y cambios que se van a incluir para detectar secretos.
 - Si detectas un secreto, aborta la operación de commit y comunícalo por el chat, indicando el archivo afectado sin revelar el valor del secreto. No incluyas el secreto en ningún commit.
+
+## JavaScript
+
+- Usa el prefijo `app` en las funciones propias con nombre, incluidas las exportadas, las auxiliares privadas y los métodos de las APIs propias.
+- Importa los módulos propios mediante espacios de nombres con alias terminados en `_` (por ejemplo `metro_` o `clock_`) y llama a sus funciones con la forma `metro_.appCreateMetroNetwork(...)`. En importaciones dinámicas y CommonJS, conserva igualmente el objeto del módulo bajo ese alias.
+- Conserva los nombres de las APIs externas, las constantes y los datos; no cambies las firmas exigidas por librerías ni por el navegador para aplicar esta convención.
