@@ -14,4 +14,7 @@ npm-debug.log*
 !.env.example
 
 # Documentación y archivos generados localmente
-/output/
+output/
+
+# Archivos de configuración de Visual Studio Code
+.vscode/
