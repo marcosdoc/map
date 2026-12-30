@@ -13,11 +13,12 @@
 ## Git
 
 - Haz todos los commits de trabajo en ramas temáticas.
+- Antes de crear una rama, revisa las existentes y reutiliza una de contexto similar si el cambio encaja en ella, aunque ya se haya integrado anteriormente. Por ejemplo, reutiliza una rama de mantenimiento de `.gitignore` para nuevas modificaciones de ese archivo. Crea una rama nueva solo cuando ninguna existente sea adecuada.
 - No hagas commits directamente en `main`. En `main` solo se permiten commits de merge desde otras ramas.
 - Divide las modificaciones en grupos coherentes y commits pequeños. Evita mezclar cambios independientes en un commit gigante.
 - Conserva los commits individuales al integrar las ramas; utiliza merges sin squash.
 - Cuando el usuario diga «aplica los cambios», haz commits pequeños y coherentes en la rama de trabajo, intégrala mediante merge sin squash en `features`, integra `features` mediante merge en `main` y haz push de las ramas de trabajo, `features` y `main`. Esta orden constituye autorización explícita para la integración y el push a `main`.
-- Crea las ramas de trabajo `feature/*` a partir de `features` e intégralas mediante merge en `features`. No las integres directamente en `main`.
+- Cuando sea necesaria una rama nueva, crea la rama de trabajo `feature/*` a partir de `features`. Al reutilizar una rama, actualízala desde `features` conservando sus commits. Integra las ramas de trabajo mediante merge en `features`; no las integres directamente en `main`.
 - Integra `features` en `main` solo cuando el usuario lo autorice explícitamente. Una petición de commit, push o publicación de archivos no implica esa autorización; la orden «aplica los cambios» sí la concede.
 - Antes de cada commit, revisa todos los archivos y cambios que se van a incluir para detectar secretos.
 - Si detectas un secreto, aborta la operación de commit y comunícalo por el chat, indicando el archivo afectado sin revelar el valor del secreto. No incluyas el secreto en ningún commit.
