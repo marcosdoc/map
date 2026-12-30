@@ -1,8 +1,8 @@
-import { getZonedTimeParts } from './clock-time.js';
+import * as clock_ from './clock-time.js';
 
 // Convierte un instante a la hora local y al día de servicio de la red de Metro.
-export function getMetroServiceTime(date, timeZone, holidays) {
-    const values = getZonedTimeParts(date, timeZone);
+export function appGetMetroServiceTime(date, timeZone, holidays) {
+    const values = clock_.appGetZonedTimeParts(date, timeZone);
     const day = new Date(Date.UTC(values.year, values.month - 1, values.day));
     let seconds = values.hour * 3600 + values.minute * 60 + values.second;
 

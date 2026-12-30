@@ -1,5 +1,5 @@
 // Estima viajes por las franjas de frecuencia; los tiempos de paso son relativos.
-export function getFrequencyMetroTrains(timetable, serviceTime) {
+export function appGetFrequencyMetroTrains(timetable, serviceTime) {
     if (!serviceTime.calendarKnown) {
         return [];
     }
@@ -17,7 +17,7 @@ export function getFrequencyMetroTrains(timetable, serviceTime) {
         const first = (direction.firstDepartureMinutes?.[dayType] ?? timetable.serviceWindow.firstMinute) * 60;
         const last = (direction.lastDepartureMinutes?.[dayType] ?? timetable.serviceWindow.lastMinute) * 60;
         const offsets = direction.runningMinutes.map((minute) => Math.round(minute * 60));
-        const addTrip = (departure) => {
+        const appAddTrip = (departure) => {
             if (seconds < departure || seconds > departure + offsets.at(-1)) {
                 return;
             }
@@ -37,11 +37,11 @@ export function getFrequencyMetroTrains(timetable, serviceTime) {
             const interval = (minimum + maximum) / 2 * 60;
             // Cada franja es [inicio, fin): una salida en el límite solo pertenece a una.
             for (let departure = Math.max(start * 60, first); departure < end * 60 && departure < last; departure += interval) {
-                addTrip(departure);
+                appAddTrip(departure);
             }
         }
         // El límite de servicio es una referencia del modelo, no una salida publicada.
-        addTrip(last);
+        appAddTrip(last);
     }
     return trains;
 }

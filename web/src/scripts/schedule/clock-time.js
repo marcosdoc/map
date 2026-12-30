@@ -1,5 +1,5 @@
 // Lee los componentes de la hora local sin depender del huso horario del navegador.
-export function getZonedTimeParts(date, timeZone) {
+export function appGetZonedTimeParts(date, timeZone) {
     const parts = new Intl.DateTimeFormat('en-GB', {
         timeZone,
         year: 'numeric', month: '2-digit', day: '2-digit',
@@ -10,22 +10,22 @@ export function getZonedTimeParts(date, timeZone) {
 }
 
 // Cambia la hora dentro del mismo día local y devuelve una fecha nueva.
-export function getDateAtClockMinute(reference, minuteOfDay, timeZone) {
+export function appGetDateAtClockMinute(reference, minuteOfDay, timeZone) {
     if (!Number.isInteger(minuteOfDay) || minuteOfDay < 0 || minuteOfDay >= 1440) {
         throw new RangeError('La hora debe estar entre 00:00 y 23:59');
     }
-    const localTime = (date) => {
-        const parts = getZonedTimeParts(date, timeZone);
+    const appLocalTime = (date) => {
+        const parts = appGetZonedTimeParts(date, timeZone);
         return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
     };
-    const parts = getZonedTimeParts(reference, timeZone);
+    const parts = appGetZonedTimeParts(reference, timeZone);
     const target = Date.UTC(parts.year, parts.month - 1, parts.day,
         Math.floor(minuteOfDay / 60), minuteOfDay % 60);
     // Parte del desfase de la referencia para conservar la ocurrencia de una hora repetida.
-    let candidate = target - (localTime(reference) - Math.floor(reference.getTime() / 1000) * 1000);
+    let candidate = target - (appLocalTime(reference) - Math.floor(reference.getTime() / 1000) * 1000);
     const attempts = [];
     for (let attempt = 0; attempt < 4; attempt += 1) {
-        const observed = localTime(new Date(candidate));
+        const observed = appLocalTime(new Date(candidate));
         if (observed === target) {
             return new Date(candidate);
         }
