@@ -1,5 +1,15 @@
 # Instrucciones del repositorio
 
+## Ciberseguridad
+
+- La ciberseguridad es la máxima prioridad técnica del proyecto y un requisito de aceptación de todo el código nuevo o modificado. Si una solución compromete la seguridad, corrígela antes de priorizar funcionalidad, estética, rendimiento o rapidez de entrega.
+- Aplica seguridad desde el diseño, mínimos privilegios y valores seguros por defecto. Ante errores, conserva las restricciones de seguridad y evita exponer información sensible.
+- Trata las entradas del usuario, los archivos y las respuestas de servicios externos como datos no confiables. Valida su tipo, formato, tamaño y uso antes de procesarlos; evita inyecciones y no insertes contenido no confiable como HTML ni lo ejecutes como código.
+- Mantén secretos, credenciales y permisos privilegiados fuera del código, del cliente web, de los datos públicos, de las URL y de los registros. Utiliza mecanismos de configuración y almacenamiento apropiados, sin incluir valores sensibles en el repositorio.
+- Reduce las dependencias y los permisos a los necesarios. Revisa las versiones y los avisos de seguridad de las dependencias afectadas por cada cambio; utiliza bibliotecas mantenidas y mecanismos de seguridad establecidos, sin inventar criptografía propia.
+- No desactives validaciones, controles de acceso, comprobaciones TLS ni análisis SAST o SCA para conseguir que una función o una comprobación pase. Corrige la causa y documenta cualquier limitación pendiente.
+- Antes de cada commit, revisa las implicaciones de seguridad de los cambios y ejecuta las comprobaciones pertinentes al riesgo. Si detectas una vulnerabilidad en el cambio, corrígela antes de integrarlo; comunica los bloqueos sin revelar secretos ni datos sensibles.
+
 ## Git
 
 - Haz todos los commits de trabajo en ramas temáticas.
