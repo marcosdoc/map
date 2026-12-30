@@ -1,9 +1,9 @@
-import { getFrequencyMetroTrains } from './frequency-trains.js';
+import * as frequency_ from './frequency-trains.js';
 
 // Calcula una instantánea: cada tren queda en la última estación prevista a esa hora.
-export function getScheduledMetroTrains(timetable, serviceTime) {
+export function appGetScheduledMetroTrains(timetable, serviceTime) {
     if (timetable.frequencyPeriods) {
-        return getFrequencyMetroTrains(timetable, serviceTime);
+        return frequency_.appGetFrequencyMetroTrains(timetable, serviceTime);
     }
     if (!serviceTime.calendarKnown) {
         return [];
@@ -17,7 +17,7 @@ export function getScheduledMetroTrains(timetable, serviceTime) {
         const nightStart = timetable.nightStarts[dayType] * 60;
 
         // Conserva una sola posición por viaje y descarta los que aún no salen o ya terminaron.
-        const addTrip = (id, times, startIndex = 0) => {
+        const appAddTrip = (id, times, startIndex = 0) => {
             if (seconds < times[startIndex] || seconds > times.at(-1)) {
                 return;
             }
@@ -38,7 +38,7 @@ export function getScheduledMetroTrains(timetable, serviceTime) {
         let departure = timetable.openingMinute * 60;
         while (departure < nightStart) {
             const times = offsets.map((offset, index) => Math.max(departure + offset * 60, firstTimes[index] * 60));
-            addTrip(`estimated-${departure}`, times);
+            appAddTrip(`estimated-${departure}`, times);
             const period = timetable.periodStarts.findLastIndex((start) => start * 60 <= departure);
             const [minimum, maximum] = timetable.frequencyRanges[dayType][period];
             departure += (minimum + maximum) / 2 * 60;
@@ -51,7 +51,7 @@ export function getScheduledMetroTrains(timetable, serviceTime) {
                 return;
             }
             const times = offsets.map((offset, stop) => Math.max((minute + offset - offsets[index]) * 60, firstTimes[stop] * 60));
-            addTrip(`opening-${index}`, times, index);
+            appAddTrip(`opening-${index}`, times, index);
             for (let stop = index; stop < earliest.length; stop += 1) {
                 earliest[stop] = Math.min(earliest[stop], times[stop]);
             }
@@ -60,12 +60,12 @@ export function getScheduledMetroTrains(timetable, serviceTime) {
         // Las salidas nocturnas de cabecera son las publicadas; los tiempos intermedios
         // se aproximan con el viaje de referencia de esa tabla, sin interpolar en el mapa.
         direction.nightDepartures[dayType].forEach((minute) => {
-            addTrip(`night-${minute}`, offsets.map((offset) => (minute + offset) * 60));
+            appAddTrip(`night-${minute}`, offsets.map((offset) => (minute + offset) * 60));
         });
 
         // El último tren conserva las horas de paso publicadas en todas las estaciones.
         const lastTimes = direction.lastPassMinutes[dayType] || direction.lastPassMinutes.weekday;
-        addTrip('last', lastTimes.map((minute) => minute * 60));
+        appAddTrip('last', lastTimes.map((minute) => minute * 60));
     });
 
     return trains;
