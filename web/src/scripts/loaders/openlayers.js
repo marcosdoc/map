@@ -2,7 +2,7 @@
 export let ol;
 let openLayersReady;
 
-export function loadOpenLayers() {
+export function appLoadOpenLayers() {
     if (!openLayersReady) {
         openLayersReady = new Promise((resolve, reject) => {
             const script = document.createElement('script');
