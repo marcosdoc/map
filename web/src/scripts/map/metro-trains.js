@@ -1,34 +1,34 @@
-import { MAP_PROJECTION, METRO_DIMENSIONS, METRO_ICON_PIXELS_PER_METER, METRO_STYLE } from '../config/constants.js';
-import { ol } from '../loaders/openlayers.js';
-import { getMetroServiceTime } from '../schedule/service-time.js';
-import { getScheduledMetroTrains } from '../schedule/train-schedule.js';
-import { getMetroStationNeighbours, getMetroTrackPlacement } from './metro-track.js';
-import { getMetroMapDimensions } from './metro-scale.js';
+import * as constants_ from '../config/constants.js';
+import * as openlayers_ from '../loaders/openlayers.js';
+import * as serviceTime_ from '../schedule/service-time.js';
+import * as schedule_ from '../schedule/train-schedule.js';
+import * as track_ from './metro-track.js';
+import * as scale_ from './metro-scale.js';
 
 // Conserva una sola capa y actualiza sus trenes según la hora elegida en el reloj.
-export function createMetroTrains(line, timetable, statusTarget) {
+export function appCreateMetroTrains(line, timetable, statusTarget) {
     const status = document.getElementById(statusTarget);
     const lineName = timetable.displayName || (line.id === 'R' ? 'R' : `L${line.id}`);
     const dateFormat = new Intl.DateTimeFormat('es-ES', { timeZone: timetable.timeZone, dateStyle: 'short' });
-    const source = new ol.source.Vector({
+    const source = new openlayers_.ol.source.Vector({
         attributions: line.attribution,
         attributionsCollapsible: false,
     });
     // Vagón geométrico del color de la línea, con la silueta sencilla de Mini Metro.
-    const { trainLength: length, trainWidth: width, trainBorder: border } = METRO_DIMENSIONS;
-    const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="${length * METRO_ICON_PIXELS_PER_METER}" height="${width * METRO_ICON_PIXELS_PER_METER}" viewBox="0 0 ${length} ${width}">`
-        + `<rect x="${border / 2}" y="${border / 2}" width="${length - border}" height="${width - border}" rx="${width / 4}" fill="${line.color}" stroke="${METRO_STYLE.paper}" stroke-width="${border}"/></svg>`;
+    const { trainLength: length, trainWidth: width, trainBorder: border } = constants_.METRO_DIMENSIONS;
+    const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="${length * constants_.METRO_ICON_PIXELS_PER_METER}" height="${width * constants_.METRO_ICON_PIXELS_PER_METER}" viewBox="0 0 ${length} ${width}">`
+        + `<rect x="${border / 2}" y="${border / 2}" width="${length - border}" height="${width - border}" rx="${width / 4}" fill="${line.color}" stroke="${constants_.METRO_STYLE.paper}" stroke-width="${border}"/></svg>`;
     const iconSource = `data:image/svg+xml,${encodeURIComponent(icon)}`;
     const styles = new Map();
-    const styleKey = (train) => `${train.direction}:${train.stationCode}`;
-    const layer = new ol.layer.Vector({
+    const appStyleKey = (train) => `${train.direction}:${train.stationCode}`;
+    const layer = new openlayers_.ol.layer.Vector({
         className: `metro-line-${line.id}-trains`,
         source,
         zIndex: 20,
         style: (feature, resolution) => {
-            const style = styles.get(styleKey(feature.getProperties()));
+            const style = styles.get(appStyleKey(feature.getProperties()));
             if (style) {
-                const dimensions = getMetroMapDimensions(resolution, feature.getGeometry().getCoordinates());
+                const dimensions = scale_.appGetMetroMapDimensions(resolution, feature.getGeometry().getCoordinates());
                 style.getImage().setScale(dimensions.trainScale);
                 style.getImage().setDisplacement(dimensions.trainDisplacement);
             }
@@ -45,44 +45,44 @@ export function createMetroTrains(line, timetable, statusTarget) {
     let trains = [];
     let signature = '';
 
-    const showStatus = (text) => {
+    const appShowStatus = (text) => {
         // Evita anunciar cambios de segundos: el reloj muestra la hora por separado.
         if (status.textContent !== text) {
             status.textContent = text;
         }
     };
-    const clearTrains = () => {
+    const appClearTrains = () => {
         if (source.getFeatures().length > 0) {
             source.clear();
         }
         signature = '';
     };
-    const placeTrains = () => {
+    const appPlaceTrains = () => {
         if (!selectedTime) {
             return;
         }
         if (!serviceTime.calendarKnown) {
-            clearTrains();
-            showStatus(`${lineName} · No hay calendario de horarios para ${serviceTime.serviceDate.slice(0, 4)}`);
+            appClearTrains();
+            appShowStatus(`${lineName} · No hay calendario de horarios para ${serviceTime.serviceDate.slice(0, 4)}`);
             return;
         }
         const summary = `${lineName} · ${trains.length} trenes estimados · ${dateFormat.format(selectedTime)}`;
         if (trains.length === 0) {
-            clearTrains();
-            showStatus(summary);
+            appClearTrains();
+            appShowStatus(summary);
             return;
         }
         if (failed.size > 0) {
-            clearTrains();
-            showStatus(`${lineName} · No se han podido cargar las vías o estaciones de los trenes`);
+            appClearTrains();
+            appShowStatus(`${lineName} · No se han podido cargar las vías o estaciones de los trenes`);
             return;
         }
         const missingSources = [stationSource, routeSource].filter((item) => item.getFeatures().length === 0);
         if (missingSources.length > 0) {
-            clearTrains();
-            showStatus(`${lineName} · Cargando trenes estimados…`);
+            appClearTrains();
+            appShowStatus(`${lineName} · Cargando trenes estimados…`);
             // Carga también las vías si la línea está oculta al cambiar la hora.
-            const projection = ol.proj.get(MAP_PROJECTION);
+            const projection = openlayers_.ol.proj.get(constants_.MAP_PROJECTION);
             for (const item of missingSources) {
                 if (!requested.has(item)) {
                     requested.add(item);
@@ -93,13 +93,13 @@ export function createMetroTrains(line, timetable, statusTarget) {
         }
         const stations = new Map(stationSource.getFeatures().map((feature) => [feature.get('CODIGOESTACION'), feature]));
         if (trains.some((train) => !stations.has(train.stationCode))) {
-            clearTrains();
-            showStatus(`${lineName} · No se han podido localizar todas las estaciones de los trenes`);
+            appClearTrains();
+            appShowStatus(`${lineName} · No se han podido localizar todas las estaciones de los trenes`);
             return;
         }
         const nextSignature = trains.map((train) => `${train.id}:${train.stationCode}`).join('|');
         if (nextSignature === signature) {
-            showStatus(summary);
+            appShowStatus(summary);
             return;
         }
         const paths = routeSource.getFeatures().flatMap((feature) => {
@@ -113,29 +113,29 @@ export function createMetroTrains(line, timetable, statusTarget) {
             if (placements.has(train.stationCode)) {
                 continue;
             }
-            const neighbours = getMetroStationNeighbours(stationCodes, train.stationCode, timetable.circular);
+            const neighbours = track_.appGetMetroStationNeighbours(stationCodes, train.stationCode, timetable.circular);
             const station = stations.get(train.stationCode).getGeometry().getCoordinates();
             const previous = stations.get(neighbours.previous)?.getGeometry().getCoordinates() || station;
             const next = stations.get(neighbours.next)?.getGeometry().getCoordinates() || station;
-            placements.set(train.stationCode, getMetroTrackPlacement(station, paths,
+            placements.set(train.stationCode, track_.appGetMetroTrackPlacement(station, paths,
                 [next[0] - previous[0], next[1] - previous[1]]));
         }
         if ([...placements.values()].some((placement) => !placement)) {
-            clearTrains();
-            showStatus(`${lineName} · No se han podido localizar las vías de los trenes`);
+            appClearTrains();
+            appShowStatus(`${lineName} · No se han podido localizar las vías de los trenes`);
             return;
         }
-        showStatus(summary);
+        appShowStatus(summary);
         signature = nextSignature;
         source.clear();
         source.addFeatures(trains.map((train) => {
             const station = stations.get(train.stationCode);
             const placement = placements.get(train.stationCode);
-            const key = styleKey(train);
+            const key = appStyleKey(train);
             if (!styles.has(key)) {
                 const reverse = train.direction !== timetable.directions[0].id;
-                styles.set(key, new ol.style.Style({
-                    image: new ol.style.Icon({
+                styles.set(key, new openlayers_.ol.style.Style({
+                    image: new openlayers_.ol.style.Icon({
                         src: iconSource,
                         rotation: placement.rotation + (reverse ? Math.PI : 0),
                         rotateWithView: true,
@@ -144,10 +144,10 @@ export function createMetroTrains(line, timetable, statusTarget) {
                     }),
                 }));
             }
-            const feature = new ol.Feature({
+            const feature = new openlayers_.ol.Feature({
                 ...train,
                 stationName: station.get('DENOMINACIONESTACION'),
-                geometry: new ol.geom.Point(placement.coordinate),
+                geometry: new openlayers_.ol.geom.Point(placement.coordinate),
             });
             feature.setId(train.id);
             return feature;
@@ -159,19 +159,19 @@ export function createMetroTrains(line, timetable, statusTarget) {
             failed.delete(item);
             styles.clear();
             signature = '';
-            placeTrains();
+            appPlaceTrains();
         });
         item.on('featuresloaderror', () => {
             failed.add(item);
-            placeTrains();
+            appPlaceTrains();
         });
     }
 
-    const setTime = (date) => {
+    const appSetTime = (date) => {
         selectedTime = new Date(date);
-        serviceTime = getMetroServiceTime(selectedTime, timetable.timeZone, timetable.holidays);
-        trains = getScheduledMetroTrains(timetable, serviceTime);
-        placeTrains();
+        serviceTime = serviceTime_.appGetMetroServiceTime(selectedTime, timetable.timeZone, timetable.holidays);
+        trains = schedule_.appGetScheduledMetroTrains(timetable, serviceTime);
+        appPlaceTrains();
     };
-    return { layer, setTime };
+    return { layer, appSetTime };
 }
